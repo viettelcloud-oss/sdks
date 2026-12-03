@@ -14,11 +14,11 @@ import (
 // GET /v2/projects/
 func (c *Client) ListProjects(ctx context.Context, params ListProjectsParams) (*PagedProjectSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListProjectsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListProjects(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedProjectSchema](resp, 200)
 }
 
 // ListAllowedActions List Allowed Actions
@@ -26,11 +26,11 @@ func (c *Client) ListProjects(ctx context.Context, params ListProjectsParams) (*
 // GET /v2/projects/{project_id}/allowed-actions/
 func (c *Client) ListAllowedActions(ctx context.Context, ProjectID core.UUID, params ListAllowedActionsParams) (*PagedProjectAllowedActionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListAllowedActionsWithResponse(ctx, ProjectID, &genParams)
+	resp, err := c.gen.ListAllowedActions(ctx, ProjectID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedProjectAllowedActionSchema](resp, 200)
 }
 
 // ListProjectRegions List Project Regions
@@ -38,11 +38,11 @@ func (c *Client) ListAllowedActions(ctx context.Context, ProjectID core.UUID, pa
 // GET /v2/projects/{project_id}/regions/
 func (c *Client) ListProjectRegions(ctx context.Context, ProjectID core.UUID, params ListProjectRegionsParams) (*PagedProjectRegionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListProjectRegionsWithResponse(ctx, ProjectID, &genParams)
+	resp, err := c.gen.ListProjectRegions(ctx, ProjectID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedProjectRegionSchema](resp, 200)
 }
 
 // ListProjectZones List Project Zones
@@ -50,11 +50,11 @@ func (c *Client) ListProjectRegions(ctx context.Context, ProjectID core.UUID, pa
 // GET /v2/projects/{project_id}/zones/
 func (c *Client) ListProjectZones(ctx context.Context, ProjectID core.UUID, params ListProjectZonesParams) (*PagedProjectZoneSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListProjectZonesWithResponse(ctx, ProjectID, &genParams)
+	resp, err := c.gen.ListProjectZones(ctx, ProjectID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedProjectZoneSchema](resp, 200)
 }
 
 // ListProjectMembers List Project Members
@@ -62,33 +62,33 @@ func (c *Client) ListProjectZones(ctx context.Context, ProjectID core.UUID, para
 // GET /v2/projects/{project_id}/members/
 func (c *Client) ListProjectMembers(ctx context.Context, ProjectID core.UUID, params ListProjectMembersParams) (*PagedProjectMemberSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListProjectMembersWithResponse(ctx, ProjectID, &genParams)
+	resp, err := c.gen.ListProjectMembers(ctx, ProjectID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedProjectMemberSchema](resp, 200)
 }
 
 // GetProjectMember Get Project Member
 //
 // GET /v2/projects/{project_id}/members/{project_user_id}/
 func (c *Client) GetProjectMember(ctx context.Context, ProjectID core.UUID, ProjectUserID core.UUID) (*ProjectMemberSchema, error) {
-	resp, err := c.gen.GetProjectMemberWithResponse(ctx, ProjectID, ProjectUserID)
+	resp, err := c.gen.GetProjectMember(ctx, ProjectID, ProjectUserID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ProjectMemberSchema](resp, 200)
 }
 
 // UpdateProjectMember Update Project Member
 //
 // PATCH /v2/projects/{project_id}/members/{project_user_id}/
 func (c *Client) UpdateProjectMember(ctx context.Context, ProjectID core.UUID, ProjectUserID core.UUID, body ProjectMemberPartialUpdateSchema) (*ProjectMemberSchema, error) {
-	resp, err := c.gen.UpdateProjectMemberWithResponse(ctx, ProjectID, ProjectUserID, body)
+	resp, err := c.gen.UpdateProjectMember(ctx, ProjectID, ProjectUserID, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ProjectMemberSchema](resp, 200)
 }
 
 // ListCustomRoles List Custom Roles
@@ -96,55 +96,55 @@ func (c *Client) UpdateProjectMember(ctx context.Context, ProjectID core.UUID, P
 // GET /v2/projects/{project_id}/custom-roles/
 func (c *Client) ListCustomRoles(ctx context.Context, ProjectID core.UUID, params ListCustomRolesParams) (*PagedCustomRoleSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListCustomRolesWithResponse(ctx, ProjectID, &genParams)
+	resp, err := c.gen.ListCustomRoles(ctx, ProjectID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedCustomRoleSchema](resp, 200)
 }
 
 // CreateCustomRole Create Custom Role
 //
 // POST /v2/projects/{project_id}/custom-roles/
 func (c *Client) CreateCustomRole(ctx context.Context, ProjectID core.UUID, body CustomRoleCreateSchema) (*CustomRoleDetailSchema, error) {
-	resp, err := c.gen.CreateCustomRoleWithResponse(ctx, ProjectID, body)
+	resp, err := c.gen.CreateCustomRole(ctx, ProjectID, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[CustomRoleDetailSchema](resp, 201)
 }
 
 // GetCustomRole Get Custom Role
 //
 // GET /v2/projects/{project_id}/custom-roles/{role_id}/
 func (c *Client) GetCustomRole(ctx context.Context, ProjectID core.UUID, RoleID core.UUID) (*CustomRoleDetailSchema, error) {
-	resp, err := c.gen.GetCustomRoleWithResponse(ctx, ProjectID, RoleID)
+	resp, err := c.gen.GetCustomRole(ctx, ProjectID, RoleID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[CustomRoleDetailSchema](resp, 200)
 }
 
 // UpdateCustomRole Update Custom Role
 //
 // PATCH /v2/projects/{project_id}/custom-roles/{role_id}/
 func (c *Client) UpdateCustomRole(ctx context.Context, ProjectID core.UUID, RoleID core.UUID, body CustomRolePartialUpdateSchema) (*CustomRoleDetailSchema, error) {
-	resp, err := c.gen.UpdateCustomRoleWithResponse(ctx, ProjectID, RoleID, body)
+	resp, err := c.gen.UpdateCustomRole(ctx, ProjectID, RoleID, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[CustomRoleDetailSchema](resp, 200)
 }
 
 // DeleteCustomRole Delete Custom Role
 //
 // DELETE /v2/projects/{project_id}/custom-roles/{role_id}/
 func (c *Client) DeleteCustomRole(ctx context.Context, ProjectID core.UUID, RoleID core.UUID) error {
-	resp, err := c.gen.DeleteCustomRoleWithResponse(ctx, ProjectID, RoleID)
+	resp, err := c.gen.DeleteCustomRole(ctx, ProjectID, RoleID)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListProjectsIter returns an iterator over all ProjectSchema pages.

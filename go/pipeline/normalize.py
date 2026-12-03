@@ -47,14 +47,17 @@ Passes
                  untyped property fails the run unless a policy rule types it —
                  never guessed.
 
+  write-only     oapi-codegen turns a `writeOnly` property into `*T` +
+                 `omitempty`, even when required. On request-only schemas, mark
+                 them to emit as plain `T` without `omitempty`.
+
   uuid-type      Every `string`/`format: uuid` gets pointed at core.UUID, which
                  is an alias for github.com/google/uuid.UUID. Same type as
                  before, named from this SDK instead of from oapi-codegen's
                  runtime, which is what lets that dependency go away.
                      openapi_types.UUID  ->  core.UUID
-                 This is the one pass that also walks `paths`: most uuids in
-                 the spec are path and query parameters, which never get a
-                 component schema of their own.
+                 Also walks `paths`: most uuids in the spec are path and query
+                 parameters, which never get a component schema of their own.
 
 Usage
 -----
@@ -452,6 +455,139 @@ def pass_overrides(spec: dict, policy: dict, log: list[str]) -> list[str]:
     return remaining
 
 
+# --------------------------------------------------------- pass: write-only ---
+_SCHEMA_REF_PREFIX = "#/components/schemas/"
+
+
+def _schema_refs(node: object) -> set[str]:
+    """Collect every `#/components/schemas/<Name>` referenced under node."""
+    refs: set[str] = set()
+    if isinstance(node, dict):
+        ref = node.get("$ref")
+        if isinstance(ref, str) and ref.startswith(_SCHEMA_REF_PREFIX):
+            refs.add(ref[len(_SCHEMA_REF_PREFIX):])
+        for val in node.values():
+            refs |= _schema_refs(val)
+    elif isinstance(node, list):
+        for item in node:
+            refs |= _schema_refs(item)
+    return refs
+
+
+def _reachable_schemas(schemas: dict, roots: set[str]) -> set[str]:
+    """Return component schema names transitively reachable from roots."""
+    seen = set(roots)
+    stack = list(roots)
+    while stack:
+        name = stack.pop()
+        target = schemas.get(name)
+        if not isinstance(target, dict):
+            continue
+        for nxt in _schema_refs(target):
+            if nxt not in seen:
+                seen.add(nxt)
+                stack.append(nxt)
+    return seen
+
+
+def _request_only_schemas(spec: dict) -> set[str]:
+    """Component schemas referenced by requests and never by responses.
+
+    `writeOnly` exists for schemas shared between requests and responses (the
+    response may omit the field). On a response or shared schema, keeping `*T`
+    + `omitempty` preserves that distinction; only request-only schemas are
+    safe to render as plain required values.
+    """
+    components = spec.get("components") or {}
+    schemas = components.get("schemas") or {}
+    req_roots: set[str] = set()
+    resp_roots: set[str] = set()
+
+    for body in (components.get("requestBodies") or {}).values():
+        req_roots |= _schema_refs(body)
+    for response in (components.get("responses") or {}).values():
+        resp_roots |= _schema_refs(response)
+
+    for item in (spec.get("paths") or {}).values():
+        if not isinstance(item, dict):
+            continue
+        req_roots |= _schema_refs(item.get("parameters"))
+        for method, op in item.items():
+            if method not in _METHODS or not isinstance(op, dict):
+                continue
+            req_roots |= _schema_refs(op.get("parameters"))
+            req_roots |= _schema_refs(op.get("requestBody"))
+            resp_roots |= _schema_refs(op.get("responses"))
+
+    return (_reachable_schemas(schemas, req_roots)
+            - _reachable_schemas(schemas, resp_roots))
+
+
+def _walk_request_bodies(spec: dict, fn) -> None:
+    """Walk inline request body schemas under `paths` and `components`."""
+    def walk_body(source: object, root: str) -> None:
+        if not isinstance(source, dict):
+            return
+        for media, body in (source.get("content") or {}).items():
+            if isinstance(body, dict) and isinstance(body.get("schema"), dict):
+                walk(body["schema"], [root, f"body({media})"], fn)
+
+    for name, body in ((spec.get("components") or {}).get("requestBodies") or {}).items():
+        walk_body(body, f"requestBodies.{name}")
+
+    for url, item in (spec.get("paths") or {}).items():
+        if not isinstance(item, dict):
+            continue
+        for method, op in item.items():
+            if method not in _METHODS or not isinstance(op, dict):
+                continue
+            walk_body(op.get("requestBody"), f"{method.upper()} {url}")
+
+
+def pass_required_write_only(spec: dict, log: list[str]) -> None:
+    """Annotate required `writeOnly` properties on request-only schemas.
+
+    oapi-codegen v2 (Property.GoTypeDef and the JSON tag rule in
+    pkg/codegen/schema.go) treats `writeOnly` like "optional": the field gets a
+    `*T` type and `omitempty`. It has a compatibility flag for the matching
+    `readOnly` rule, but none for `writeOnly`. Setting
+    `x-go-type-skip-optional-pointer: true` and `x-omitempty: false` makes
+    oapi-codegen emit a plain `T` field without `omitempty` while preserving
+    the standard `writeOnly` flag in the normalized spec.
+    """
+    fields: list[str] = []
+
+    def fix(node, path):
+        props = node.get("properties")
+        if not isinstance(props, dict):
+            return
+        for name in node.get("required") or []:
+            prop = props.get(name)
+            if not isinstance(prop, dict) or prop.get("writeOnly") is not True:
+                continue
+            changed = False
+            if "x-go-type-skip-optional-pointer" not in prop:
+                prop["x-go-type-skip-optional-pointer"] = True
+                changed = True
+            if "x-omitempty" not in prop:
+                prop["x-omitempty"] = False
+                changed = True
+            if changed:
+                fields.append(dotted(path + [name]))
+
+    req_only = _request_only_schemas(spec)
+    schemas = (spec.get("components") or {}).get("schemas") or {}
+    for name, root in schemas.items():
+        if name in req_only:
+            walk(root, [name], fix)
+    _walk_request_bodies(spec, fix)
+
+    log.append(f"write-only     : annotated {len(fields)} required request "
+               f"properties")
+    for field in fields:
+        log.append(f"                 {field}")
+
+
 # --------------------------------------------------------------- pass: uuid ---
 def pass_uuid_type(spec: dict, policy: dict, module_path: str,
                    log: list[str]) -> None:
@@ -542,6 +678,7 @@ def main() -> int:
     pass_decimal(spec, policy, args.module_path, log)
     untitled = pass_hoist_unions(spec, log)
     remaining = pass_overrides(spec, policy, log)
+    pass_required_write_only(spec, log)
     # uuid-type runs last so nothing can strip the annotation afterwards: the
     # union passes rebuild the schemas they touch, and an override rule may
     # itself introduce a uuid string.

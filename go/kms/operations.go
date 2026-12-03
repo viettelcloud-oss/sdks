@@ -14,11 +14,11 @@ import (
 // GET /v2/kms/keys/
 func (c *Client) ListKeys(ctx context.Context, params ListKeysParams) (*PagedKeySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListKeysWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListKeys(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedKeySchema](resp, 200)
 }
 
 // CreateKey Create Key
@@ -26,11 +26,11 @@ func (c *Client) ListKeys(ctx context.Context, params ListKeysParams) (*PagedKey
 // POST /v2/kms/keys/
 func (c *Client) CreateKey(ctx context.Context, params CreateKeyParams, body KeyCreateSchema) (*KeySchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateKeyWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateKey(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[KeySchema](resp, 201)
 }
 
 // GetKey Get Key
@@ -38,11 +38,11 @@ func (c *Client) CreateKey(ctx context.Context, params CreateKeyParams, body Key
 // GET /v2/kms/keys/{key_id}/
 func (c *Client) GetKey(ctx context.Context, KeyID core.UUID, params GetKeyParams) (*KeySchema, error) {
 	genParams := params
-	resp, err := c.gen.GetKeyWithResponse(ctx, KeyID, &genParams)
+	resp, err := c.gen.GetKey(ctx, KeyID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[KeySchema](resp, 200)
 }
 
 // DeleteKey Delete Key
@@ -50,11 +50,11 @@ func (c *Client) GetKey(ctx context.Context, KeyID core.UUID, params GetKeyParam
 // DELETE /v2/kms/keys/{key_id}/
 func (c *Client) DeleteKey(ctx context.Context, KeyID core.UUID, params DeleteKeyParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteKeyWithResponse(ctx, KeyID, &genParams)
+	resp, err := c.gen.DeleteKey(ctx, KeyID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListCertificates List Certificates
@@ -62,11 +62,11 @@ func (c *Client) DeleteKey(ctx context.Context, KeyID core.UUID, params DeleteKe
 // GET /v2/kms/certificates/
 func (c *Client) ListCertificates(ctx context.Context, params ListCertificatesParams) (*PagedCertificateSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListCertificatesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListCertificates(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedCertificateSchema](resp, 200)
 }
 
 // CreateCertificate Create Certificate
@@ -74,11 +74,11 @@ func (c *Client) ListCertificates(ctx context.Context, params ListCertificatesPa
 // POST /v2/kms/certificates/
 func (c *Client) CreateCertificate(ctx context.Context, params CreateCertificateParams, body CertificateCreateSchema) (*CertificateSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateCertificateWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateCertificate(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[CertificateSchema](resp, 201)
 }
 
 // GetCertificate Get Certificate
@@ -86,11 +86,11 @@ func (c *Client) CreateCertificate(ctx context.Context, params CreateCertificate
 // GET /v2/kms/certificates/{certificate_id}/
 func (c *Client) GetCertificate(ctx context.Context, CertificateID core.UUID, params GetCertificateParams) (*CertificateSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetCertificateWithResponse(ctx, CertificateID, &genParams)
+	resp, err := c.gen.GetCertificate(ctx, CertificateID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[CertificateSchema](resp, 200)
 }
 
 // DeleteCertificate Delete Certificate
@@ -98,11 +98,11 @@ func (c *Client) GetCertificate(ctx context.Context, CertificateID core.UUID, pa
 // DELETE /v2/kms/certificates/{certificate_id}/
 func (c *Client) DeleteCertificate(ctx context.Context, CertificateID core.UUID, params DeleteCertificateParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteCertificateWithResponse(ctx, CertificateID, &genParams)
+	resp, err := c.gen.DeleteCertificate(ctx, CertificateID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListSecrets List Secrets
@@ -110,11 +110,11 @@ func (c *Client) DeleteCertificate(ctx context.Context, CertificateID core.UUID,
 // GET /v2/kms/secrets/
 func (c *Client) ListSecrets(ctx context.Context, params ListSecretsParams) (*PagedSecretListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListSecretsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListSecrets(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedSecretListSchema](resp, 200)
 }
 
 // CreateSecret Create Secret
@@ -122,11 +122,11 @@ func (c *Client) ListSecrets(ctx context.Context, params ListSecretsParams) (*Pa
 // POST /v2/kms/secrets/
 func (c *Client) CreateSecret(ctx context.Context, params CreateSecretParams, body SecretCreateSchema) (*SecretListSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateSecretWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateSecret(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[SecretListSchema](resp, 201)
 }
 
 // GetSecret Get Secret
@@ -134,11 +134,11 @@ func (c *Client) CreateSecret(ctx context.Context, params CreateSecretParams, bo
 // GET /v2/kms/secrets/{secret_id}/
 func (c *Client) GetSecret(ctx context.Context, SecretID core.UUID, params GetSecretParams) (*SecretRetrieveSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetSecretWithResponse(ctx, SecretID, &genParams)
+	resp, err := c.gen.GetSecret(ctx, SecretID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SecretRetrieveSchema](resp, 200)
 }
 
 // UpdateSecret Update Secret
@@ -146,11 +146,11 @@ func (c *Client) GetSecret(ctx context.Context, SecretID core.UUID, params GetSe
 // PUT /v2/kms/secrets/{secret_id}/
 func (c *Client) UpdateSecret(ctx context.Context, SecretID core.UUID, params UpdateSecretParams, body SecretUpdateSchema) (*SecretListSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateSecretWithResponse(ctx, SecretID, &genParams, body)
+	resp, err := c.gen.UpdateSecret(ctx, SecretID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SecretListSchema](resp, 200)
 }
 
 // DeleteSecret Delete Secret
@@ -158,11 +158,11 @@ func (c *Client) UpdateSecret(ctx context.Context, SecretID core.UUID, params Up
 // DELETE /v2/kms/secrets/{secret_id}/
 func (c *Client) DeleteSecret(ctx context.Context, SecretID core.UUID, params DeleteSecretParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteSecretWithResponse(ctx, SecretID, &genParams)
+	resp, err := c.gen.DeleteSecret(ctx, SecretID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // GetSecretMetadata Get Secret Metadata
@@ -170,11 +170,11 @@ func (c *Client) DeleteSecret(ctx context.Context, SecretID core.UUID, params De
 // GET /v2/kms/secrets/{secret_id}/metadata/
 func (c *Client) GetSecretMetadata(ctx context.Context, SecretID core.UUID, params GetSecretMetadataParams) (*SecretMetadataSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetSecretMetadataWithResponse(ctx, SecretID, &genParams)
+	resp, err := c.gen.GetSecretMetadata(ctx, SecretID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SecretMetadataSchema](resp, 200)
 }
 
 // CreateSecretMetadata Create Secret Metadata
@@ -182,11 +182,11 @@ func (c *Client) GetSecretMetadata(ctx context.Context, SecretID core.UUID, para
 // POST /v2/kms/secrets/{secret_id}/metadata/
 func (c *Client) CreateSecretMetadata(ctx context.Context, SecretID core.UUID, params CreateSecretMetadataParams, body SecretMetadataCreateSchema) (*SecretMetadataSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateSecretMetadataWithResponse(ctx, SecretID, &genParams, body)
+	resp, err := c.gen.CreateSecretMetadata(ctx, SecretID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SecretMetadataSchema](resp, 200)
 }
 
 // ListKeysIter returns an iterator over all KeySchema pages.

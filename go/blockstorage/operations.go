@@ -14,11 +14,11 @@ import (
 // GET /v2/block-storage/volumes/
 func (c *Client) ListVolume(ctx context.Context, params ListVolumeParams) (*PagedVolumeSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVolumeWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVolume(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVolumeSchema](resp, 200)
 }
 
 // CreateVolume Create Volume
@@ -26,11 +26,11 @@ func (c *Client) ListVolume(ctx context.Context, params ListVolumeParams) (*Page
 // POST /v2/block-storage/volumes/
 func (c *Client) CreateVolume(ctx context.Context, params CreateVolumeParams, body VolumeCreateSchema) (*VolumeSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateVolumeWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateVolume(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[VolumeSchema](resp, 201)
 }
 
 // GetVolume Get Volume
@@ -38,11 +38,11 @@ func (c *Client) CreateVolume(ctx context.Context, params CreateVolumeParams, bo
 // GET /v2/block-storage/volumes/{volume_id}/
 func (c *Client) GetVolume(ctx context.Context, VolumeID core.UUID, params GetVolumeParams) (*VolumeSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetVolumeWithResponse(ctx, VolumeID, &genParams)
+	resp, err := c.gen.GetVolume(ctx, VolumeID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeSchema](resp, 200)
 }
 
 // UpdateVolume Update Volume
@@ -50,11 +50,11 @@ func (c *Client) GetVolume(ctx context.Context, VolumeID core.UUID, params GetVo
 // PATCH /v2/block-storage/volumes/{volume_id}/
 func (c *Client) UpdateVolume(ctx context.Context, VolumeID core.UUID, params UpdateVolumeParams, body VolumePartialUpdateSchema) (*VolumeSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateVolumeWithResponse(ctx, VolumeID, &genParams, body)
+	resp, err := c.gen.UpdateVolume(ctx, VolumeID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[VolumeSchema](resp, 200, 202)
 }
 
 // DeleteVolume Delete Volume
@@ -62,11 +62,11 @@ func (c *Client) UpdateVolume(ctx context.Context, VolumeID core.UUID, params Up
 // DELETE /v2/block-storage/volumes/{volume_id}/
 func (c *Client) DeleteVolume(ctx context.Context, VolumeID core.UUID, params DeleteVolumeParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteVolumeWithResponse(ctx, VolumeID, &genParams)
+	resp, err := c.gen.DeleteVolume(ctx, VolumeID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ConfigureBackupPolicy Configure Backup Policy
@@ -74,11 +74,11 @@ func (c *Client) DeleteVolume(ctx context.Context, VolumeID core.UUID, params De
 // PUT /v2/block-storage/volumes/{volume_id}/backup-policy/
 func (c *Client) ConfigureBackupPolicy(ctx context.Context, VolumeID core.UUID, params ConfigureBackupPolicyParams, body VolumeConfigureBackupPolicySchema) error {
 	genParams := params
-	resp, err := c.gen.ConfigureBackupPolicyWithResponse(ctx, VolumeID, &genParams, body)
+	resp, err := c.gen.ConfigureBackupPolicy(ctx, VolumeID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // RetypeVolume Retype Volume
@@ -86,11 +86,11 @@ func (c *Client) ConfigureBackupPolicy(ctx context.Context, VolumeID core.UUID, 
 // POST /v2/block-storage/volumes/{volume_id}/retype/
 func (c *Client) RetypeVolume(ctx context.Context, VolumeID core.UUID, params RetypeVolumeParams, body VolumeRetypeSchema) error {
 	genParams := params
-	resp, err := c.gen.RetypeVolumeWithResponse(ctx, VolumeID, &genParams, body)
+	resp, err := c.gen.RetypeVolume(ctx, VolumeID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ExtendVolume Extend Volume
@@ -98,11 +98,11 @@ func (c *Client) RetypeVolume(ctx context.Context, VolumeID core.UUID, params Re
 // POST /v2/block-storage/volumes/{volume_id}/extend/
 func (c *Client) ExtendVolume(ctx context.Context, VolumeID core.UUID, params ExtendVolumeParams, body VolumeExtendSchema) error {
 	genParams := params
-	resp, err := c.gen.ExtendVolumeWithResponse(ctx, VolumeID, &genParams, body)
+	resp, err := c.gen.ExtendVolume(ctx, VolumeID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // SetVolumeSnapshotPolicy Set Volume Snapshot Policy
@@ -110,11 +110,11 @@ func (c *Client) ExtendVolume(ctx context.Context, VolumeID core.UUID, params Ex
 // PUT /v2/block-storage/volumes/{volume_id}/snapshot-policy/
 func (c *Client) SetVolumeSnapshotPolicy(ctx context.Context, VolumeID core.UUID, params SetVolumeSnapshotPolicyParams, body VolumeSnapshotPolicyUpdateSchema) error {
 	genParams := params
-	resp, err := c.gen.SetVolumeSnapshotPolicyWithResponse(ctx, VolumeID, &genParams, body)
+	resp, err := c.gen.SetVolumeSnapshotPolicy(ctx, VolumeID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListVolumeBackups List Volume Backups
@@ -122,11 +122,11 @@ func (c *Client) SetVolumeSnapshotPolicy(ctx context.Context, VolumeID core.UUID
 // GET /v2/block-storage/volume-backups/
 func (c *Client) ListVolumeBackups(ctx context.Context, params ListVolumeBackupsParams) (*PagedVolumeBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVolumeBackupsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVolumeBackups(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVolumeBackupSchema](resp, 200)
 }
 
 // CreateVolumeBackup Create Volume Backup
@@ -134,11 +134,11 @@ func (c *Client) ListVolumeBackups(ctx context.Context, params ListVolumeBackups
 // POST /v2/block-storage/volume-backups/
 func (c *Client) CreateVolumeBackup(ctx context.Context, params CreateVolumeBackupParams, body VolumeBackupCreateSchema) (*VolumeBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateVolumeBackupWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateVolumeBackup(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[VolumeBackupSchema](resp, 201)
 }
 
 // GetVolumeBackup Get Volume Backup
@@ -146,11 +146,11 @@ func (c *Client) CreateVolumeBackup(ctx context.Context, params CreateVolumeBack
 // GET /v2/block-storage/volume-backups/{volume_backup_id}/
 func (c *Client) GetVolumeBackup(ctx context.Context, VolumeBackupID core.UUID, params GetVolumeBackupParams) (*VolumeBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetVolumeBackupWithResponse(ctx, VolumeBackupID, &genParams)
+	resp, err := c.gen.GetVolumeBackup(ctx, VolumeBackupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeBackupSchema](resp, 200)
 }
 
 // UpdateVolumeBackup Update Volume Backup
@@ -158,11 +158,11 @@ func (c *Client) GetVolumeBackup(ctx context.Context, VolumeBackupID core.UUID, 
 // PUT /v2/block-storage/volume-backups/{volume_backup_id}/
 func (c *Client) UpdateVolumeBackup(ctx context.Context, VolumeBackupID core.UUID, params UpdateVolumeBackupParams, body VolumeBackupUpdateSchema) (*VolumeBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateVolumeBackupWithResponse(ctx, VolumeBackupID, &genParams, body)
+	resp, err := c.gen.UpdateVolumeBackup(ctx, VolumeBackupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeBackupSchema](resp, 200)
 }
 
 // PartialUpdateVolumeBackup Partial Update Volume Backup
@@ -170,11 +170,11 @@ func (c *Client) UpdateVolumeBackup(ctx context.Context, VolumeBackupID core.UUI
 // PATCH /v2/block-storage/volume-backups/{volume_backup_id}/
 func (c *Client) PartialUpdateVolumeBackup(ctx context.Context, VolumeBackupID core.UUID, params PartialUpdateVolumeBackupParams, body VolumeBackupPartialUpdateSchema) (*VolumeBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateVolumeBackupWithResponse(ctx, VolumeBackupID, &genParams, body)
+	resp, err := c.gen.PartialUpdateVolumeBackup(ctx, VolumeBackupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeBackupSchema](resp, 200)
 }
 
 // DeleteVolumeBackup Delete Volume Backup
@@ -182,11 +182,11 @@ func (c *Client) PartialUpdateVolumeBackup(ctx context.Context, VolumeBackupID c
 // DELETE /v2/block-storage/volume-backups/{volume_backup_id}/
 func (c *Client) DeleteVolumeBackup(ctx context.Context, VolumeBackupID core.UUID, params DeleteVolumeBackupParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteVolumeBackupWithResponse(ctx, VolumeBackupID, &genParams)
+	resp, err := c.gen.DeleteVolumeBackup(ctx, VolumeBackupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // RestoreVolumeBackup Restore Volume Backup
@@ -194,11 +194,11 @@ func (c *Client) DeleteVolumeBackup(ctx context.Context, VolumeBackupID core.UUI
 // POST /v2/block-storage/volume-backups/{volume_backup_id}/restore/
 func (c *Client) RestoreVolumeBackup(ctx context.Context, VolumeBackupID core.UUID, params RestoreVolumeBackupParams, body VolumeBackupRestoreSchema) error {
 	genParams := params
-	resp, err := c.gen.RestoreVolumeBackupWithResponse(ctx, VolumeBackupID, &genParams, body)
+	resp, err := c.gen.RestoreVolumeBackup(ctx, VolumeBackupID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListVolumeBackupPolicies List Volume Backup Policies
@@ -206,11 +206,11 @@ func (c *Client) RestoreVolumeBackup(ctx context.Context, VolumeBackupID core.UU
 // GET /v2/block-storage/volume-backup-policies/
 func (c *Client) ListVolumeBackupPolicies(ctx context.Context, params ListVolumeBackupPoliciesParams) (*PagedVolumeBackupPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVolumeBackupPoliciesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVolumeBackupPolicies(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVolumeBackupPolicySchema](resp, 200)
 }
 
 // CreateVolumeBackupPolicy Create Volume Backup Policy
@@ -218,11 +218,11 @@ func (c *Client) ListVolumeBackupPolicies(ctx context.Context, params ListVolume
 // POST /v2/block-storage/volume-backup-policies/
 func (c *Client) CreateVolumeBackupPolicy(ctx context.Context, params CreateVolumeBackupPolicyParams, body VolumeBackupPolicyCreateSchema) (*VolumeBackupPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateVolumeBackupPolicyWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateVolumeBackupPolicy(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[VolumeBackupPolicySchema](resp, 201)
 }
 
 // GetVolumeBackupPolicy Get Volume Backup Policy
@@ -230,11 +230,11 @@ func (c *Client) CreateVolumeBackupPolicy(ctx context.Context, params CreateVolu
 // GET /v2/block-storage/volume-backup-policies/{volume_backup_policy_id}/
 func (c *Client) GetVolumeBackupPolicy(ctx context.Context, VolumeBackupPolicyID core.UUID, params GetVolumeBackupPolicyParams) (*VolumeBackupPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.GetVolumeBackupPolicyWithResponse(ctx, VolumeBackupPolicyID, &genParams)
+	resp, err := c.gen.GetVolumeBackupPolicy(ctx, VolumeBackupPolicyID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeBackupPolicySchema](resp, 200)
 }
 
 // UpdateVolumeBackupPolicy Update Volume Backup Policy
@@ -242,11 +242,11 @@ func (c *Client) GetVolumeBackupPolicy(ctx context.Context, VolumeBackupPolicyID
 // PUT /v2/block-storage/volume-backup-policies/{volume_backup_policy_id}/
 func (c *Client) UpdateVolumeBackupPolicy(ctx context.Context, VolumeBackupPolicyID core.UUID, params UpdateVolumeBackupPolicyParams, body VolumeBackupPolicyUpdateSchema) (*VolumeBackupPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateVolumeBackupPolicyWithResponse(ctx, VolumeBackupPolicyID, &genParams, body)
+	resp, err := c.gen.UpdateVolumeBackupPolicy(ctx, VolumeBackupPolicyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeBackupPolicySchema](resp, 200)
 }
 
 // PartialUpdateVolumeBackupPolicy Partial Update Volume Backup Policy
@@ -254,11 +254,11 @@ func (c *Client) UpdateVolumeBackupPolicy(ctx context.Context, VolumeBackupPolic
 // PATCH /v2/block-storage/volume-backup-policies/{volume_backup_policy_id}/
 func (c *Client) PartialUpdateVolumeBackupPolicy(ctx context.Context, VolumeBackupPolicyID core.UUID, params PartialUpdateVolumeBackupPolicyParams, body VolumeBackupPolicyPartialUpdateSchema) (*VolumeBackupPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateVolumeBackupPolicyWithResponse(ctx, VolumeBackupPolicyID, &genParams, body)
+	resp, err := c.gen.PartialUpdateVolumeBackupPolicy(ctx, VolumeBackupPolicyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeBackupPolicySchema](resp, 200)
 }
 
 // DeleteVolumeBackupPolicy Delete Volume Backup Policy
@@ -266,11 +266,11 @@ func (c *Client) PartialUpdateVolumeBackupPolicy(ctx context.Context, VolumeBack
 // DELETE /v2/block-storage/volume-backup-policies/{volume_backup_policy_id}/
 func (c *Client) DeleteVolumeBackupPolicy(ctx context.Context, VolumeBackupPolicyID core.UUID, params DeleteVolumeBackupPolicyParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteVolumeBackupPolicyWithResponse(ctx, VolumeBackupPolicyID, &genParams)
+	resp, err := c.gen.DeleteVolumeBackupPolicy(ctx, VolumeBackupPolicyID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListSnapshotPolicies List Snapshot Policies
@@ -278,11 +278,11 @@ func (c *Client) DeleteVolumeBackupPolicy(ctx context.Context, VolumeBackupPolic
 // GET /v2/block-storage/snapshot-policies/
 func (c *Client) ListSnapshotPolicies(ctx context.Context, params ListSnapshotPoliciesParams) (*PagedSnapshotPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListSnapshotPoliciesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListSnapshotPolicies(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedSnapshotPolicySchema](resp, 200)
 }
 
 // CreateSnapshotPolicy Create Snapshot Policy
@@ -290,11 +290,11 @@ func (c *Client) ListSnapshotPolicies(ctx context.Context, params ListSnapshotPo
 // POST /v2/block-storage/snapshot-policies/
 func (c *Client) CreateSnapshotPolicy(ctx context.Context, params CreateSnapshotPolicyParams, body SnapshotPolicyCreateSchema) (*SnapshotPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateSnapshotPolicyWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateSnapshotPolicy(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[SnapshotPolicySchema](resp, 201)
 }
 
 // GetSnapshotPolicy Get Snapshot Policy
@@ -302,11 +302,11 @@ func (c *Client) CreateSnapshotPolicy(ctx context.Context, params CreateSnapshot
 // GET /v2/block-storage/snapshot-policies/{snapshot_policy_id}/
 func (c *Client) GetSnapshotPolicy(ctx context.Context, SnapshotPolicyID core.UUID, params GetSnapshotPolicyParams) (*SnapshotPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.GetSnapshotPolicyWithResponse(ctx, SnapshotPolicyID, &genParams)
+	resp, err := c.gen.GetSnapshotPolicy(ctx, SnapshotPolicyID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SnapshotPolicySchema](resp, 200)
 }
 
 // UpdateSnapshotPolicy Update Snapshot Policy
@@ -314,11 +314,11 @@ func (c *Client) GetSnapshotPolicy(ctx context.Context, SnapshotPolicyID core.UU
 // PUT /v2/block-storage/snapshot-policies/{snapshot_policy_id}/
 func (c *Client) UpdateSnapshotPolicy(ctx context.Context, SnapshotPolicyID core.UUID, params UpdateSnapshotPolicyParams, body SnapshotPolicyUpdateSchema) (*SnapshotPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateSnapshotPolicyWithResponse(ctx, SnapshotPolicyID, &genParams, body)
+	resp, err := c.gen.UpdateSnapshotPolicy(ctx, SnapshotPolicyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SnapshotPolicySchema](resp, 200)
 }
 
 // PartialUpdateSnapshotPolicy Partial Update Snapshot Policy
@@ -326,11 +326,11 @@ func (c *Client) UpdateSnapshotPolicy(ctx context.Context, SnapshotPolicyID core
 // PATCH /v2/block-storage/snapshot-policies/{snapshot_policy_id}/
 func (c *Client) PartialUpdateSnapshotPolicy(ctx context.Context, SnapshotPolicyID core.UUID, params PartialUpdateSnapshotPolicyParams, body SnapshotPolicyPartialUpdateSchema) (*SnapshotPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateSnapshotPolicyWithResponse(ctx, SnapshotPolicyID, &genParams, body)
+	resp, err := c.gen.PartialUpdateSnapshotPolicy(ctx, SnapshotPolicyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SnapshotPolicySchema](resp, 200)
 }
 
 // DeleteSnapshotPolicy Delete Snapshot Policy
@@ -338,11 +338,11 @@ func (c *Client) PartialUpdateSnapshotPolicy(ctx context.Context, SnapshotPolicy
 // DELETE /v2/block-storage/snapshot-policies/{snapshot_policy_id}/
 func (c *Client) DeleteSnapshotPolicy(ctx context.Context, SnapshotPolicyID core.UUID, params DeleteSnapshotPolicyParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteSnapshotPolicyWithResponse(ctx, SnapshotPolicyID, &genParams)
+	resp, err := c.gen.DeleteSnapshotPolicy(ctx, SnapshotPolicyID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListVolumeSnapshots List Volume Snapshots
@@ -350,11 +350,11 @@ func (c *Client) DeleteSnapshotPolicy(ctx context.Context, SnapshotPolicyID core
 // GET /v2/block-storage/volume-snapshots/
 func (c *Client) ListVolumeSnapshots(ctx context.Context, params ListVolumeSnapshotsParams) (*PagedVolumeSnapshotSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVolumeSnapshotsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVolumeSnapshots(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVolumeSnapshotSchema](resp, 200)
 }
 
 // CreateVolumeSnapshot Create Volume Snapshot
@@ -362,11 +362,11 @@ func (c *Client) ListVolumeSnapshots(ctx context.Context, params ListVolumeSnaps
 // POST /v2/block-storage/volume-snapshots/
 func (c *Client) CreateVolumeSnapshot(ctx context.Context, params CreateVolumeSnapshotParams, body VolumeSnapshotCreateSchema) (*VolumeSnapshotSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateVolumeSnapshotWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateVolumeSnapshot(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[VolumeSnapshotSchema](resp, 201)
 }
 
 // GetVolumeSnapshot Get Volume Snapshot
@@ -374,11 +374,11 @@ func (c *Client) CreateVolumeSnapshot(ctx context.Context, params CreateVolumeSn
 // GET /v2/block-storage/volume-snapshots/{volume_snapshot_id}/
 func (c *Client) GetVolumeSnapshot(ctx context.Context, VolumeSnapshotID core.UUID, params GetVolumeSnapshotParams) (*VolumeSnapshotSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetVolumeSnapshotWithResponse(ctx, VolumeSnapshotID, &genParams)
+	resp, err := c.gen.GetVolumeSnapshot(ctx, VolumeSnapshotID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeSnapshotSchema](resp, 200)
 }
 
 // UpdateVolumeSnapshot Update Volume Snapshot
@@ -386,11 +386,11 @@ func (c *Client) GetVolumeSnapshot(ctx context.Context, VolumeSnapshotID core.UU
 // PATCH /v2/block-storage/volume-snapshots/{volume_snapshot_id}/
 func (c *Client) UpdateVolumeSnapshot(ctx context.Context, VolumeSnapshotID core.UUID, params UpdateVolumeSnapshotParams, body VolumeSnapshotPartialUpdateSchema) (*VolumeSnapshotSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateVolumeSnapshotWithResponse(ctx, VolumeSnapshotID, &genParams, body)
+	resp, err := c.gen.UpdateVolumeSnapshot(ctx, VolumeSnapshotID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeSnapshotSchema](resp, 200)
 }
 
 // DeleteVolumeSnapshot Delete Volume Snapshot
@@ -398,11 +398,11 @@ func (c *Client) UpdateVolumeSnapshot(ctx context.Context, VolumeSnapshotID core
 // DELETE /v2/block-storage/volume-snapshots/{volume_snapshot_id}/
 func (c *Client) DeleteVolumeSnapshot(ctx context.Context, VolumeSnapshotID core.UUID, params DeleteVolumeSnapshotParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteVolumeSnapshotWithResponse(ctx, VolumeSnapshotID, &genParams)
+	resp, err := c.gen.DeleteVolumeSnapshot(ctx, VolumeSnapshotID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListVolumeTypes List Volume Types
@@ -410,22 +410,22 @@ func (c *Client) DeleteVolumeSnapshot(ctx context.Context, VolumeSnapshotID core
 // GET /v2/block-storage/volume-types/
 func (c *Client) ListVolumeTypes(ctx context.Context, params ListVolumeTypesParams) (*PagedVolumeTypeSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVolumeTypesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVolumeTypes(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVolumeTypeSchema](resp, 200)
 }
 
 // GetVolumeType Get Volume Type
 //
 // GET /v2/block-storage/volume-types/{volume_type_id}/
 func (c *Client) GetVolumeType(ctx context.Context, VolumeTypeID core.UUID) (*VolumeTypeSchema, error) {
-	resp, err := c.gen.GetVolumeTypeWithResponse(ctx, VolumeTypeID)
+	resp, err := c.gen.GetVolumeType(ctx, VolumeTypeID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeTypeSchema](resp, 200)
 }
 
 // ListVolumeIter returns an iterator over all VolumeSchema pages.

@@ -14,11 +14,11 @@ import (
 // GET /v2/baremetal/baremetals/
 func (c *Client) ListBaremetalInstances(ctx context.Context, params ListBaremetalInstancesParams) (*PagedBaremetalInstanceSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListBaremetalInstancesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListBaremetalInstances(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedBaremetalInstanceSchema](resp, 200)
 }
 
 // CreateBaremetalInstance Create Baremetal Instance
@@ -26,11 +26,11 @@ func (c *Client) ListBaremetalInstances(ctx context.Context, params ListBaremeta
 // POST /v2/baremetal/baremetals/
 func (c *Client) CreateBaremetalInstance(ctx context.Context, params CreateBaremetalInstanceParams, body BaremetalInstanceCreateSchema) (*BaremetalInstanceSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateBaremetalInstanceWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateBaremetalInstance(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[BaremetalInstanceSchema](resp, 201)
 }
 
 // GetBaremetalInstance Get Baremetal Instance
@@ -38,11 +38,11 @@ func (c *Client) CreateBaremetalInstance(ctx context.Context, params CreateBarem
 // GET /v2/baremetal/baremetals/{instance_id}/
 func (c *Client) GetBaremetalInstance(ctx context.Context, InstanceID core.UUID, params GetBaremetalInstanceParams) (*BaremetalInstanceSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetBaremetalInstanceWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.GetBaremetalInstance(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[BaremetalInstanceSchema](resp, 200)
 }
 
 // UpdateBaremetalInstance Update Baremetal Instance
@@ -50,11 +50,11 @@ func (c *Client) GetBaremetalInstance(ctx context.Context, InstanceID core.UUID,
 // PATCH /v2/baremetal/baremetals/{instance_id}/
 func (c *Client) UpdateBaremetalInstance(ctx context.Context, InstanceID core.UUID, params UpdateBaremetalInstanceParams, body BaremetalInstancePartialUpdateSchema) (*BaremetalInstanceSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateBaremetalInstanceWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.UpdateBaremetalInstance(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[BaremetalInstanceSchema](resp, 200)
 }
 
 // DeleteBaremetalInstance Delete Baremetal Instance
@@ -62,11 +62,11 @@ func (c *Client) UpdateBaremetalInstance(ctx context.Context, InstanceID core.UU
 // DELETE /v2/baremetal/baremetals/{instance_id}/
 func (c *Client) DeleteBaremetalInstance(ctx context.Context, InstanceID core.UUID, params DeleteBaremetalInstanceParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteBaremetalInstanceWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.DeleteBaremetalInstance(ctx, InstanceID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListSuperClusters List Super Clusters
@@ -74,11 +74,11 @@ func (c *Client) DeleteBaremetalInstance(ctx context.Context, InstanceID core.UU
 // GET /v2/baremetal/super-clusters/
 func (c *Client) ListSuperClusters(ctx context.Context, params ListSuperClustersParams) (*PagedSuperClusterSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListSuperClustersWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListSuperClusters(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedSuperClusterSchema](resp, 200)
 }
 
 // CreateSuperCluster Create Super Cluster
@@ -86,11 +86,11 @@ func (c *Client) ListSuperClusters(ctx context.Context, params ListSuperClusters
 // POST /v2/baremetal/super-clusters/
 func (c *Client) CreateSuperCluster(ctx context.Context, params CreateSuperClusterParams, body SuperClusterCreateSchema) (*SuperClusterDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateSuperClusterWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateSuperCluster(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[SuperClusterDetailSchema](resp, 201)
 }
 
 // GetSuperCluster Get Super Cluster
@@ -98,11 +98,11 @@ func (c *Client) CreateSuperCluster(ctx context.Context, params CreateSuperClust
 // GET /v2/baremetal/super-clusters/{super_cluster_id}/
 func (c *Client) GetSuperCluster(ctx context.Context, SuperClusterID core.UUID, params GetSuperClusterParams) (*SuperClusterDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetSuperClusterWithResponse(ctx, SuperClusterID, &genParams)
+	resp, err := c.gen.GetSuperCluster(ctx, SuperClusterID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SuperClusterDetailSchema](resp, 200)
 }
 
 // UpdateSuperCluster Update Super Cluster
@@ -110,11 +110,11 @@ func (c *Client) GetSuperCluster(ctx context.Context, SuperClusterID core.UUID, 
 // PATCH /v2/baremetal/super-clusters/{super_cluster_id}/
 func (c *Client) UpdateSuperCluster(ctx context.Context, SuperClusterID core.UUID, params UpdateSuperClusterParams, body SuperClusterPartialUpdateSchema) (*SuperClusterDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateSuperClusterWithResponse(ctx, SuperClusterID, &genParams, body)
+	resp, err := c.gen.UpdateSuperCluster(ctx, SuperClusterID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SuperClusterDetailSchema](resp, 200)
 }
 
 // DeleteSuperCluster Delete Super Cluster
@@ -122,11 +122,35 @@ func (c *Client) UpdateSuperCluster(ctx context.Context, SuperClusterID core.UUI
 // DELETE /v2/baremetal/super-clusters/{super_cluster_id}/
 func (c *Client) DeleteSuperCluster(ctx context.Context, SuperClusterID core.UUID, params DeleteSuperClusterParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteSuperClusterWithResponse(ctx, SuperClusterID, &genParams)
+	resp, err := c.gen.DeleteSuperCluster(ctx, SuperClusterID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
+}
+
+// AddSuperClusterBaremetal Add Super Cluster Baremetal
+//
+// POST /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/
+func (c *Client) AddSuperClusterBaremetal(ctx context.Context, SuperClusterID core.UUID, params AddSuperClusterBaremetalParams, body SuperClusterBaremetalCreateSchema) (*BaremetalInstanceSchema, error) {
+	genParams := params
+	resp, err := c.gen.AddSuperClusterBaremetal(ctx, SuperClusterID, &genParams, body)
+	if err != nil {
+		return nil, err
+	}
+	return core.DecodeResponse[BaremetalInstanceSchema](resp, 201)
+}
+
+// RemoveSuperClusterBaremetal Remove Super Cluster Baremetal
+//
+// DELETE /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/{instance_id}/
+func (c *Client) RemoveSuperClusterBaremetal(ctx context.Context, SuperClusterID core.UUID, InstanceID core.UUID, params RemoveSuperClusterBaremetalParams) error {
+	genParams := params
+	resp, err := c.gen.RemoveSuperClusterBaremetal(ctx, SuperClusterID, InstanceID, &genParams)
+	if err != nil {
+		return err
+	}
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListBaremetalInstancesIter returns an iterator over all BaremetalInstanceSchema pages.

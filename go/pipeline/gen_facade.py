@@ -119,7 +119,7 @@ def apply_pagination(o, op, schemas):
 class Op:
     __slots__ = ('op_id', 'method', 'path', 'summary',
                  'path_params', 'query_params', 'header_params',
-                 'body', 'resp_type', 'resp_schema', 'resp_codes',
+                 'body', 'resp_schema', 'resp_codes',
                  'is_list', 'item_type', 'no_body',
                  'page_param', 'size_param', 'items_field', 'total_field')
 
@@ -132,7 +132,6 @@ class Op:
         self.query_params = []
         self.header_params = []
         self.body = None
-        self.resp_type = ''       # gen response wrapper, e.g. CreateVolumeResponse
         self.resp_schema = None   # payload type, e.g. VolumeDetailSchema
         self.resp_codes = []      # documented success statuses, in numeric order
         self.is_list = False
@@ -226,7 +225,6 @@ def parse_ops(spec, tag):
                 if payload_ref is None:
                     payload_ref = ref
                     o.resp_schema = ref_name(ref)
-                    o.resp_type = pascal(o.op_id) + 'Response'
                     apply_pagination(o, op, schemas)
                 elif ref != payload_ref:
                     _fail_response(o, 'success responses %s and %s use different '
@@ -365,7 +363,7 @@ const SpecVersion = ''' + json.dumps(spec_version) + '''
 
 // Client wraps the generated API client and exposes typed facade methods.
 type Client struct {
-\tgen *gen.ClientWithResponses
+\tgen *gen.Client
 }
 
 // NewClient creates a new Client for the given server URL.
@@ -388,7 +386,7 @@ func NewClient(server string, opts ...Option) (*Client, error) {
 \t}
 \tgenOpts = append(genOpts, gen.WithHTTPClient(cfg.HTTPClient))
 
-\tc, err := gen.NewClientWithResponses(server, genOpts...)
+\tc, err := gen.NewClient(server, genOpts...)
 \tif err != nil {
 \t\treturn nil, err
 \t}
@@ -534,7 +532,12 @@ def gen_operations(svc, ops, module_path):
         if has_params:
             lines.append('\tgenParams := params')
 
-        # --- Call the generated WithResponse method ---
+        # --- Call the raw generated client method ---
+        # The facade reads the *http.Response itself and never uses the
+        # oapi-codegen Parse*Response helpers. Those helpers decode documented
+        # error statuses first and return a bare JSON error when the body is
+        # not JSON (for example a gateway HTML page sent as application/json),
+        # so the caller would never get an *APIError.
         call = ['ctx']
         for pp in o.path_params:
             call.append(pp['go_name'])
@@ -544,7 +547,7 @@ def gen_operations(svc, ops, module_path):
             call.append('body')
         call_str = ', '.join(call)
 
-        lines.append('\tresp, err := c.gen.' + name + 'WithResponse(' + call_str + ')')
+        lines.append('\tresp, err := c.gen.' + name + '(' + call_str + ')')
         lines.append('\tif err != nil {')
         if o.no_body:
             lines.append('\t\treturn err')
@@ -557,12 +560,9 @@ def gen_operations(svc, ops, module_path):
         # function ends in a return.
         codes_str = ', '.join(o.resp_codes)
         if o.no_body:
-            lines.append('\treturn core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, ' + codes_str + ')')
+            lines.append('\treturn core.DecodeEmptyResponse(resp, ' + codes_str + ')')
         else:
-            fields = ', '.join('resp.JSON' + c for c in o.resp_codes)
-            if len(o.resp_codes) > 1:
-                fields = 'core.FirstNonNil(' + fields + ')'
-            lines.append('\treturn core.ParseResponse(resp.HTTPResponse, resp.Body, ' + fields + ', ' + codes_str + ')')
+            lines.append('\treturn core.DecodeResponse[' + o.resp_schema + '](resp, ' + codes_str + ')')
 
         lines.append('}')
         lines.append('')

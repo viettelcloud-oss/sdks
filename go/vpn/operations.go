@@ -14,11 +14,11 @@ import (
 // GET /v2/vpn/servers/
 func (c *Client) ListVpnServers(ctx context.Context, params ListVpnServersParams) (*PagedVPNServerSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVpnServersWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVpnServers(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVPNServerSchema](resp, 200)
 }
 
 // CreateVpnServer Create Vpn Server
@@ -26,11 +26,11 @@ func (c *Client) ListVpnServers(ctx context.Context, params ListVpnServersParams
 // POST /v2/vpn/servers/
 func (c *Client) CreateVpnServer(ctx context.Context, params CreateVpnServerParams, body VPNServerCreateSchema) (*VPNServerSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateVpnServerWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateVpnServer(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[VPNServerSchema](resp, 201)
 }
 
 // GetVpnServer Get Vpn Server
@@ -38,11 +38,11 @@ func (c *Client) CreateVpnServer(ctx context.Context, params CreateVpnServerPara
 // GET /v2/vpn/servers/{server_id}/
 func (c *Client) GetVpnServer(ctx context.Context, ServerID core.UUID, params GetVpnServerParams) (*VPNServerSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetVpnServerWithResponse(ctx, ServerID, &genParams)
+	resp, err := c.gen.GetVpnServer(ctx, ServerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPNServerSchema](resp, 200)
 }
 
 // UpdateVpnServer Update Vpn Server
@@ -50,11 +50,11 @@ func (c *Client) GetVpnServer(ctx context.Context, ServerID core.UUID, params Ge
 // PUT /v2/vpn/servers/{server_id}/
 func (c *Client) UpdateVpnServer(ctx context.Context, ServerID core.UUID, params UpdateVpnServerParams, body VPNServerUpdateSchema) (*VPNServerSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateVpnServerWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.UpdateVpnServer(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPNServerSchema](resp, 200)
 }
 
 // DeleteVpnServer Delete Vpn Server
@@ -62,11 +62,11 @@ func (c *Client) UpdateVpnServer(ctx context.Context, ServerID core.UUID, params
 // DELETE /v2/vpn/servers/{server_id}/
 func (c *Client) DeleteVpnServer(ctx context.Context, ServerID core.UUID, params DeleteVpnServerParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteVpnServerWithResponse(ctx, ServerID, &genParams)
+	resp, err := c.gen.DeleteVpnServer(ctx, ServerID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // AttachVpnServerSubnets Attach Vpn Server Subnets
@@ -74,11 +74,11 @@ func (c *Client) DeleteVpnServer(ctx context.Context, ServerID core.UUID, params
 // POST /v2/vpn/servers/{server_id}/attach-subnets/
 func (c *Client) AttachVpnServerSubnets(ctx context.Context, ServerID core.UUID, params AttachVpnServerSubnetsParams, body VPNServerPrivateSubnetSchema) error {
 	genParams := params
-	resp, err := c.gen.AttachVpnServerSubnetsWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.AttachVpnServerSubnets(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // DetachVpnServerSubnets Detach Vpn Server Subnets
@@ -86,11 +86,11 @@ func (c *Client) AttachVpnServerSubnets(ctx context.Context, ServerID core.UUID,
 // POST /v2/vpn/servers/{server_id}/detach-subnets/
 func (c *Client) DetachVpnServerSubnets(ctx context.Context, ServerID core.UUID, params DetachVpnServerSubnetsParams, body VPNServerPrivateSubnetSchema) error {
 	genParams := params
-	resp, err := c.gen.DetachVpnServerSubnetsWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.DetachVpnServerSubnets(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // GetVpnServerOpenvpnClientConfig Get Vpn Server Openvpn Client Config
@@ -98,11 +98,11 @@ func (c *Client) DetachVpnServerSubnets(ctx context.Context, ServerID core.UUID,
 // GET /v2/vpn/servers/{server_id}/openvpn-client-config/
 func (c *Client) GetVpnServerOpenvpnClientConfig(ctx context.Context, ServerID core.UUID, params GetVpnServerOpenvpnClientConfigParams) (*VPNServerClientConfigSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetVpnServerOpenvpnClientConfigWithResponse(ctx, ServerID, &genParams)
+	resp, err := c.gen.GetVpnServerOpenvpnClientConfig(ctx, ServerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPNServerClientConfigSchema](resp, 200)
 }
 
 // UpdateVpnServerOpenvpnCrl Update Vpn Server Openvpn Crl
@@ -110,11 +110,11 @@ func (c *Client) GetVpnServerOpenvpnClientConfig(ctx context.Context, ServerID c
 // PUT /v2/vpn/servers/{server_id}/openvpn-crl/
 func (c *Client) UpdateVpnServerOpenvpnCrl(ctx context.Context, ServerID core.UUID, params UpdateVpnServerOpenvpnCrlParams, body VPNServerImportCrlSchema) error {
 	genParams := params
-	resp, err := c.gen.UpdateVpnServerOpenvpnCrlWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.UpdateVpnServerOpenvpnCrl(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListWireguardConnections List Wireguard Connections
@@ -122,11 +122,11 @@ func (c *Client) UpdateVpnServerOpenvpnCrl(ctx context.Context, ServerID core.UU
 // GET /v2/vpn/wireguard-connections/
 func (c *Client) ListWireguardConnections(ctx context.Context, params ListWireguardConnectionsParams) (*PagedWireguardVPNConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListWireguardConnectionsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListWireguardConnections(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedWireguardVPNConnectionSchema](resp, 200)
 }
 
 // CreateWireguardConnection Create Wireguard Connection
@@ -134,11 +134,11 @@ func (c *Client) ListWireguardConnections(ctx context.Context, params ListWiregu
 // POST /v2/vpn/wireguard-connections/
 func (c *Client) CreateWireguardConnection(ctx context.Context, params CreateWireguardConnectionParams, body WireguardConnectionCreateSchema) (*WireguardVPNConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateWireguardConnectionWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateWireguardConnection(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[WireguardVPNConnectionSchema](resp, 201)
 }
 
 // GetWireguardConnection Get Wireguard Connection
@@ -146,11 +146,11 @@ func (c *Client) CreateWireguardConnection(ctx context.Context, params CreateWir
 // GET /v2/vpn/wireguard-connections/{connection_id}/
 func (c *Client) GetWireguardConnection(ctx context.Context, ConnectionID core.UUID, params GetWireguardConnectionParams) (*WireguardVPNConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetWireguardConnectionWithResponse(ctx, ConnectionID, &genParams)
+	resp, err := c.gen.GetWireguardConnection(ctx, ConnectionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[WireguardVPNConnectionSchema](resp, 200)
 }
 
 // UpdateWireguardConnection Update Wireguard Connection
@@ -158,11 +158,11 @@ func (c *Client) GetWireguardConnection(ctx context.Context, ConnectionID core.U
 // PUT /v2/vpn/wireguard-connections/{connection_id}/
 func (c *Client) UpdateWireguardConnection(ctx context.Context, ConnectionID core.UUID, params UpdateWireguardConnectionParams, body WireguardConnectionUpdateSchema) (*WireguardVPNConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateWireguardConnectionWithResponse(ctx, ConnectionID, &genParams, body)
+	resp, err := c.gen.UpdateWireguardConnection(ctx, ConnectionID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[WireguardVPNConnectionSchema](resp, 200)
 }
 
 // DeleteWireguardConnection Delete Wireguard Connection
@@ -170,11 +170,11 @@ func (c *Client) UpdateWireguardConnection(ctx context.Context, ConnectionID cor
 // DELETE /v2/vpn/wireguard-connections/{connection_id}/
 func (c *Client) DeleteWireguardConnection(ctx context.Context, ConnectionID core.UUID, params DeleteWireguardConnectionParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteWireguardConnectionWithResponse(ctx, ConnectionID, &genParams)
+	resp, err := c.gen.DeleteWireguardConnection(ctx, ConnectionID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // AttachWireguardConnectionSubnets Attach Wireguard Connection Subnets
@@ -182,11 +182,11 @@ func (c *Client) DeleteWireguardConnection(ctx context.Context, ConnectionID cor
 // POST /v2/vpn/wireguard-connections/{connection_id}/attach-subnets/
 func (c *Client) AttachWireguardConnectionSubnets(ctx context.Context, ConnectionID core.UUID, params AttachWireguardConnectionSubnetsParams, body WGConnectionPrivateSubnetSchema) (*WireguardVPNConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.AttachWireguardConnectionSubnetsWithResponse(ctx, ConnectionID, &genParams, body)
+	resp, err := c.gen.AttachWireguardConnectionSubnets(ctx, ConnectionID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON202, 202)
+	return core.DecodeResponse[WireguardVPNConnectionSchema](resp, 202)
 }
 
 // DetachWireguardConnectionSubnets Detach Wireguard Connection Subnets
@@ -194,11 +194,11 @@ func (c *Client) AttachWireguardConnectionSubnets(ctx context.Context, Connectio
 // POST /v2/vpn/wireguard-connections/{connection_id}/detach-subnets/
 func (c *Client) DetachWireguardConnectionSubnets(ctx context.Context, ConnectionID core.UUID, params DetachWireguardConnectionSubnetsParams, body WGConnectionPrivateSubnetSchema) (*WireguardVPNConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.DetachWireguardConnectionSubnetsWithResponse(ctx, ConnectionID, &genParams, body)
+	resp, err := c.gen.DetachWireguardConnectionSubnets(ctx, ConnectionID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON202, 202)
+	return core.DecodeResponse[WireguardVPNConnectionSchema](resp, 202)
 }
 
 // ListWireguardC2sConnections List Wireguard C2S Connections
@@ -206,11 +206,11 @@ func (c *Client) DetachWireguardConnectionSubnets(ctx context.Context, Connectio
 // GET /v2/vpn/wireguard-c2s-connections/
 func (c *Client) ListWireguardC2sConnections(ctx context.Context, params ListWireguardC2sConnectionsParams) (*PagedWireguardVPNC2SConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListWireguardC2sConnectionsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListWireguardC2sConnections(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedWireguardVPNC2SConnectionSchema](resp, 200)
 }
 
 // CreateWireguardC2sConnection Create Wireguard C2S Connection
@@ -218,11 +218,11 @@ func (c *Client) ListWireguardC2sConnections(ctx context.Context, params ListWir
 // POST /v2/vpn/wireguard-c2s-connections/
 func (c *Client) CreateWireguardC2sConnection(ctx context.Context, params CreateWireguardC2sConnectionParams, body WireguardC2SConnectionCreateSchema) (*WireguardVPNC2SConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateWireguardC2sConnectionWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateWireguardC2sConnection(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[WireguardVPNC2SConnectionSchema](resp, 201)
 }
 
 // GetWireguardC2sConnection Get Wireguard C2S Connection
@@ -230,11 +230,11 @@ func (c *Client) CreateWireguardC2sConnection(ctx context.Context, params Create
 // GET /v2/vpn/wireguard-c2s-connections/{connection_id}/
 func (c *Client) GetWireguardC2sConnection(ctx context.Context, ConnectionID core.UUID, params GetWireguardC2sConnectionParams) (*WireguardVPNC2SConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetWireguardC2sConnectionWithResponse(ctx, ConnectionID, &genParams)
+	resp, err := c.gen.GetWireguardC2sConnection(ctx, ConnectionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[WireguardVPNC2SConnectionSchema](resp, 200)
 }
 
 // UpdateWireguardC2sConnection Update Wireguard C2S Connection
@@ -242,11 +242,11 @@ func (c *Client) GetWireguardC2sConnection(ctx context.Context, ConnectionID cor
 // PUT /v2/vpn/wireguard-c2s-connections/{connection_id}/
 func (c *Client) UpdateWireguardC2sConnection(ctx context.Context, ConnectionID core.UUID, params UpdateWireguardC2sConnectionParams, body WireguardC2SConnectionUpdateSchema) (*WireguardVPNC2SConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateWireguardC2sConnectionWithResponse(ctx, ConnectionID, &genParams, body)
+	resp, err := c.gen.UpdateWireguardC2sConnection(ctx, ConnectionID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[WireguardVPNC2SConnectionSchema](resp, 200)
 }
 
 // DeleteWireguardC2sConnection Delete Wireguard C2S Connection
@@ -254,11 +254,11 @@ func (c *Client) UpdateWireguardC2sConnection(ctx context.Context, ConnectionID 
 // DELETE /v2/vpn/wireguard-c2s-connections/{connection_id}/
 func (c *Client) DeleteWireguardC2sConnection(ctx context.Context, ConnectionID core.UUID, params DeleteWireguardC2sConnectionParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteWireguardC2sConnectionWithResponse(ctx, ConnectionID, &genParams)
+	resp, err := c.gen.DeleteWireguardC2sConnection(ctx, ConnectionID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListVpnGateways List Vpn Gateways
@@ -266,11 +266,11 @@ func (c *Client) DeleteWireguardC2sConnection(ctx context.Context, ConnectionID 
 // GET /v2/vpn/gateways/
 func (c *Client) ListVpnGateways(ctx context.Context, params ListVpnGatewaysParams) (*PagedVPNGatewaySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVpnGatewaysWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVpnGateways(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVPNGatewaySchema](resp, 200)
 }
 
 // CreateVpnGateway Create Vpn Gateway
@@ -278,11 +278,11 @@ func (c *Client) ListVpnGateways(ctx context.Context, params ListVpnGatewaysPara
 // POST /v2/vpn/gateways/
 func (c *Client) CreateVpnGateway(ctx context.Context, params CreateVpnGatewayParams, body VPNGatewayCreateSchema) (*VPNGatewaySchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateVpnGatewayWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateVpnGateway(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[VPNGatewaySchema](resp, 201)
 }
 
 // GetVpnGateway Get Vpn Gateway
@@ -290,11 +290,11 @@ func (c *Client) CreateVpnGateway(ctx context.Context, params CreateVpnGatewayPa
 // GET /v2/vpn/gateways/{gateway_id}/
 func (c *Client) GetVpnGateway(ctx context.Context, GatewayID core.UUID, params GetVpnGatewayParams) (*VPNGatewaySchema, error) {
 	genParams := params
-	resp, err := c.gen.GetVpnGatewayWithResponse(ctx, GatewayID, &genParams)
+	resp, err := c.gen.GetVpnGateway(ctx, GatewayID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPNGatewaySchema](resp, 200)
 }
 
 // UpdateVpnGateway Update Vpn Gateway
@@ -302,11 +302,11 @@ func (c *Client) GetVpnGateway(ctx context.Context, GatewayID core.UUID, params 
 // PUT /v2/vpn/gateways/{gateway_id}/
 func (c *Client) UpdateVpnGateway(ctx context.Context, GatewayID core.UUID, params UpdateVpnGatewayParams, body VPNGatewayUpdateSchema) (*VPNGatewaySchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateVpnGatewayWithResponse(ctx, GatewayID, &genParams, body)
+	resp, err := c.gen.UpdateVpnGateway(ctx, GatewayID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPNGatewaySchema](resp, 200)
 }
 
 // DeleteVpnGateway Delete Vpn Gateway
@@ -314,11 +314,11 @@ func (c *Client) UpdateVpnGateway(ctx context.Context, GatewayID core.UUID, para
 // DELETE /v2/vpn/gateways/{gateway_id}/
 func (c *Client) DeleteVpnGateway(ctx context.Context, GatewayID core.UUID, params DeleteVpnGatewayParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteVpnGatewayWithResponse(ctx, GatewayID, &genParams)
+	resp, err := c.gen.DeleteVpnGateway(ctx, GatewayID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListIpsecVpnConnections List Ipsec Vpn Connections
@@ -326,11 +326,11 @@ func (c *Client) DeleteVpnGateway(ctx context.Context, GatewayID core.UUID, para
 // GET /v2/vpn/ipsec-connections/
 func (c *Client) ListIpsecVpnConnections(ctx context.Context, params ListIpsecVpnConnectionsParams) (*PagedVPNConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListIpsecVpnConnectionsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListIpsecVpnConnections(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVPNConnectionSchema](resp, 200)
 }
 
 // CreateIpsecVpnConnection Create Ipsec Vpn Connection
@@ -338,11 +338,11 @@ func (c *Client) ListIpsecVpnConnections(ctx context.Context, params ListIpsecVp
 // POST /v2/vpn/ipsec-connections/
 func (c *Client) CreateIpsecVpnConnection(ctx context.Context, params CreateIpsecVpnConnectionParams, body VPNConnectionCreateSchema) (*VPNConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateIpsecVpnConnectionWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateIpsecVpnConnection(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[VPNConnectionSchema](resp, 201)
 }
 
 // GetIpsecVpnConnection Get Ipsec Vpn Connection
@@ -350,11 +350,11 @@ func (c *Client) CreateIpsecVpnConnection(ctx context.Context, params CreateIpse
 // GET /v2/vpn/ipsec-connections/{connection_id}/
 func (c *Client) GetIpsecVpnConnection(ctx context.Context, ConnectionID core.UUID, params GetIpsecVpnConnectionParams) (*VPNConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetIpsecVpnConnectionWithResponse(ctx, ConnectionID, &genParams)
+	resp, err := c.gen.GetIpsecVpnConnection(ctx, ConnectionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPNConnectionSchema](resp, 200)
 }
 
 // UpdateIpsecVpnConnection Update Ipsec Vpn Connection
@@ -362,11 +362,11 @@ func (c *Client) GetIpsecVpnConnection(ctx context.Context, ConnectionID core.UU
 // PUT /v2/vpn/ipsec-connections/{connection_id}/
 func (c *Client) UpdateIpsecVpnConnection(ctx context.Context, ConnectionID core.UUID, params UpdateIpsecVpnConnectionParams, body VPNConnectionUpdateSchema) (*VPNConnectionSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateIpsecVpnConnectionWithResponse(ctx, ConnectionID, &genParams, body)
+	resp, err := c.gen.UpdateIpsecVpnConnection(ctx, ConnectionID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPNConnectionSchema](resp, 200)
 }
 
 // DeleteIpsecVpnConnection Delete Ipsec Vpn Connection
@@ -374,11 +374,11 @@ func (c *Client) UpdateIpsecVpnConnection(ctx context.Context, ConnectionID core
 // DELETE /v2/vpn/ipsec-connections/{connection_id}/
 func (c *Client) DeleteIpsecVpnConnection(ctx context.Context, ConnectionID core.UUID, params DeleteIpsecVpnConnectionParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteIpsecVpnConnectionWithResponse(ctx, ConnectionID, &genParams)
+	resp, err := c.gen.DeleteIpsecVpnConnection(ctx, ConnectionID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // IpsecVpnConnectionAttachSubnets Ipsec Vpn Connection Attach Subnets
@@ -386,11 +386,11 @@ func (c *Client) DeleteIpsecVpnConnection(ctx context.Context, ConnectionID core
 // POST /v2/vpn/ipsec-connections/{connection_id}/attach-subnets/
 func (c *Client) IpsecVpnConnectionAttachSubnets(ctx context.Context, ConnectionID core.UUID, params IpsecVpnConnectionAttachSubnetsParams, body VPNConnectionSubnetSchema) error {
 	genParams := params
-	resp, err := c.gen.IpsecVpnConnectionAttachSubnetsWithResponse(ctx, ConnectionID, &genParams, body)
+	resp, err := c.gen.IpsecVpnConnectionAttachSubnets(ctx, ConnectionID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // IpsecVpnConnectionDetachSubnets Ipsec Vpn Connection Detach Subnets
@@ -398,11 +398,11 @@ func (c *Client) IpsecVpnConnectionAttachSubnets(ctx context.Context, Connection
 // POST /v2/vpn/ipsec-connections/{connection_id}/detach-subnets/
 func (c *Client) IpsecVpnConnectionDetachSubnets(ctx context.Context, ConnectionID core.UUID, params IpsecVpnConnectionDetachSubnetsParams, body VPNConnectionSubnetSchema) error {
 	genParams := params
-	resp, err := c.gen.IpsecVpnConnectionDetachSubnetsWithResponse(ctx, ConnectionID, &genParams, body)
+	resp, err := c.gen.IpsecVpnConnectionDetachSubnets(ctx, ConnectionID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListIkePolicies List Ike Policies
@@ -410,11 +410,11 @@ func (c *Client) IpsecVpnConnectionDetachSubnets(ctx context.Context, Connection
 // GET /v2/vpn/ike-policies/
 func (c *Client) ListIkePolicies(ctx context.Context, params ListIkePoliciesParams) (*PagedIKEPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListIkePoliciesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListIkePolicies(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedIKEPolicySchema](resp, 200)
 }
 
 // CreateIkePolicy Create Ike Policy
@@ -422,11 +422,11 @@ func (c *Client) ListIkePolicies(ctx context.Context, params ListIkePoliciesPara
 // POST /v2/vpn/ike-policies/
 func (c *Client) CreateIkePolicy(ctx context.Context, params CreateIkePolicyParams, body IKEPolicyCreateSchema) (*IKEPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateIkePolicyWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateIkePolicy(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[IKEPolicySchema](resp, 201)
 }
 
 // GetIkePolicy Get Ike Policy
@@ -434,11 +434,11 @@ func (c *Client) CreateIkePolicy(ctx context.Context, params CreateIkePolicyPara
 // GET /v2/vpn/ike-policies/{ike_policy_id}/
 func (c *Client) GetIkePolicy(ctx context.Context, IkePolicyID core.UUID, params GetIkePolicyParams) (*IKEPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.GetIkePolicyWithResponse(ctx, IkePolicyID, &genParams)
+	resp, err := c.gen.GetIkePolicy(ctx, IkePolicyID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[IKEPolicySchema](resp, 200)
 }
 
 // UpdateIkePolicy Update Ike Policy
@@ -446,11 +446,11 @@ func (c *Client) GetIkePolicy(ctx context.Context, IkePolicyID core.UUID, params
 // PUT /v2/vpn/ike-policies/{ike_policy_id}/
 func (c *Client) UpdateIkePolicy(ctx context.Context, IkePolicyID core.UUID, params UpdateIkePolicyParams, body IKEPolicyUpdateSchema) (*IKEPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateIkePolicyWithResponse(ctx, IkePolicyID, &genParams, body)
+	resp, err := c.gen.UpdateIkePolicy(ctx, IkePolicyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[IKEPolicySchema](resp, 200)
 }
 
 // DeleteIkePolicy Delete Ike Policy
@@ -458,11 +458,11 @@ func (c *Client) UpdateIkePolicy(ctx context.Context, IkePolicyID core.UUID, par
 // DELETE /v2/vpn/ike-policies/{ike_policy_id}/
 func (c *Client) DeleteIkePolicy(ctx context.Context, IkePolicyID core.UUID, params DeleteIkePolicyParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteIkePolicyWithResponse(ctx, IkePolicyID, &genParams)
+	resp, err := c.gen.DeleteIkePolicy(ctx, IkePolicyID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListIpsecPolicies List Ipsec Policies
@@ -470,11 +470,11 @@ func (c *Client) DeleteIkePolicy(ctx context.Context, IkePolicyID core.UUID, par
 // GET /v2/vpn/ipsec-policies/
 func (c *Client) ListIpsecPolicies(ctx context.Context, params ListIpsecPoliciesParams) (*PagedIPSecPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListIpsecPoliciesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListIpsecPolicies(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedIPSecPolicySchema](resp, 200)
 }
 
 // CreateIpsecPolicy Create Ipsec Policy
@@ -482,11 +482,11 @@ func (c *Client) ListIpsecPolicies(ctx context.Context, params ListIpsecPolicies
 // POST /v2/vpn/ipsec-policies/
 func (c *Client) CreateIpsecPolicy(ctx context.Context, params CreateIpsecPolicyParams, body IPSecPolicyCreateSchema) (*IPSecPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateIpsecPolicyWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateIpsecPolicy(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[IPSecPolicySchema](resp, 201)
 }
 
 // GetIpsecPolicy Get Ipsec Policy
@@ -494,11 +494,11 @@ func (c *Client) CreateIpsecPolicy(ctx context.Context, params CreateIpsecPolicy
 // GET /v2/vpn/ipsec-policies/{ipsec_policy_id}/
 func (c *Client) GetIpsecPolicy(ctx context.Context, IpsecPolicyID core.UUID, params GetIpsecPolicyParams) (*IPSecPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.GetIpsecPolicyWithResponse(ctx, IpsecPolicyID, &genParams)
+	resp, err := c.gen.GetIpsecPolicy(ctx, IpsecPolicyID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[IPSecPolicySchema](resp, 200)
 }
 
 // UpdateIpsecPolicy Update Ipsec Policy
@@ -506,11 +506,11 @@ func (c *Client) GetIpsecPolicy(ctx context.Context, IpsecPolicyID core.UUID, pa
 // PUT /v2/vpn/ipsec-policies/{ipsec_policy_id}/
 func (c *Client) UpdateIpsecPolicy(ctx context.Context, IpsecPolicyID core.UUID, params UpdateIpsecPolicyParams, body IPSecPolicyUpdateSchema) (*IPSecPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateIpsecPolicyWithResponse(ctx, IpsecPolicyID, &genParams, body)
+	resp, err := c.gen.UpdateIpsecPolicy(ctx, IpsecPolicyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[IPSecPolicySchema](resp, 200)
 }
 
 // DeleteIpsecPolicy Delete Ipsec Policy
@@ -518,11 +518,11 @@ func (c *Client) UpdateIpsecPolicy(ctx context.Context, IpsecPolicyID core.UUID,
 // DELETE /v2/vpn/ipsec-policies/{ipsec_policy_id}/
 func (c *Client) DeleteIpsecPolicy(ctx context.Context, IpsecPolicyID core.UUID, params DeleteIpsecPolicyParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteIpsecPolicyWithResponse(ctx, IpsecPolicyID, &genParams)
+	resp, err := c.gen.DeleteIpsecPolicy(ctx, IpsecPolicyID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListVpnServersIter returns an iterator over all VPNServerSchema pages.

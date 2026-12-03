@@ -14,11 +14,11 @@ import (
 // GET /v2/load-balancing/loadbalancers/
 func (c *Client) ListLoadBalancers(ctx context.Context, params ListLoadBalancersParams) (*PagedLoadBalancerSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListLoadBalancersWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListLoadBalancers(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedLoadBalancerSchema](resp, 200)
 }
 
 // CreateLoadBalancer Create Load Balancer
@@ -26,11 +26,11 @@ func (c *Client) ListLoadBalancers(ctx context.Context, params ListLoadBalancers
 // POST /v2/load-balancing/loadbalancers/
 func (c *Client) CreateLoadBalancer(ctx context.Context, params CreateLoadBalancerParams, body LoadBalancerCreateSchema) (*LoadBalancerDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateLoadBalancerWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateLoadBalancer(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[LoadBalancerDetailSchema](resp, 201)
 }
 
 // GetLoadBalancer Get Load Balancer
@@ -38,11 +38,11 @@ func (c *Client) CreateLoadBalancer(ctx context.Context, params CreateLoadBalanc
 // GET /v2/load-balancing/loadbalancers/{load_balancer_id}/
 func (c *Client) GetLoadBalancer(ctx context.Context, LoadBalancerID core.UUID, params GetLoadBalancerParams) (*LoadBalancerDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetLoadBalancerWithResponse(ctx, LoadBalancerID, &genParams)
+	resp, err := c.gen.GetLoadBalancer(ctx, LoadBalancerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LoadBalancerDetailSchema](resp, 200)
 }
 
 // UpdateLoadBalancer Update Load Balancer
@@ -50,11 +50,11 @@ func (c *Client) GetLoadBalancer(ctx context.Context, LoadBalancerID core.UUID, 
 // PUT /v2/load-balancing/loadbalancers/{load_balancer_id}/
 func (c *Client) UpdateLoadBalancer(ctx context.Context, LoadBalancerID core.UUID, params UpdateLoadBalancerParams, body LoadBalancerUpdateSchema) (*LoadBalancerDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateLoadBalancerWithResponse(ctx, LoadBalancerID, &genParams, body)
+	resp, err := c.gen.UpdateLoadBalancer(ctx, LoadBalancerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[LoadBalancerDetailSchema](resp, 200, 202)
 }
 
 // PartialUpdateLoadBalancer Partial Update Load Balancer
@@ -62,11 +62,11 @@ func (c *Client) UpdateLoadBalancer(ctx context.Context, LoadBalancerID core.UUI
 // PATCH /v2/load-balancing/loadbalancers/{load_balancer_id}/
 func (c *Client) PartialUpdateLoadBalancer(ctx context.Context, LoadBalancerID core.UUID, params PartialUpdateLoadBalancerParams, body LoadBalancerPartialUpdateSchema) (*LoadBalancerDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateLoadBalancerWithResponse(ctx, LoadBalancerID, &genParams, body)
+	resp, err := c.gen.PartialUpdateLoadBalancer(ctx, LoadBalancerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[LoadBalancerDetailSchema](resp, 200, 202)
 }
 
 // DeleteLoadBalancer Delete Load Balancer
@@ -74,11 +74,11 @@ func (c *Client) PartialUpdateLoadBalancer(ctx context.Context, LoadBalancerID c
 // DELETE /v2/load-balancing/loadbalancers/{load_balancer_id}/
 func (c *Client) DeleteLoadBalancer(ctx context.Context, LoadBalancerID core.UUID, params DeleteLoadBalancerParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteLoadBalancerWithResponse(ctx, LoadBalancerID, &genParams)
+	resp, err := c.gen.DeleteLoadBalancer(ctx, LoadBalancerID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ConfigurePublicIpLoadBalancer Configure Public Ip Load Balancer
@@ -86,22 +86,22 @@ func (c *Client) DeleteLoadBalancer(ctx context.Context, LoadBalancerID core.UUI
 // PUT /v2/load-balancing/loadbalancers/{load_balancer_id}/public-ip/
 func (c *Client) ConfigurePublicIpLoadBalancer(ctx context.Context, LoadBalancerID core.UUID, params ConfigurePublicIpLoadBalancerParams, body LoadBalancerPublicIPSchema) error {
 	genParams := params
-	resp, err := c.gen.ConfigurePublicIpLoadBalancerWithResponse(ctx, LoadBalancerID, &genParams, body)
+	resp, err := c.gen.ConfigurePublicIpLoadBalancer(ctx, LoadBalancerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // GetLoadBalancerMetricsSchema Get Load Balancer Metrics Schema
 //
 // GET /v2/load-balancing/loadbalancers/metrics-schema/
 func (c *Client) GetLoadBalancerMetricsSchema(ctx context.Context) (*MetricSchema, error) {
-	resp, err := c.gen.GetLoadBalancerMetricsSchemaWithResponse(ctx)
+	resp, err := c.gen.GetLoadBalancerMetricsSchema(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MetricSchema](resp, 200)
 }
 
 // GetLoadBalancerMetrics Get Load Balancer Metrics
@@ -109,11 +109,11 @@ func (c *Client) GetLoadBalancerMetricsSchema(ctx context.Context) (*MetricSchem
 // GET /v2/load-balancing/loadbalancers/{load_balancer_id}/metrics/
 func (c *Client) GetLoadBalancerMetrics(ctx context.Context, LoadBalancerID core.UUID, params GetLoadBalancerMetricsParams) (*PagedMetricResultSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetLoadBalancerMetricsWithResponse(ctx, LoadBalancerID, &genParams)
+	resp, err := c.gen.GetLoadBalancerMetrics(ctx, LoadBalancerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedMetricResultSchema](resp, 200)
 }
 
 // ListListeners List Listeners
@@ -121,11 +121,11 @@ func (c *Client) GetLoadBalancerMetrics(ctx context.Context, LoadBalancerID core
 // GET /v2/load-balancing/loadbalancers/{load_balancer_id}/listeners/
 func (c *Client) ListListeners(ctx context.Context, LoadBalancerID core.UUID, params ListListenersParams) (*PagedListenerSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListListenersWithResponse(ctx, LoadBalancerID, &genParams)
+	resp, err := c.gen.ListListeners(ctx, LoadBalancerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedListenerSchema](resp, 200)
 }
 
 // CreateListener Create Listener
@@ -133,11 +133,11 @@ func (c *Client) ListListeners(ctx context.Context, LoadBalancerID core.UUID, pa
 // POST /v2/load-balancing/loadbalancers/{load_balancer_id}/listeners/
 func (c *Client) CreateListener(ctx context.Context, LoadBalancerID core.UUID, params CreateListenerParams, body ListenerCreateSchema) (*ListenerDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateListenerWithResponse(ctx, LoadBalancerID, &genParams, body)
+	resp, err := c.gen.CreateListener(ctx, LoadBalancerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ListenerDetailSchema](resp, 201)
 }
 
 // GetListener Get Listener
@@ -145,11 +145,11 @@ func (c *Client) CreateListener(ctx context.Context, LoadBalancerID core.UUID, p
 // GET /v2/load-balancing/loadbalancers/{load_balancer_id}/listeners/{listener_id}/
 func (c *Client) GetListener(ctx context.Context, LoadBalancerID core.UUID, ListenerID core.UUID, params GetListenerParams) (*ListenerDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetListenerWithResponse(ctx, LoadBalancerID, ListenerID, &genParams)
+	resp, err := c.gen.GetListener(ctx, LoadBalancerID, ListenerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ListenerDetailSchema](resp, 200)
 }
 
 // UpdateListener Update Listener
@@ -157,11 +157,11 @@ func (c *Client) GetListener(ctx context.Context, LoadBalancerID core.UUID, List
 // PUT /v2/load-balancing/loadbalancers/{load_balancer_id}/listeners/{listener_id}/
 func (c *Client) UpdateListener(ctx context.Context, LoadBalancerID core.UUID, ListenerID core.UUID, params UpdateListenerParams, body ListenerUpdateSchema) (*ListenerDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateListenerWithResponse(ctx, LoadBalancerID, ListenerID, &genParams, body)
+	resp, err := c.gen.UpdateListener(ctx, LoadBalancerID, ListenerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[ListenerDetailSchema](resp, 200, 202)
 }
 
 // PartialUpdateListener Partial Update Listener
@@ -169,11 +169,11 @@ func (c *Client) UpdateListener(ctx context.Context, LoadBalancerID core.UUID, L
 // PATCH /v2/load-balancing/loadbalancers/{load_balancer_id}/listeners/{listener_id}/
 func (c *Client) PartialUpdateListener(ctx context.Context, LoadBalancerID core.UUID, ListenerID core.UUID, params PartialUpdateListenerParams, body ListenerPartialUpdateSchema) (*ListenerDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateListenerWithResponse(ctx, LoadBalancerID, ListenerID, &genParams, body)
+	resp, err := c.gen.PartialUpdateListener(ctx, LoadBalancerID, ListenerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[ListenerDetailSchema](resp, 200, 202)
 }
 
 // DeleteListener Delete Listener
@@ -181,22 +181,22 @@ func (c *Client) PartialUpdateListener(ctx context.Context, LoadBalancerID core.
 // DELETE /v2/load-balancing/loadbalancers/{load_balancer_id}/listeners/{listener_id}/
 func (c *Client) DeleteListener(ctx context.Context, LoadBalancerID core.UUID, ListenerID core.UUID, params DeleteListenerParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteListenerWithResponse(ctx, LoadBalancerID, ListenerID, &genParams)
+	resp, err := c.gen.DeleteListener(ctx, LoadBalancerID, ListenerID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // GetListenerMetricsSchema Get Listener Metrics Schema
 //
 // GET /v2/load-balancing/loadbalancers/{load_balancer_id}/listeners/metrics-schema/
 func (c *Client) GetListenerMetricsSchema(ctx context.Context, LoadBalancerID core.UUID) (*MetricSchema, error) {
-	resp, err := c.gen.GetListenerMetricsSchemaWithResponse(ctx, LoadBalancerID)
+	resp, err := c.gen.GetListenerMetricsSchema(ctx, LoadBalancerID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MetricSchema](resp, 200)
 }
 
 // GetListenerMetrics Get Listener Metrics
@@ -204,11 +204,11 @@ func (c *Client) GetListenerMetricsSchema(ctx context.Context, LoadBalancerID co
 // GET /v2/load-balancing/loadbalancers/{load_balancer_id}/listeners/{listener_id}/metrics/
 func (c *Client) GetListenerMetrics(ctx context.Context, LoadBalancerID core.UUID, ListenerID core.UUID, params GetListenerMetricsParams) (*PagedMetricResultSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetListenerMetricsWithResponse(ctx, LoadBalancerID, ListenerID, &genParams)
+	resp, err := c.gen.GetListenerMetrics(ctx, LoadBalancerID, ListenerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedMetricResultSchema](resp, 200)
 }
 
 // ListListenerAuthUsers List Listener Auth Users
@@ -216,11 +216,11 @@ func (c *Client) GetListenerMetrics(ctx context.Context, LoadBalancerID core.UUI
 // GET /v2/load-balancing/listeners/{listener_id}/auth-users/
 func (c *Client) ListListenerAuthUsers(ctx context.Context, ListenerID core.UUID, params ListListenerAuthUsersParams) (*PagedListenerAuthUserSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListListenerAuthUsersWithResponse(ctx, ListenerID, &genParams)
+	resp, err := c.gen.ListListenerAuthUsers(ctx, ListenerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedListenerAuthUserSchema](resp, 200)
 }
 
 // CreateListenerAuthUser Create Listener Auth User
@@ -228,11 +228,11 @@ func (c *Client) ListListenerAuthUsers(ctx context.Context, ListenerID core.UUID
 // POST /v2/load-balancing/listeners/{listener_id}/auth-users/
 func (c *Client) CreateListenerAuthUser(ctx context.Context, ListenerID core.UUID, params CreateListenerAuthUserParams, body ListenerAuthUserCreateSchema) (*ListenerAuthUserSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateListenerAuthUserWithResponse(ctx, ListenerID, &genParams, body)
+	resp, err := c.gen.CreateListenerAuthUser(ctx, ListenerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ListenerAuthUserSchema](resp, 201)
 }
 
 // ChangePasswordListenerAuthUser Change Password Listener Auth User
@@ -240,11 +240,11 @@ func (c *Client) CreateListenerAuthUser(ctx context.Context, ListenerID core.UUI
 // POST /v2/load-balancing/listeners/{listener_id}/auth-users/{auth_user_id}/change-password/
 func (c *Client) ChangePasswordListenerAuthUser(ctx context.Context, ListenerID core.UUID, AuthUserID core.UUID, params ChangePasswordListenerAuthUserParams, body ListenerAuthUserChangePasswordSchema) (*ListenerAuthUserSchema, error) {
 	genParams := params
-	resp, err := c.gen.ChangePasswordListenerAuthUserWithResponse(ctx, ListenerID, AuthUserID, &genParams, body)
+	resp, err := c.gen.ChangePasswordListenerAuthUser(ctx, ListenerID, AuthUserID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[ListenerAuthUserSchema](resp, 200, 202)
 }
 
 // DeleteListenerAuthUser Delete Listener Auth User
@@ -252,11 +252,11 @@ func (c *Client) ChangePasswordListenerAuthUser(ctx context.Context, ListenerID 
 // DELETE /v2/load-balancing/listeners/{listener_id}/auth-users/{auth_user_id}/
 func (c *Client) DeleteListenerAuthUser(ctx context.Context, ListenerID core.UUID, AuthUserID core.UUID, params DeleteListenerAuthUserParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteListenerAuthUserWithResponse(ctx, ListenerID, AuthUserID, &genParams)
+	resp, err := c.gen.DeleteListenerAuthUser(ctx, ListenerID, AuthUserID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListListenerRateLimits List Listener Rate Limits
@@ -264,11 +264,11 @@ func (c *Client) DeleteListenerAuthUser(ctx context.Context, ListenerID core.UUI
 // GET /v2/load-balancing/listeners/{listener_id}/rate-limits/
 func (c *Client) ListListenerRateLimits(ctx context.Context, ListenerID core.UUID, params ListListenerRateLimitsParams) (*PagedListenerRateLimitSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListListenerRateLimitsWithResponse(ctx, ListenerID, &genParams)
+	resp, err := c.gen.ListListenerRateLimits(ctx, ListenerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedListenerRateLimitSchema](resp, 200)
 }
 
 // CreateListenerRateLimit Create Listener Rate Limit
@@ -276,11 +276,11 @@ func (c *Client) ListListenerRateLimits(ctx context.Context, ListenerID core.UUI
 // POST /v2/load-balancing/listeners/{listener_id}/rate-limits/
 func (c *Client) CreateListenerRateLimit(ctx context.Context, ListenerID core.UUID, params CreateListenerRateLimitParams, body ListenerRateLimitCreateSchema) (*ListenerRateLimitSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateListenerRateLimitWithResponse(ctx, ListenerID, &genParams, body)
+	resp, err := c.gen.CreateListenerRateLimit(ctx, ListenerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ListenerRateLimitSchema](resp, 201)
 }
 
 // PartialUpdateListenerRateLimit Partial Update Listener Rate Limit
@@ -288,11 +288,11 @@ func (c *Client) CreateListenerRateLimit(ctx context.Context, ListenerID core.UU
 // PATCH /v2/load-balancing/listeners/{listener_id}/rate-limits/{rate_limit_id}/
 func (c *Client) PartialUpdateListenerRateLimit(ctx context.Context, ListenerID core.UUID, RateLimitID core.UUID, params PartialUpdateListenerRateLimitParams, body ListenerRateLimitPartialUpdateSchema) (*ListenerRateLimitSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateListenerRateLimitWithResponse(ctx, ListenerID, RateLimitID, &genParams, body)
+	resp, err := c.gen.PartialUpdateListenerRateLimit(ctx, ListenerID, RateLimitID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[ListenerRateLimitSchema](resp, 200, 202)
 }
 
 // DeleteListenerRateLimit Delete Listener Rate Limit
@@ -300,11 +300,11 @@ func (c *Client) PartialUpdateListenerRateLimit(ctx context.Context, ListenerID 
 // DELETE /v2/load-balancing/listeners/{listener_id}/rate-limits/{rate_limit_id}/
 func (c *Client) DeleteListenerRateLimit(ctx context.Context, ListenerID core.UUID, RateLimitID core.UUID, params DeleteListenerRateLimitParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteListenerRateLimitWithResponse(ctx, ListenerID, RateLimitID, &genParams)
+	resp, err := c.gen.DeleteListenerRateLimit(ctx, ListenerID, RateLimitID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListServerGroups List Server Groups
@@ -312,11 +312,11 @@ func (c *Client) DeleteListenerRateLimit(ctx context.Context, ListenerID core.UU
 // GET /v2/load-balancing/loadbalancers/{load_balancer_id}/server-groups/
 func (c *Client) ListServerGroups(ctx context.Context, LoadBalancerID core.UUID, params ListServerGroupsParams) (*PagedServerGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListServerGroupsWithResponse(ctx, LoadBalancerID, &genParams)
+	resp, err := c.gen.ListServerGroups(ctx, LoadBalancerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedServerGroupSchema](resp, 200)
 }
 
 // CreateServerGroup Create Server Group
@@ -324,11 +324,11 @@ func (c *Client) ListServerGroups(ctx context.Context, LoadBalancerID core.UUID,
 // POST /v2/load-balancing/loadbalancers/{load_balancer_id}/server-groups/
 func (c *Client) CreateServerGroup(ctx context.Context, LoadBalancerID core.UUID, params CreateServerGroupParams, body ServerGroupCreateSchema) (*ServerGroupDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateServerGroupWithResponse(ctx, LoadBalancerID, &genParams, body)
+	resp, err := c.gen.CreateServerGroup(ctx, LoadBalancerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ServerGroupDetailSchema](resp, 201)
 }
 
 // GetServerGroup Get Server Group
@@ -336,11 +336,11 @@ func (c *Client) CreateServerGroup(ctx context.Context, LoadBalancerID core.UUID
 // GET /v2/load-balancing/loadbalancers/{load_balancer_id}/server-groups/{server_group_id}/
 func (c *Client) GetServerGroup(ctx context.Context, LoadBalancerID core.UUID, ServerGroupID core.UUID, params GetServerGroupParams) (*ServerGroupDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetServerGroupWithResponse(ctx, LoadBalancerID, ServerGroupID, &genParams)
+	resp, err := c.gen.GetServerGroup(ctx, LoadBalancerID, ServerGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ServerGroupDetailSchema](resp, 200)
 }
 
 // UpdateServerGroup Update Server Group
@@ -348,11 +348,11 @@ func (c *Client) GetServerGroup(ctx context.Context, LoadBalancerID core.UUID, S
 // PUT /v2/load-balancing/loadbalancers/{load_balancer_id}/server-groups/{server_group_id}/
 func (c *Client) UpdateServerGroup(ctx context.Context, LoadBalancerID core.UUID, ServerGroupID core.UUID, params UpdateServerGroupParams, body ServerGroupUpdateSchema) (*ServerGroupDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateServerGroupWithResponse(ctx, LoadBalancerID, ServerGroupID, &genParams, body)
+	resp, err := c.gen.UpdateServerGroup(ctx, LoadBalancerID, ServerGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[ServerGroupDetailSchema](resp, 200, 202)
 }
 
 // PartialUpdateServerGroup Partial Update Server Group
@@ -360,11 +360,11 @@ func (c *Client) UpdateServerGroup(ctx context.Context, LoadBalancerID core.UUID
 // PATCH /v2/load-balancing/loadbalancers/{load_balancer_id}/server-groups/{server_group_id}/
 func (c *Client) PartialUpdateServerGroup(ctx context.Context, LoadBalancerID core.UUID, ServerGroupID core.UUID, params PartialUpdateServerGroupParams, body ServerGroupPartialUpdateSchema) (*ServerGroupDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateServerGroupWithResponse(ctx, LoadBalancerID, ServerGroupID, &genParams, body)
+	resp, err := c.gen.PartialUpdateServerGroup(ctx, LoadBalancerID, ServerGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[ServerGroupDetailSchema](resp, 200, 202)
 }
 
 // DeleteServerGroup Delete Server Group
@@ -372,11 +372,11 @@ func (c *Client) PartialUpdateServerGroup(ctx context.Context, LoadBalancerID co
 // DELETE /v2/load-balancing/loadbalancers/{load_balancer_id}/server-groups/{server_group_id}/
 func (c *Client) DeleteServerGroup(ctx context.Context, LoadBalancerID core.UUID, ServerGroupID core.UUID, params DeleteServerGroupParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteServerGroupWithResponse(ctx, LoadBalancerID, ServerGroupID, &genParams)
+	resp, err := c.gen.DeleteServerGroup(ctx, LoadBalancerID, ServerGroupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // BatchUpdateMemberServerGroup Batch Update Member Server Group
@@ -384,11 +384,11 @@ func (c *Client) DeleteServerGroup(ctx context.Context, LoadBalancerID core.UUID
 // PUT /v2/load-balancing/loadbalancers/{load_balancer_id}/server-groups/{server_group_id}/members/
 func (c *Client) BatchUpdateMemberServerGroup(ctx context.Context, LoadBalancerID core.UUID, ServerGroupID core.UUID, params BatchUpdateMemberServerGroupParams, body ServerGroupBatchUpdateMemberSchema) error {
 	genParams := params
-	resp, err := c.gen.BatchUpdateMemberServerGroupWithResponse(ctx, LoadBalancerID, ServerGroupID, &genParams, body)
+	resp, err := c.gen.BatchUpdateMemberServerGroup(ctx, LoadBalancerID, ServerGroupID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 200, 202)
+	return core.DecodeEmptyResponse(resp, 200, 202)
 }
 
 // ListServerGroupMembers List Server Group Members
@@ -396,11 +396,11 @@ func (c *Client) BatchUpdateMemberServerGroup(ctx context.Context, LoadBalancerI
 // GET /v2/load-balancing/server-groups/{server_group_id}/members/
 func (c *Client) ListServerGroupMembers(ctx context.Context, ServerGroupID core.UUID, params ListServerGroupMembersParams) (*PagedServerGroupMemberSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListServerGroupMembersWithResponse(ctx, ServerGroupID, &genParams)
+	resp, err := c.gen.ListServerGroupMembers(ctx, ServerGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedServerGroupMemberSchema](resp, 200)
 }
 
 // CreateServerGroupMember Create Server Group Member
@@ -408,11 +408,11 @@ func (c *Client) ListServerGroupMembers(ctx context.Context, ServerGroupID core.
 // POST /v2/load-balancing/server-groups/{server_group_id}/members/
 func (c *Client) CreateServerGroupMember(ctx context.Context, ServerGroupID core.UUID, params CreateServerGroupMemberParams, body ServerGroupMemberCreateSchema) (*ServerGroupMemberSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateServerGroupMemberWithResponse(ctx, ServerGroupID, &genParams, body)
+	resp, err := c.gen.CreateServerGroupMember(ctx, ServerGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ServerGroupMemberSchema](resp, 201)
 }
 
 // GetServerGroupMember Get Server Group Member
@@ -420,11 +420,11 @@ func (c *Client) CreateServerGroupMember(ctx context.Context, ServerGroupID core
 // GET /v2/load-balancing/server-groups/{server_group_id}/members/{member_id}/
 func (c *Client) GetServerGroupMember(ctx context.Context, ServerGroupID core.UUID, MemberID core.UUID, params GetServerGroupMemberParams) (*ServerGroupMemberSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetServerGroupMemberWithResponse(ctx, ServerGroupID, MemberID, &genParams)
+	resp, err := c.gen.GetServerGroupMember(ctx, ServerGroupID, MemberID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ServerGroupMemberSchema](resp, 200)
 }
 
 // UpdateServerGroupMember Update Server Group Member
@@ -432,11 +432,11 @@ func (c *Client) GetServerGroupMember(ctx context.Context, ServerGroupID core.UU
 // PUT /v2/load-balancing/server-groups/{server_group_id}/members/{member_id}/
 func (c *Client) UpdateServerGroupMember(ctx context.Context, ServerGroupID core.UUID, MemberID core.UUID, params UpdateServerGroupMemberParams, body ServerGroupMemberUpdateSchema) (*ServerGroupMemberSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateServerGroupMemberWithResponse(ctx, ServerGroupID, MemberID, &genParams, body)
+	resp, err := c.gen.UpdateServerGroupMember(ctx, ServerGroupID, MemberID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[ServerGroupMemberSchema](resp, 200, 202)
 }
 
 // PartialUpdateServerGroupMember Partial Update Server Group Member
@@ -444,11 +444,11 @@ func (c *Client) UpdateServerGroupMember(ctx context.Context, ServerGroupID core
 // PATCH /v2/load-balancing/server-groups/{server_group_id}/members/{member_id}/
 func (c *Client) PartialUpdateServerGroupMember(ctx context.Context, ServerGroupID core.UUID, MemberID core.UUID, params PartialUpdateServerGroupMemberParams, body ServerGroupMemberPartialUpdateSchema) (*ServerGroupMemberSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateServerGroupMemberWithResponse(ctx, ServerGroupID, MemberID, &genParams, body)
+	resp, err := c.gen.PartialUpdateServerGroupMember(ctx, ServerGroupID, MemberID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[ServerGroupMemberSchema](resp, 200, 202)
 }
 
 // DeleteServerGroupMember Delete Server Group Member
@@ -456,11 +456,11 @@ func (c *Client) PartialUpdateServerGroupMember(ctx context.Context, ServerGroup
 // DELETE /v2/load-balancing/server-groups/{server_group_id}/members/{member_id}/
 func (c *Client) DeleteServerGroupMember(ctx context.Context, ServerGroupID core.UUID, MemberID core.UUID, params DeleteServerGroupMemberParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteServerGroupMemberWithResponse(ctx, ServerGroupID, MemberID, &genParams)
+	resp, err := c.gen.DeleteServerGroupMember(ctx, ServerGroupID, MemberID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListL7policies List L7Policies
@@ -468,11 +468,11 @@ func (c *Client) DeleteServerGroupMember(ctx context.Context, ServerGroupID core
 // GET /v2/load-balancing/l7policies/
 func (c *Client) ListL7policies(ctx context.Context, params ListL7policiesParams) (*PagedL7PolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListL7policiesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListL7policies(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedL7PolicySchema](resp, 200)
 }
 
 // CreateL7policy Create L7Policy
@@ -480,11 +480,11 @@ func (c *Client) ListL7policies(ctx context.Context, params ListL7policiesParams
 // POST /v2/load-balancing/l7policies/
 func (c *Client) CreateL7policy(ctx context.Context, params CreateL7policyParams, body L7PolicyCreateSchema) (*L7PolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateL7policyWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateL7policy(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[L7PolicySchema](resp, 201)
 }
 
 // GetL7policy Get L7Policy
@@ -492,11 +492,11 @@ func (c *Client) CreateL7policy(ctx context.Context, params CreateL7policyParams
 // GET /v2/load-balancing/l7policies/{l7policy_id}/
 func (c *Client) GetL7policy(ctx context.Context, L7policyID core.UUID, params GetL7policyParams) (*L7PolicyDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetL7policyWithResponse(ctx, L7policyID, &genParams)
+	resp, err := c.gen.GetL7policy(ctx, L7policyID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[L7PolicyDetailSchema](resp, 200)
 }
 
 // UpdateL7policy Update L7Policy
@@ -504,11 +504,11 @@ func (c *Client) GetL7policy(ctx context.Context, L7policyID core.UUID, params G
 // PUT /v2/load-balancing/l7policies/{l7policy_id}/
 func (c *Client) UpdateL7policy(ctx context.Context, L7policyID core.UUID, params UpdateL7policyParams, body L7PolicyUpdateSchema) (*L7PolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateL7policyWithResponse(ctx, L7policyID, &genParams, body)
+	resp, err := c.gen.UpdateL7policy(ctx, L7policyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[L7PolicySchema](resp, 200, 202)
 }
 
 // PartialUpdateL7policy Partial Update L7Policy
@@ -516,11 +516,11 @@ func (c *Client) UpdateL7policy(ctx context.Context, L7policyID core.UUID, param
 // PATCH /v2/load-balancing/l7policies/{l7policy_id}/
 func (c *Client) PartialUpdateL7policy(ctx context.Context, L7policyID core.UUID, params PartialUpdateL7policyParams, body L7PolicyPartialUpdateSchema) (*L7PolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateL7policyWithResponse(ctx, L7policyID, &genParams, body)
+	resp, err := c.gen.PartialUpdateL7policy(ctx, L7policyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[L7PolicySchema](resp, 200, 202)
 }
 
 // DeleteL7policy Delete L7Policy
@@ -528,11 +528,11 @@ func (c *Client) PartialUpdateL7policy(ctx context.Context, L7policyID core.UUID
 // DELETE /v2/load-balancing/l7policies/{l7policy_id}/
 func (c *Client) DeleteL7policy(ctx context.Context, L7policyID core.UUID, params DeleteL7policyParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteL7policyWithResponse(ctx, L7policyID, &genParams)
+	resp, err := c.gen.DeleteL7policy(ctx, L7policyID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListL7rule List L7Rule
@@ -540,11 +540,11 @@ func (c *Client) DeleteL7policy(ctx context.Context, L7policyID core.UUID, param
 // GET /v2/load-balancing/l7policies/{l7policy_id}/l7rules/
 func (c *Client) ListL7rule(ctx context.Context, L7policyID core.UUID, params ListL7ruleParams) (*PagedL7RuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListL7ruleWithResponse(ctx, L7policyID, &genParams)
+	resp, err := c.gen.ListL7rule(ctx, L7policyID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedL7RuleSchema](resp, 200)
 }
 
 // CreateL7rule Create L7Rule
@@ -552,11 +552,11 @@ func (c *Client) ListL7rule(ctx context.Context, L7policyID core.UUID, params Li
 // POST /v2/load-balancing/l7policies/{l7policy_id}/l7rules/
 func (c *Client) CreateL7rule(ctx context.Context, L7policyID core.UUID, params CreateL7ruleParams, body L7RuleCreateSchema) (*L7RuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateL7ruleWithResponse(ctx, L7policyID, &genParams, body)
+	resp, err := c.gen.CreateL7rule(ctx, L7policyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[L7RuleSchema](resp, 201)
 }
 
 // GetL7rule Get L7Rule
@@ -564,11 +564,11 @@ func (c *Client) CreateL7rule(ctx context.Context, L7policyID core.UUID, params 
 // GET /v2/load-balancing/l7policies/{l7policy_id}/l7rules/{l7rule_id}/
 func (c *Client) GetL7rule(ctx context.Context, L7policyID core.UUID, L7ruleID core.UUID, params GetL7ruleParams) (*L7RuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetL7ruleWithResponse(ctx, L7policyID, L7ruleID, &genParams)
+	resp, err := c.gen.GetL7rule(ctx, L7policyID, L7ruleID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[L7RuleSchema](resp, 200)
 }
 
 // UpdateL7rule Update L7Rule
@@ -576,11 +576,11 @@ func (c *Client) GetL7rule(ctx context.Context, L7policyID core.UUID, L7ruleID c
 // PUT /v2/load-balancing/l7policies/{l7policy_id}/l7rules/{l7rule_id}/
 func (c *Client) UpdateL7rule(ctx context.Context, L7policyID core.UUID, L7ruleID core.UUID, params UpdateL7ruleParams, body L7RuleUpdateSchema) (*L7RuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateL7ruleWithResponse(ctx, L7policyID, L7ruleID, &genParams, body)
+	resp, err := c.gen.UpdateL7rule(ctx, L7policyID, L7ruleID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[L7RuleSchema](resp, 200, 202)
 }
 
 // PartialUpdateL7rule Partial Update L7Rule
@@ -588,11 +588,11 @@ func (c *Client) UpdateL7rule(ctx context.Context, L7policyID core.UUID, L7ruleI
 // PATCH /v2/load-balancing/l7policies/{l7policy_id}/l7rules/{l7rule_id}/
 func (c *Client) PartialUpdateL7rule(ctx context.Context, L7policyID core.UUID, L7ruleID core.UUID, params PartialUpdateL7ruleParams, body L7RulePartialUpdateSchema) (*L7RuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateL7ruleWithResponse(ctx, L7policyID, L7ruleID, &genParams, body)
+	resp, err := c.gen.PartialUpdateL7rule(ctx, L7policyID, L7ruleID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[L7RuleSchema](resp, 200, 202)
 }
 
 // DeleteL7rule Delete L7Rule
@@ -600,11 +600,11 @@ func (c *Client) PartialUpdateL7rule(ctx context.Context, L7policyID core.UUID, 
 // DELETE /v2/load-balancing/l7policies/{l7policy_id}/l7rules/{l7rule_id}/
 func (c *Client) DeleteL7rule(ctx context.Context, L7policyID core.UUID, L7ruleID core.UUID, params DeleteL7ruleParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteL7ruleWithResponse(ctx, L7policyID, L7ruleID, &genParams)
+	resp, err := c.gen.DeleteL7rule(ctx, L7policyID, L7ruleID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListLoadBalancersIter returns an iterator over all LoadBalancerSchema pages.

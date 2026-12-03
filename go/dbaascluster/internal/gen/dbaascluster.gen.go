@@ -723,7 +723,7 @@ type DBClusterCertificateKeySchema struct {
 
 // DBClusterChangePasswordSchema defines model for DBClusterChangePasswordSchema.
 type DBClusterChangePasswordSchema struct {
-	NewRootPassword *string `json:"new_root_password,omitempty"`
+	NewRootPassword string `json:"new_root_password"`
 }
 
 // DBClusterCreateSchema defines model for DBClusterCreateSchema.
@@ -759,7 +759,7 @@ type DBClusterCreateSchema struct {
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ResourceConfigId nullable.Nullable[core.UUID] `json:"resource_config_id,omitempty"`
 	RestoreTimestamp nullable.Nullable[time.Time] `json:"restore_timestamp,omitempty"`
-	RootPassword     *string                      `json:"root_password,omitempty"`
+	RootPassword     string                       `json:"root_password"`
 
 	// StorageClassId Use node_pools[].storage_class_id.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set

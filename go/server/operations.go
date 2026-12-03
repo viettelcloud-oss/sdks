@@ -14,11 +14,11 @@ import (
 // GET /v2/server/flavors/
 func (c *Client) ListFlavors(ctx context.Context, params ListFlavorsParams) (*PagedFlavorSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFlavorsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListFlavors(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedFlavorSchema](resp, 200)
 }
 
 // GetFlavor Get Flavor
@@ -26,11 +26,11 @@ func (c *Client) ListFlavors(ctx context.Context, params ListFlavorsParams) (*Pa
 // GET /v2/server/flavors/{flavor_id}/
 func (c *Client) GetFlavor(ctx context.Context, FlavorID core.UUID, params GetFlavorParams) (*FlavorDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetFlavorWithResponse(ctx, FlavorID, &genParams)
+	resp, err := c.gen.GetFlavor(ctx, FlavorID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FlavorDetailSchema](resp, 200)
 }
 
 // ListVdcs List Vdcs
@@ -38,11 +38,11 @@ func (c *Client) GetFlavor(ctx context.Context, FlavorID core.UUID, params GetFl
 // GET /v2/server/vdcs/
 func (c *Client) ListVdcs(ctx context.Context, params ListVdcsParams) (*PagedVDCSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVdcsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVdcs(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVDCSchema](resp, 200)
 }
 
 // GetVdc Get Vdc
@@ -50,11 +50,11 @@ func (c *Client) ListVdcs(ctx context.Context, params ListVdcsParams) (*PagedVDC
 // GET /v2/server/vdcs/{vdc_id}/
 func (c *Client) GetVdc(ctx context.Context, VdcID core.UUID, params GetVdcParams) (*VDCSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetVdcWithResponse(ctx, VdcID, &genParams)
+	resp, err := c.gen.GetVdc(ctx, VdcID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VDCSchema](resp, 200)
 }
 
 // ListVdcComputes List Vdc Computes
@@ -62,11 +62,11 @@ func (c *Client) GetVdc(ctx context.Context, VdcID core.UUID, params GetVdcParam
 // GET /v2/server/vdcs/{vdc_id}/computes/
 func (c *Client) ListVdcComputes(ctx context.Context, VdcID core.UUID, params ListVdcComputesParams) (*PagedVDCComputeSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVdcComputesWithResponse(ctx, VdcID, &genParams)
+	resp, err := c.gen.ListVdcComputes(ctx, VdcID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVDCComputeSchema](resp, 200)
 }
 
 // ListVdcServers List Vdc Servers
@@ -74,11 +74,11 @@ func (c *Client) ListVdcComputes(ctx context.Context, VdcID core.UUID, params Li
 // GET /v2/server/vdcs/{vdc_id}/servers/
 func (c *Client) ListVdcServers(ctx context.Context, VdcID core.UUID, params ListVdcServersParams) (*PagedVDCServerSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVdcServersWithResponse(ctx, VdcID, &genParams)
+	resp, err := c.gen.ListVdcServers(ctx, VdcID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVDCServerSchema](resp, 200)
 }
 
 // ListServers List Servers
@@ -86,11 +86,11 @@ func (c *Client) ListVdcServers(ctx context.Context, VdcID core.UUID, params Lis
 // GET /v2/server/servers/
 func (c *Client) ListServers(ctx context.Context, params ListServersParams) (*PagedServerSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListServersWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListServers(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedServerSchema](resp, 200)
 }
 
 // CreateServer Create Server
@@ -98,11 +98,11 @@ func (c *Client) ListServers(ctx context.Context, params ListServersParams) (*Pa
 // POST /v2/server/servers/
 func (c *Client) CreateServer(ctx context.Context, params CreateServerParams, body ServerCreateSchema) (*ServersCreatedSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateServerWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateServer(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ServersCreatedSchema](resp, 201)
 }
 
 // GetServer Get Server
@@ -110,11 +110,11 @@ func (c *Client) CreateServer(ctx context.Context, params CreateServerParams, bo
 // GET /v2/server/servers/{server_id}/
 func (c *Client) GetServer(ctx context.Context, ServerID core.UUID, params GetServerParams) (*ServerDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetServerWithResponse(ctx, ServerID, &genParams)
+	resp, err := c.gen.GetServer(ctx, ServerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ServerDetailSchema](resp, 200)
 }
 
 // UpdateServer Update Server
@@ -122,11 +122,11 @@ func (c *Client) GetServer(ctx context.Context, ServerID core.UUID, params GetSe
 // PUT /v2/server/servers/{server_id}/
 func (c *Client) UpdateServer(ctx context.Context, ServerID core.UUID, params UpdateServerParams, body ServerUpdateSchema) (*ServerDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateServerWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.UpdateServer(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ServerDetailSchema](resp, 200)
 }
 
 // PartialUpdateServer Partial Update Server
@@ -134,11 +134,11 @@ func (c *Client) UpdateServer(ctx context.Context, ServerID core.UUID, params Up
 // PATCH /v2/server/servers/{server_id}/
 func (c *Client) PartialUpdateServer(ctx context.Context, ServerID core.UUID, params PartialUpdateServerParams, body ServerPartialUpdateSchema) (*ServerSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateServerWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.PartialUpdateServer(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ServerSchema](resp, 200)
 }
 
 // DeleteServer Delete Server
@@ -146,11 +146,11 @@ func (c *Client) PartialUpdateServer(ctx context.Context, ServerID core.UUID, pa
 // DELETE /v2/server/servers/{server_id}/
 func (c *Client) DeleteServer(ctx context.Context, ServerID core.UUID, params DeleteServerParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteServerWithResponse(ctx, ServerID, &genParams)
+	resp, err := c.gen.DeleteServer(ctx, ServerID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ResizeServer Resize Server
@@ -158,11 +158,11 @@ func (c *Client) DeleteServer(ctx context.Context, ServerID core.UUID, params De
 // POST /v2/server/servers/{server_id}/resize/
 func (c *Client) ResizeServer(ctx context.Context, ServerID core.UUID, params ResizeServerParams, body ServerResizeSchema) error {
 	genParams := params
-	resp, err := c.gen.ResizeServerWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.ResizeServer(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UpdateServerPassword Update Server Password
@@ -170,11 +170,11 @@ func (c *Client) ResizeServer(ctx context.Context, ServerID core.UUID, params Re
 // PUT /v2/server/servers/{server_id}/password/
 func (c *Client) UpdateServerPassword(ctx context.Context, ServerID core.UUID, params UpdateServerPasswordParams, body ServerChangePasswordSchema) error {
 	genParams := params
-	resp, err := c.gen.UpdateServerPasswordWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.UpdateServerPassword(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // CloneServer Clone Server
@@ -182,11 +182,11 @@ func (c *Client) UpdateServerPassword(ctx context.Context, ServerID core.UUID, p
 // POST /v2/server/servers/{server_id}/clone/
 func (c *Client) CloneServer(ctx context.Context, ServerID core.UUID, params CloneServerParams, body ServerCloneSchema) (*ServersCreatedSchema, error) {
 	genParams := params
-	resp, err := c.gen.CloneServerWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.CloneServer(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ServersCreatedSchema](resp, 201)
 }
 
 // DeleteServerCascade Delete Server Cascade
@@ -194,11 +194,11 @@ func (c *Client) CloneServer(ctx context.Context, ServerID core.UUID, params Clo
 // POST /v2/server/servers/{server_id}/delete-cascade/
 func (c *Client) DeleteServerCascade(ctx context.Context, ServerID core.UUID, params DeleteServerCascadeParams, body ServerDeleteSchema) error {
 	genParams := params
-	resp, err := c.gen.DeleteServerCascadeWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.DeleteServerCascade(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // AttachServerEip Attach Elastic IP
@@ -206,11 +206,11 @@ func (c *Client) DeleteServerCascade(ctx context.Context, ServerID core.UUID, pa
 // POST /v2/server/servers/{server_id}/attach-eip/
 func (c *Client) AttachServerEip(ctx context.Context, ServerID core.UUID, params AttachServerEipParams, body ServerElasticIPAttachSchema) error {
 	genParams := params
-	resp, err := c.gen.AttachServerEipWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.AttachServerEip(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 200)
+	return core.DecodeEmptyResponse(resp, 200)
 }
 
 // DetachServerEip Detach Elastic IP
@@ -218,11 +218,11 @@ func (c *Client) AttachServerEip(ctx context.Context, ServerID core.UUID, params
 // POST /v2/server/servers/{server_id}/detach-eip/
 func (c *Client) DetachServerEip(ctx context.Context, ServerID core.UUID, params DetachServerEipParams, body ServerElasticIPAttachSchema) error {
 	genParams := params
-	resp, err := c.gen.DetachServerEipWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.DetachServerEip(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // AttachServerSubnet Attach Subnet
@@ -230,11 +230,11 @@ func (c *Client) DetachServerEip(ctx context.Context, ServerID core.UUID, params
 // POST /v2/server/servers/{server_id}/attach-subnet/
 func (c *Client) AttachServerSubnet(ctx context.Context, ServerID core.UUID, params AttachServerSubnetParams, body ServerAttachSubnetSchema) error {
 	genParams := params
-	resp, err := c.gen.AttachServerSubnetWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.AttachServerSubnet(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 200)
+	return core.DecodeEmptyResponse(resp, 200)
 }
 
 // StartServer Start Server
@@ -242,11 +242,11 @@ func (c *Client) AttachServerSubnet(ctx context.Context, ServerID core.UUID, par
 // POST /v2/server/servers/{server_id}/start/
 func (c *Client) StartServer(ctx context.Context, ServerID core.UUID, params StartServerParams) error {
 	genParams := params
-	resp, err := c.gen.StartServerWithResponse(ctx, ServerID, &genParams)
+	resp, err := c.gen.StartServer(ctx, ServerID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // StopServer Stop Server
@@ -254,11 +254,11 @@ func (c *Client) StartServer(ctx context.Context, ServerID core.UUID, params Sta
 // POST /v2/server/servers/{server_id}/stop/
 func (c *Client) StopServer(ctx context.Context, ServerID core.UUID, params StopServerParams) error {
 	genParams := params
-	resp, err := c.gen.StopServerWithResponse(ctx, ServerID, &genParams)
+	resp, err := c.gen.StopServer(ctx, ServerID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // RebootServer Reboot Server
@@ -266,11 +266,11 @@ func (c *Client) StopServer(ctx context.Context, ServerID core.UUID, params Stop
 // POST /v2/server/servers/{server_id}/reboot/
 func (c *Client) RebootServer(ctx context.Context, ServerID core.UUID, params RebootServerParams, body ServerRebootSchema) error {
 	genParams := params
-	resp, err := c.gen.RebootServerWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.RebootServer(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // AttachVolume Attach Volume
@@ -278,11 +278,11 @@ func (c *Client) RebootServer(ctx context.Context, ServerID core.UUID, params Re
 // POST /v2/server/servers/{server_id}/attach-volume/
 func (c *Client) AttachVolume(ctx context.Context, ServerID core.UUID, params AttachVolumeParams, body ServerVolumeAttachSchema) error {
 	genParams := params
-	resp, err := c.gen.AttachVolumeWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.AttachVolume(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // DetachVolume Detach Volume
@@ -290,11 +290,11 @@ func (c *Client) AttachVolume(ctx context.Context, ServerID core.UUID, params At
 // POST /v2/server/servers/{server_id}/detach-volume/
 func (c *Client) DetachVolume(ctx context.Context, ServerID core.UUID, params DetachVolumeParams, body ServerVolumeAttachSchema) error {
 	genParams := params
-	resp, err := c.gen.DetachVolumeWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.DetachVolume(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // RebuildServer Rebuild Server
@@ -302,11 +302,11 @@ func (c *Client) DetachVolume(ctx context.Context, ServerID core.UUID, params De
 // POST /v2/server/servers/{server_id}/rebuild/
 func (c *Client) RebuildServer(ctx context.Context, ServerID core.UUID, params RebuildServerParams, body ServerRebuildSchema) error {
 	genParams := params
-	resp, err := c.gen.RebuildServerWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.RebuildServer(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // RescueServer Rescue Server
@@ -314,11 +314,11 @@ func (c *Client) RebuildServer(ctx context.Context, ServerID core.UUID, params R
 // POST /v2/server/servers/{server_id}/rescue/
 func (c *Client) RescueServer(ctx context.Context, ServerID core.UUID, params RescueServerParams, body ServerRescueSchema) error {
 	genParams := params
-	resp, err := c.gen.RescueServerWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.RescueServer(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UnrescueServer Unrescue Server
@@ -326,11 +326,11 @@ func (c *Client) RescueServer(ctx context.Context, ServerID core.UUID, params Re
 // POST /v2/server/servers/{server_id}/unrescue/
 func (c *Client) UnrescueServer(ctx context.Context, ServerID core.UUID, params UnrescueServerParams) error {
 	genParams := params
-	resp, err := c.gen.UnrescueServerWithResponse(ctx, ServerID, &genParams)
+	resp, err := c.gen.UnrescueServer(ctx, ServerID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // AttachPrivateIp Attach Private IP
@@ -338,11 +338,11 @@ func (c *Client) UnrescueServer(ctx context.Context, ServerID core.UUID, params 
 // POST /v2/server/servers/{server_id}/attach-private-ip/
 func (c *Client) AttachPrivateIp(ctx context.Context, ServerID core.UUID, params AttachPrivateIpParams, body ServerAttachPrivateIPSchema) error {
 	genParams := params
-	resp, err := c.gen.AttachPrivateIpWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.AttachPrivateIp(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // DetachPrivateIp Detach Private IP
@@ -350,11 +350,11 @@ func (c *Client) AttachPrivateIp(ctx context.Context, ServerID core.UUID, params
 // POST /v2/server/servers/{server_id}/detach-private-ip/
 func (c *Client) DetachPrivateIp(ctx context.Context, ServerID core.UUID, params DetachPrivateIpParams, body ServerDetachPrivateIPSchema) error {
 	genParams := params
-	resp, err := c.gen.DetachPrivateIpWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.DetachPrivateIp(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UpdateServerBandwidth Update Server Bandwidth
@@ -362,11 +362,11 @@ func (c *Client) DetachPrivateIp(ctx context.Context, ServerID core.UUID, params
 // PUT /v2/server/servers/{server_id}/bandwidth/
 func (c *Client) UpdateServerBandwidth(ctx context.Context, ServerID core.UUID, params UpdateServerBandwidthParams, body ServerUpdateBandwidthSchema) error {
 	genParams := params
-	resp, err := c.gen.UpdateServerBandwidthWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.UpdateServerBandwidth(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UpdateServerSecurityGroup Update Server Security Groups
@@ -374,11 +374,11 @@ func (c *Client) UpdateServerBandwidth(ctx context.Context, ServerID core.UUID, 
 // PUT /v2/server/servers/{server_id}/security-groups/
 func (c *Client) UpdateServerSecurityGroup(ctx context.Context, ServerID core.UUID, params UpdateServerSecurityGroupParams, body ServerUpdateSecurityGroupSchema) error {
 	genParams := params
-	resp, err := c.gen.UpdateServerSecurityGroupWithResponse(ctx, ServerID, &genParams, body)
+	resp, err := c.gen.UpdateServerSecurityGroup(ctx, ServerID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListServerTypes List Server Types
@@ -386,11 +386,11 @@ func (c *Client) UpdateServerSecurityGroup(ctx context.Context, ServerID core.UU
 // GET /v2/server/server-types/
 func (c *Client) ListServerTypes(ctx context.Context, params ListServerTypesParams) (*Pagedstr, error) {
 	genParams := params
-	resp, err := c.gen.ListServerTypesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListServerTypes(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[Pagedstr](resp, 200)
 }
 
 // ListCustomImages List Custom Images
@@ -398,11 +398,11 @@ func (c *Client) ListServerTypes(ctx context.Context, params ListServerTypesPara
 // GET /v2/server/custom-images/
 func (c *Client) ListCustomImages(ctx context.Context, params ListCustomImagesParams) (*PagedCustomImageSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListCustomImagesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListCustomImages(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedCustomImageSchema](resp, 200)
 }
 
 // CreateCustomImage Create Custom Image
@@ -410,11 +410,11 @@ func (c *Client) ListCustomImages(ctx context.Context, params ListCustomImagesPa
 // POST /v2/server/custom-images/
 func (c *Client) CreateCustomImage(ctx context.Context, params CreateCustomImageParams, body CustomImageCreateSchema) (*CustomImageSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateCustomImageWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateCustomImage(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[CustomImageSchema](resp, 201)
 }
 
 // GetCustomImage Get Custom Image
@@ -422,11 +422,11 @@ func (c *Client) CreateCustomImage(ctx context.Context, params CreateCustomImage
 // GET /v2/server/custom-images/{custom_image_id}/
 func (c *Client) GetCustomImage(ctx context.Context, CustomImageID core.UUID, params GetCustomImageParams) (*CustomImageSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetCustomImageWithResponse(ctx, CustomImageID, &genParams)
+	resp, err := c.gen.GetCustomImage(ctx, CustomImageID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[CustomImageSchema](resp, 200)
 }
 
 // PartialUpdateCustomImage Partial Update Custom Image
@@ -434,11 +434,11 @@ func (c *Client) GetCustomImage(ctx context.Context, CustomImageID core.UUID, pa
 // PATCH /v2/server/custom-images/{custom_image_id}/
 func (c *Client) PartialUpdateCustomImage(ctx context.Context, CustomImageID core.UUID, params PartialUpdateCustomImageParams, body CustomImagePartialUpdateSchema) (*CustomImageSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateCustomImageWithResponse(ctx, CustomImageID, &genParams, body)
+	resp, err := c.gen.PartialUpdateCustomImage(ctx, CustomImageID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[CustomImageSchema](resp, 200)
 }
 
 // DeleteCustomImage Delete Custom Image
@@ -446,11 +446,11 @@ func (c *Client) PartialUpdateCustomImage(ctx context.Context, CustomImageID cor
 // DELETE /v2/server/custom-images/{custom_image_id}/
 func (c *Client) DeleteCustomImage(ctx context.Context, CustomImageID core.UUID, params DeleteCustomImageParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteCustomImageWithResponse(ctx, CustomImageID, &genParams)
+	resp, err := c.gen.DeleteCustomImage(ctx, CustomImageID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ImportCustomImage Import Custom Image
@@ -458,11 +458,11 @@ func (c *Client) DeleteCustomImage(ctx context.Context, CustomImageID core.UUID,
 // POST /v2/server/custom-images/import/
 func (c *Client) ImportCustomImage(ctx context.Context, params ImportCustomImageParams, body CustomImageImportSchema) (*CustomImageSchema, error) {
 	genParams := params
-	resp, err := c.gen.ImportCustomImageWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.ImportCustomImage(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[CustomImageSchema](resp, 201)
 }
 
 // ExportCustomImage Export Custom Image
@@ -470,11 +470,11 @@ func (c *Client) ImportCustomImage(ctx context.Context, params ImportCustomImage
 // POST /v2/server/custom-images/{custom_image_id}/export/
 func (c *Client) ExportCustomImage(ctx context.Context, CustomImageID core.UUID, params ExportCustomImageParams, body CustomImageExportSchema) error {
 	genParams := params
-	resp, err := c.gen.ExportCustomImageWithResponse(ctx, CustomImageID, &genParams, body)
+	resp, err := c.gen.ExportCustomImage(ctx, CustomImageID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListImages List Images
@@ -482,11 +482,11 @@ func (c *Client) ExportCustomImage(ctx context.Context, CustomImageID core.UUID,
 // GET /v2/server/images/
 func (c *Client) ListImages(ctx context.Context, params ListImagesParams) (*PagedImageSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListImagesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListImages(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedImageSchema](resp, 200)
 }
 
 // GetImage Get Image
@@ -494,11 +494,11 @@ func (c *Client) ListImages(ctx context.Context, params ListImagesParams) (*Page
 // GET /v2/server/images/{image_id}/
 func (c *Client) GetImage(ctx context.Context, ImageID core.UUID, params GetImageParams) (*ImageSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetImageWithResponse(ctx, ImageID, &genParams)
+	resp, err := c.gen.GetImage(ctx, ImageID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ImageSchema](resp, 200)
 }
 
 // ListImageComponents List Image Components
@@ -506,11 +506,11 @@ func (c *Client) GetImage(ctx context.Context, ImageID core.UUID, params GetImag
 // GET /v2/server/image-components/
 func (c *Client) ListImageComponents(ctx context.Context, params ListImageComponentsParams) (*PagedImageComponentSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListImageComponentsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListImageComponents(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedImageComponentSchema](resp, 200)
 }
 
 // CreateImageComponent Create Image Component
@@ -518,11 +518,11 @@ func (c *Client) ListImageComponents(ctx context.Context, params ListImageCompon
 // POST /v2/server/image-components/
 func (c *Client) CreateImageComponent(ctx context.Context, params CreateImageComponentParams, body ImageComponentCreateSchema) (*ImageComponentSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateImageComponentWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateImageComponent(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ImageComponentSchema](resp, 201)
 }
 
 // GetImageComponent Get Image Component Detail
@@ -530,11 +530,11 @@ func (c *Client) CreateImageComponent(ctx context.Context, params CreateImageCom
 // GET /v2/server/image-components/{component_id}/
 func (c *Client) GetImageComponent(ctx context.Context, ComponentID core.UUID, params GetImageComponentParams) (*ImageComponentSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetImageComponentWithResponse(ctx, ComponentID, &genParams)
+	resp, err := c.gen.GetImageComponent(ctx, ComponentID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ImageComponentSchema](resp, 200)
 }
 
 // UpdateImageComponent Update Image Component
@@ -542,11 +542,11 @@ func (c *Client) GetImageComponent(ctx context.Context, ComponentID core.UUID, p
 // PATCH /v2/server/image-components/{component_id}/
 func (c *Client) UpdateImageComponent(ctx context.Context, ComponentID core.UUID, params UpdateImageComponentParams, body ImageComponentPartialUpdateSchema) (*ImageComponentSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateImageComponentWithResponse(ctx, ComponentID, &genParams, body)
+	resp, err := c.gen.UpdateImageComponent(ctx, ComponentID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ImageComponentSchema](resp, 200)
 }
 
 // DeleteImageComponent Delete Image Component
@@ -554,11 +554,11 @@ func (c *Client) UpdateImageComponent(ctx context.Context, ComponentID core.UUID
 // DELETE /v2/server/image-components/{component_id}/
 func (c *Client) DeleteImageComponent(ctx context.Context, ComponentID core.UUID, params DeleteImageComponentParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteImageComponentWithResponse(ctx, ComponentID, &genParams)
+	resp, err := c.gen.DeleteImageComponent(ctx, ComponentID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListImageRecipes List Image Recipes
@@ -566,11 +566,11 @@ func (c *Client) DeleteImageComponent(ctx context.Context, ComponentID core.UUID
 // GET /v2/server/image-recipes/
 func (c *Client) ListImageRecipes(ctx context.Context, params ListImageRecipesParams) (*PagedImageRecipeSummarySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListImageRecipesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListImageRecipes(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedImageRecipeSummarySchema](resp, 200)
 }
 
 // CreateImageRecipe Create Image Recipe
@@ -578,11 +578,11 @@ func (c *Client) ListImageRecipes(ctx context.Context, params ListImageRecipesPa
 // POST /v2/server/image-recipes/
 func (c *Client) CreateImageRecipe(ctx context.Context, params CreateImageRecipeParams, body ImageRecipeCreateSchema) (*ImageRecipeSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateImageRecipeWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateImageRecipe(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ImageRecipeSchema](resp, 201)
 }
 
 // GetImageRecipe Get Image Recipe Detail
@@ -590,11 +590,11 @@ func (c *Client) CreateImageRecipe(ctx context.Context, params CreateImageRecipe
 // GET /v2/server/image-recipes/{recipe_id}/
 func (c *Client) GetImageRecipe(ctx context.Context, RecipeID core.UUID, params GetImageRecipeParams) (*ImageRecipeSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetImageRecipeWithResponse(ctx, RecipeID, &genParams)
+	resp, err := c.gen.GetImageRecipe(ctx, RecipeID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ImageRecipeSchema](resp, 200)
 }
 
 // DeleteImageRecipe Delete Image Recipe
@@ -602,11 +602,11 @@ func (c *Client) GetImageRecipe(ctx context.Context, RecipeID core.UUID, params 
 // DELETE /v2/server/image-recipes/{recipe_id}/
 func (c *Client) DeleteImageRecipe(ctx context.Context, RecipeID core.UUID, params DeleteImageRecipeParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteImageRecipeWithResponse(ctx, RecipeID, &genParams)
+	resp, err := c.gen.DeleteImageRecipe(ctx, RecipeID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListImageBuilds List Image Builds
@@ -614,11 +614,11 @@ func (c *Client) DeleteImageRecipe(ctx context.Context, RecipeID core.UUID, para
 // GET /v2/server/image-builds/
 func (c *Client) ListImageBuilds(ctx context.Context, params ListImageBuildsParams) (*PagedImageBuildSummarySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListImageBuildsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListImageBuilds(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedImageBuildSummarySchema](resp, 200)
 }
 
 // CreateImageBuild Create Image Build
@@ -626,11 +626,11 @@ func (c *Client) ListImageBuilds(ctx context.Context, params ListImageBuildsPara
 // POST /v2/server/image-builds/
 func (c *Client) CreateImageBuild(ctx context.Context, params CreateImageBuildParams, body ImageBuildCreateSchema) (*ImageBuildSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateImageBuildWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateImageBuild(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ImageBuildSchema](resp, 201)
 }
 
 // GetImageBuild Get Image Build Detail
@@ -638,11 +638,11 @@ func (c *Client) CreateImageBuild(ctx context.Context, params CreateImageBuildPa
 // GET /v2/server/image-builds/{build_id}/
 func (c *Client) GetImageBuild(ctx context.Context, BuildID core.UUID, params GetImageBuildParams) (*ImageBuildSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetImageBuildWithResponse(ctx, BuildID, &genParams)
+	resp, err := c.gen.GetImageBuild(ctx, BuildID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ImageBuildSchema](resp, 200)
 }
 
 // DeleteImageBuild Delete Image Build
@@ -650,11 +650,11 @@ func (c *Client) GetImageBuild(ctx context.Context, BuildID core.UUID, params Ge
 // DELETE /v2/server/image-builds/{build_id}/
 func (c *Client) DeleteImageBuild(ctx context.Context, BuildID core.UUID, params DeleteImageBuildParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteImageBuildWithResponse(ctx, BuildID, &genParams)
+	resp, err := c.gen.DeleteImageBuild(ctx, BuildID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListImageBuildRuns List Build Runs
@@ -662,11 +662,11 @@ func (c *Client) DeleteImageBuild(ctx context.Context, BuildID core.UUID, params
 // GET /v2/server/image-builds/{build_id}/runs/
 func (c *Client) ListImageBuildRuns(ctx context.Context, BuildID core.UUID, params ListImageBuildRunsParams) (*PagedImageBuildRunSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListImageBuildRunsWithResponse(ctx, BuildID, &genParams)
+	resp, err := c.gen.ListImageBuildRuns(ctx, BuildID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedImageBuildRunSchema](resp, 200)
 }
 
 // ExecuteImageBuild Execute Image Build
@@ -674,11 +674,11 @@ func (c *Client) ListImageBuildRuns(ctx context.Context, BuildID core.UUID, para
 // POST /v2/server/image-builds/{build_id}/build/
 func (c *Client) ExecuteImageBuild(ctx context.Context, BuildID core.UUID, params ExecuteImageBuildParams) error {
 	genParams := params
-	resp, err := c.gen.ExecuteImageBuildWithResponse(ctx, BuildID, &genParams)
+	resp, err := c.gen.ExecuteImageBuild(ctx, BuildID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListKeyPairs List Key Pairs
@@ -686,11 +686,11 @@ func (c *Client) ExecuteImageBuild(ctx context.Context, BuildID core.UUID, param
 // GET /v2/server/key-pairs/
 func (c *Client) ListKeyPairs(ctx context.Context, params ListKeyPairsParams) (*PagedKeyPairSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListKeyPairsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListKeyPairs(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedKeyPairSchema](resp, 200)
 }
 
 // CreateKeyPair Create Key Pair
@@ -698,11 +698,11 @@ func (c *Client) ListKeyPairs(ctx context.Context, params ListKeyPairsParams) (*
 // POST /v2/server/key-pairs/
 func (c *Client) CreateKeyPair(ctx context.Context, params CreateKeyPairParams, body KeyPairCreateSchema) (*KeyPairCreatedSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateKeyPairWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateKeyPair(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[KeyPairCreatedSchema](resp, 201)
 }
 
 // GetKeyPair Get Key Pair
@@ -710,11 +710,11 @@ func (c *Client) CreateKeyPair(ctx context.Context, params CreateKeyPairParams, 
 // GET /v2/server/key-pairs/{key_pair_id}/
 func (c *Client) GetKeyPair(ctx context.Context, KeyPairID core.UUID, params GetKeyPairParams) (*KeyPairSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetKeyPairWithResponse(ctx, KeyPairID, &genParams)
+	resp, err := c.gen.GetKeyPair(ctx, KeyPairID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[KeyPairSchema](resp, 200)
 }
 
 // PartialUpdateKeyPair Partial Update Key Pair
@@ -722,11 +722,11 @@ func (c *Client) GetKeyPair(ctx context.Context, KeyPairID core.UUID, params Get
 // PATCH /v2/server/key-pairs/{key_pair_id}/
 func (c *Client) PartialUpdateKeyPair(ctx context.Context, KeyPairID core.UUID, params PartialUpdateKeyPairParams, body KeyPairPartialUpdateSchema) (*KeyPairSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateKeyPairWithResponse(ctx, KeyPairID, &genParams, body)
+	resp, err := c.gen.PartialUpdateKeyPair(ctx, KeyPairID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[KeyPairSchema](resp, 200)
 }
 
 // DeleteKeyPair Delete Key Pair
@@ -734,11 +734,11 @@ func (c *Client) PartialUpdateKeyPair(ctx context.Context, KeyPairID core.UUID, 
 // DELETE /v2/server/key-pairs/{key_pair_id}/
 func (c *Client) DeleteKeyPair(ctx context.Context, KeyPairID core.UUID, params DeleteKeyPairParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteKeyPairWithResponse(ctx, KeyPairID, &genParams)
+	resp, err := c.gen.DeleteKeyPair(ctx, KeyPairID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // CreatePlacementGroup Create Placement Group
@@ -746,11 +746,11 @@ func (c *Client) DeleteKeyPair(ctx context.Context, KeyPairID core.UUID, params 
 // POST /v2/server/placement-groups/
 func (c *Client) CreatePlacementGroup(ctx context.Context, params CreatePlacementGroupParams, body PlacementGroupCreateSchema) (*PlacementGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreatePlacementGroupWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreatePlacementGroup(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[PlacementGroupSchema](resp, 201)
 }
 
 // ListPlacementGroups List Placement Groups
@@ -758,11 +758,11 @@ func (c *Client) CreatePlacementGroup(ctx context.Context, params CreatePlacemen
 // GET /v2/server/placement-groups/
 func (c *Client) ListPlacementGroups(ctx context.Context, params ListPlacementGroupsParams) (*PagedPlacementGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListPlacementGroupsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListPlacementGroups(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedPlacementGroupSchema](resp, 200)
 }
 
 // GetPlacementGroup Get Placement Group
@@ -770,11 +770,11 @@ func (c *Client) ListPlacementGroups(ctx context.Context, params ListPlacementGr
 // GET /v2/server/placement-groups/{placement_group_id}/
 func (c *Client) GetPlacementGroup(ctx context.Context, PlacementGroupID core.UUID, params GetPlacementGroupParams) (*PlacementGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetPlacementGroupWithResponse(ctx, PlacementGroupID, &genParams)
+	resp, err := c.gen.GetPlacementGroup(ctx, PlacementGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PlacementGroupSchema](resp, 200)
 }
 
 // PartialUpdatePlacementGroup Partial Update Placement Group
@@ -782,11 +782,11 @@ func (c *Client) GetPlacementGroup(ctx context.Context, PlacementGroupID core.UU
 // PATCH /v2/server/placement-groups/{placement_group_id}/
 func (c *Client) PartialUpdatePlacementGroup(ctx context.Context, PlacementGroupID core.UUID, params PartialUpdatePlacementGroupParams, body PlacementGroupPartialUpdateSchema) (*PlacementGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdatePlacementGroupWithResponse(ctx, PlacementGroupID, &genParams, body)
+	resp, err := c.gen.PartialUpdatePlacementGroup(ctx, PlacementGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PlacementGroupSchema](resp, 200)
 }
 
 // DeletePlacementGroup Delete Placement Group
@@ -794,11 +794,11 @@ func (c *Client) PartialUpdatePlacementGroup(ctx context.Context, PlacementGroup
 // DELETE /v2/server/placement-groups/{placement_group_id}/
 func (c *Client) DeletePlacementGroup(ctx context.Context, PlacementGroupID core.UUID, params DeletePlacementGroupParams) error {
 	genParams := params
-	resp, err := c.gen.DeletePlacementGroupWithResponse(ctx, PlacementGroupID, &genParams)
+	resp, err := c.gen.DeletePlacementGroup(ctx, PlacementGroupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListFlavorsIter returns an iterator over all FlavorSchema pages.

@@ -57,7 +57,7 @@ type CertificateCreateSchema struct {
 	Certificate          string                    `json:"certificate"`
 	Intermediates        nullable.Nullable[string] `json:"intermediates,omitempty"`
 	Name                 string                    `json:"name"`
-	PrivateKey           *string                   `json:"private_key,omitempty"`
+	PrivateKey           string                    `json:"private_key"`
 	PrivateKeyPassphrase nullable.Nullable[string] `json:"private_key_passphrase,omitempty"`
 	RegionId             core.UUID                 `json:"region_id"`
 }

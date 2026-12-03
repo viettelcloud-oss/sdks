@@ -22,7 +22,7 @@ const SpecVersion = "8.48.0"
 
 // Client wraps the generated API client and exposes typed facade methods.
 type Client struct {
-	gen *gen.ClientWithResponses
+	gen *gen.Client
 }
 
 // NewClient creates a new Client for the given server URL.
@@ -45,7 +45,7 @@ func NewClient(server string, opts ...Option) (*Client, error) {
 	}
 	genOpts = append(genOpts, gen.WithHTTPClient(cfg.HTTPClient))
 
-	c, err := gen.NewClientWithResponses(server, genOpts...)
+	c, err := gen.NewClient(server, genOpts...)
 	if err != nil {
 		return nil, err
 	}

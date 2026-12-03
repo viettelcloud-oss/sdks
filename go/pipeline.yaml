@@ -191,3 +191,9 @@ services:
     tag: Serverless
     spec:
       path: /v2/docs/api-v2/serverless.json
+
+  - name: objectstorage
+    folder: objectstorage
+    tag: Object Storage
+    spec:
+      path: /v2/docs/api-v2/object-storage.json

@@ -14,11 +14,11 @@ import (
 // GET /v2/dbaas/engine-versions/
 func (c *Client) ListDbClusterEngineVersions(ctx context.Context, params ListDbClusterEngineVersionsParams) (*PagedDBClusterEngineVersionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbClusterEngineVersionsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbClusterEngineVersions(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBClusterEngineVersionSchema](resp, 200)
 }
 
 // ListDbClusterStorageClasses List Db Cluster Storage Classes
@@ -26,11 +26,11 @@ func (c *Client) ListDbClusterEngineVersions(ctx context.Context, params ListDbC
 // GET /v2/dbaas/storage-classes/
 func (c *Client) ListDbClusterStorageClasses(ctx context.Context, params ListDbClusterStorageClassesParams) (*PagedDBClusterStorageClassSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbClusterStorageClassesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbClusterStorageClasses(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBClusterStorageClassSchema](resp, 200)
 }
 
 // ListDbClusterResourcePackages List Db Cluster Resource Packages
@@ -38,11 +38,11 @@ func (c *Client) ListDbClusterStorageClasses(ctx context.Context, params ListDbC
 // GET /v2/dbaas/resource-packages/
 func (c *Client) ListDbClusterResourcePackages(ctx context.Context, params ListDbClusterResourcePackagesParams) (*PagedDBClusterResourcePackageSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbClusterResourcePackagesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbClusterResourcePackages(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBClusterResourcePackageSchema](resp, 200)
 }
 
 // ListDbClusters List Db Clusters
@@ -50,11 +50,11 @@ func (c *Client) ListDbClusterResourcePackages(ctx context.Context, params ListD
 // GET /v2/dbaas/db-clusters/
 func (c *Client) ListDbClusters(ctx context.Context, params ListDbClustersParams) (*PagedDBClusterListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbClustersWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbClusters(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBClusterListSchema](resp, 200)
 }
 
 // CreateDbCluster Create Db Cluster
@@ -62,11 +62,11 @@ func (c *Client) ListDbClusters(ctx context.Context, params ListDbClustersParams
 // POST /v2/dbaas/db-clusters/
 func (c *Client) CreateDbCluster(ctx context.Context, params CreateDbClusterParams, body DBClusterCreateSchema) (*DBClusterSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateDbClusterWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateDbCluster(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[DBClusterSchema](resp, 201)
 }
 
 // GetDbCluster Get Db Cluster
@@ -74,11 +74,11 @@ func (c *Client) CreateDbCluster(ctx context.Context, params CreateDbClusterPara
 // GET /v2/dbaas/db-clusters/{cluster_id}/
 func (c *Client) GetDbCluster(ctx context.Context, ClusterID core.UUID, params GetDbClusterParams) (*DBClusterDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetDbClusterWithResponse(ctx, ClusterID, &genParams)
+	resp, err := c.gen.GetDbCluster(ctx, ClusterID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBClusterDetailSchema](resp, 200)
 }
 
 // UpdateDbCluster Update Db Cluster
@@ -86,11 +86,11 @@ func (c *Client) GetDbCluster(ctx context.Context, ClusterID core.UUID, params G
 // PATCH /v2/dbaas/db-clusters/{cluster_id}/
 func (c *Client) UpdateDbCluster(ctx context.Context, ClusterID core.UUID, params UpdateDbClusterParams, body DBClusterPartialUpdateSchema) (*DBClusterSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateDbClusterWithResponse(ctx, ClusterID, &genParams, body)
+	resp, err := c.gen.UpdateDbCluster(ctx, ClusterID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBClusterSchema](resp, 200)
 }
 
 // DeleteDbCluster Delete Db Cluster
@@ -98,11 +98,11 @@ func (c *Client) UpdateDbCluster(ctx context.Context, ClusterID core.UUID, param
 // DELETE /v2/dbaas/db-clusters/{cluster_id}/
 func (c *Client) DeleteDbCluster(ctx context.Context, ClusterID core.UUID, params DeleteDbClusterParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteDbClusterWithResponse(ctx, ClusterID, &genParams)
+	resp, err := c.gen.DeleteDbCluster(ctx, ClusterID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // GetDbClusterCaCertificate Get Db Cluster Ca Certificate
@@ -110,11 +110,11 @@ func (c *Client) DeleteDbCluster(ctx context.Context, ClusterID core.UUID, param
 // GET /v2/dbaas/db-clusters/{cluster_id}/ca-certificate/
 func (c *Client) GetDbClusterCaCertificate(ctx context.Context, ClusterID core.UUID, params GetDbClusterCaCertificateParams) (*DBClusterCACertificateSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetDbClusterCaCertificateWithResponse(ctx, ClusterID, &genParams)
+	resp, err := c.gen.GetDbClusterCaCertificate(ctx, ClusterID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBClusterCACertificateSchema](resp, 200)
 }
 
 // GetDbClusterCertificateKey Get Db Cluster Certificate Key
@@ -122,11 +122,11 @@ func (c *Client) GetDbClusterCaCertificate(ctx context.Context, ClusterID core.U
 // GET /v2/dbaas/db-clusters/{cluster_id}/certificate-key/
 func (c *Client) GetDbClusterCertificateKey(ctx context.Context, ClusterID core.UUID, params GetDbClusterCertificateKeyParams) (*DBClusterCertificateKeySchema, error) {
 	genParams := params
-	resp, err := c.gen.GetDbClusterCertificateKeyWithResponse(ctx, ClusterID, &genParams)
+	resp, err := c.gen.GetDbClusterCertificateKey(ctx, ClusterID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBClusterCertificateKeySchema](resp, 200)
 }
 
 // ChangeDbClusterPassword Change Db Cluster Password
@@ -134,11 +134,11 @@ func (c *Client) GetDbClusterCertificateKey(ctx context.Context, ClusterID core.
 // POST /v2/dbaas/db-clusters/{cluster_id}/change-password/
 func (c *Client) ChangeDbClusterPassword(ctx context.Context, ClusterID core.UUID, params ChangeDbClusterPasswordParams, body DBClusterChangePasswordSchema) error {
 	genParams := params
-	resp, err := c.gen.ChangeDbClusterPasswordWithResponse(ctx, ClusterID, &genParams, body)
+	resp, err := c.gen.ChangeDbClusterPassword(ctx, ClusterID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListDbClusterPlugins List Db Cluster Plugins
@@ -146,11 +146,11 @@ func (c *Client) ChangeDbClusterPassword(ctx context.Context, ClusterID core.UUI
 // GET /v2/dbaas/db-clusters-plugins/
 func (c *Client) ListDbClusterPlugins(ctx context.Context, params ListDbClusterPluginsParams) (*PagedDBClusterPluginCatalogSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbClusterPluginsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbClusterPlugins(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBClusterPluginCatalogSchema](resp, 200)
 }
 
 // ListDbClusterBackups List Db Cluster Backups
@@ -158,11 +158,11 @@ func (c *Client) ListDbClusterPlugins(ctx context.Context, params ListDbClusterP
 // GET /v2/dbaas/db-clusters-backups/
 func (c *Client) ListDbClusterBackups(ctx context.Context, params ListDbClusterBackupsParams) (*PagedDBClusterBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbClusterBackupsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbClusterBackups(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBClusterBackupSchema](resp, 200)
 }
 
 // CreateDbClusterBackup Create Db Cluster Backup
@@ -170,11 +170,11 @@ func (c *Client) ListDbClusterBackups(ctx context.Context, params ListDbClusterB
 // POST /v2/dbaas/db-clusters-backups/
 func (c *Client) CreateDbClusterBackup(ctx context.Context, params CreateDbClusterBackupParams, body DBClusterBackupCreateSchema) (*DBClusterBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateDbClusterBackupWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateDbClusterBackup(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[DBClusterBackupSchema](resp, 201)
 }
 
 // GetDbClusterBackup Get Db Cluster Backup
@@ -182,11 +182,11 @@ func (c *Client) CreateDbClusterBackup(ctx context.Context, params CreateDbClust
 // GET /v2/dbaas/db-clusters-backups/{backup_id}/
 func (c *Client) GetDbClusterBackup(ctx context.Context, BackupID core.UUID, params GetDbClusterBackupParams) (*DBClusterBackupDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetDbClusterBackupWithResponse(ctx, BackupID, &genParams)
+	resp, err := c.gen.GetDbClusterBackup(ctx, BackupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBClusterBackupDetailSchema](resp, 200)
 }
 
 // DeleteDbClusterBackup Delete Db Cluster Backup
@@ -194,11 +194,11 @@ func (c *Client) GetDbClusterBackup(ctx context.Context, BackupID core.UUID, par
 // DELETE /v2/dbaas/db-clusters-backups/{backup_id}/
 func (c *Client) DeleteDbClusterBackup(ctx context.Context, BackupID core.UUID, params DeleteDbClusterBackupParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteDbClusterBackupWithResponse(ctx, BackupID, &genParams)
+	resp, err := c.gen.DeleteDbClusterBackup(ctx, BackupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // UpdateDbClusterAutoBackupConfig Update Db Cluster Auto Backup Config
@@ -206,11 +206,11 @@ func (c *Client) DeleteDbClusterBackup(ctx context.Context, BackupID core.UUID, 
 // PUT /v2/dbaas/db-clusters/{cluster_id}/auto-backup-config/
 func (c *Client) UpdateDbClusterAutoBackupConfig(ctx context.Context, ClusterID core.UUID, params UpdateDbClusterAutoBackupConfigParams, body DBClusterAutoBackupConfigUpdateSchema) (*DBClusterSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateDbClusterAutoBackupConfigWithResponse(ctx, ClusterID, &genParams, body)
+	resp, err := c.gen.UpdateDbClusterAutoBackupConfig(ctx, ClusterID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBClusterSchema](resp, 200)
 }
 
 // ListDbClusterNodePools List Db Cluster Node Pools
@@ -218,11 +218,11 @@ func (c *Client) UpdateDbClusterAutoBackupConfig(ctx context.Context, ClusterID 
 // GET /v2/dbaas/db-clusters/{cluster_id}/node-pools/
 func (c *Client) ListDbClusterNodePools(ctx context.Context, ClusterID core.UUID, params ListDbClusterNodePoolsParams) (*PagedDBClusterNodePoolSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbClusterNodePoolsWithResponse(ctx, ClusterID, &genParams)
+	resp, err := c.gen.ListDbClusterNodePools(ctx, ClusterID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBClusterNodePoolSchema](resp, 200)
 }
 
 // CreateDbClusterNodePool Create Db Cluster Node Pool
@@ -230,11 +230,11 @@ func (c *Client) ListDbClusterNodePools(ctx context.Context, ClusterID core.UUID
 // POST /v2/dbaas/db-clusters/{cluster_id}/node-pools/
 func (c *Client) CreateDbClusterNodePool(ctx context.Context, ClusterID core.UUID, params CreateDbClusterNodePoolParams, body DBClusterNodePoolCreateSchema) (*DBClusterNodePoolSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateDbClusterNodePoolWithResponse(ctx, ClusterID, &genParams, body)
+	resp, err := c.gen.CreateDbClusterNodePool(ctx, ClusterID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[DBClusterNodePoolSchema](resp, 201)
 }
 
 // GetDbClusterNodePool Get Db Cluster Node Pool
@@ -242,11 +242,11 @@ func (c *Client) CreateDbClusterNodePool(ctx context.Context, ClusterID core.UUI
 // GET /v2/dbaas/db-clusters/{cluster_id}/node-pools/{pool_id}/
 func (c *Client) GetDbClusterNodePool(ctx context.Context, ClusterID core.UUID, PoolID core.UUID, params GetDbClusterNodePoolParams) (*DBClusterNodePoolSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetDbClusterNodePoolWithResponse(ctx, ClusterID, PoolID, &genParams)
+	resp, err := c.gen.GetDbClusterNodePool(ctx, ClusterID, PoolID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBClusterNodePoolSchema](resp, 200)
 }
 
 // ScaleDbClusterNodePool Scale Db Cluster Node Pool
@@ -254,11 +254,11 @@ func (c *Client) GetDbClusterNodePool(ctx context.Context, ClusterID core.UUID, 
 // PUT /v2/dbaas/db-clusters/{cluster_id}/node-pools/{pool_id}/replicas/
 func (c *Client) ScaleDbClusterNodePool(ctx context.Context, ClusterID core.UUID, PoolID core.UUID, params ScaleDbClusterNodePoolParams, body DBClusterNodePoolScaleSchema) (*DBClusterNodePoolSchema, error) {
 	genParams := params
-	resp, err := c.gen.ScaleDbClusterNodePoolWithResponse(ctx, ClusterID, PoolID, &genParams, body)
+	resp, err := c.gen.ScaleDbClusterNodePool(ctx, ClusterID, PoolID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBClusterNodePoolSchema](resp, 200)
 }
 
 // ResizeDbClusterNodePoolFlavor Resize Db Cluster Node Pool Flavor
@@ -266,11 +266,11 @@ func (c *Client) ScaleDbClusterNodePool(ctx context.Context, ClusterID core.UUID
 // PUT /v2/dbaas/db-clusters/{cluster_id}/node-pools/{pool_id}/resource-config/
 func (c *Client) ResizeDbClusterNodePoolFlavor(ctx context.Context, ClusterID core.UUID, PoolID core.UUID, params ResizeDbClusterNodePoolFlavorParams, body DBClusterNodePoolResizeFlavorSchema) (*DBClusterNodePoolSchema, error) {
 	genParams := params
-	resp, err := c.gen.ResizeDbClusterNodePoolFlavorWithResponse(ctx, ClusterID, PoolID, &genParams, body)
+	resp, err := c.gen.ResizeDbClusterNodePoolFlavor(ctx, ClusterID, PoolID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBClusterNodePoolSchema](resp, 200)
 }
 
 // ResizeDbClusterNodePoolVolume Resize Db Cluster Node Pool Volume
@@ -278,11 +278,11 @@ func (c *Client) ResizeDbClusterNodePoolFlavor(ctx context.Context, ClusterID co
 // PUT /v2/dbaas/db-clusters/{cluster_id}/node-pools/{pool_id}/disk-size/
 func (c *Client) ResizeDbClusterNodePoolVolume(ctx context.Context, ClusterID core.UUID, PoolID core.UUID, params ResizeDbClusterNodePoolVolumeParams, body DBClusterNodePoolResizeVolumeSchema) (*DBClusterNodePoolSchema, error) {
 	genParams := params
-	resp, err := c.gen.ResizeDbClusterNodePoolVolumeWithResponse(ctx, ClusterID, PoolID, &genParams, body)
+	resp, err := c.gen.ResizeDbClusterNodePoolVolume(ctx, ClusterID, PoolID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBClusterNodePoolSchema](resp, 200)
 }
 
 // ListDbClusterEngineVersionsIter returns an iterator over all DBClusterEngineVersionSchema pages.

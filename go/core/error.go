@@ -204,10 +204,9 @@ func ParseErrorResponseWithHeader(statusCode int, header http.Header, body []byt
 
 // ParseResponse validates that the response carries one of the documented
 // success statuses (expectedStatus or any of otherStatuses) and returns a
-// decoded payload. When several statuses share one payload type, callers pass
-// the matching oapi-codegen fields through [FirstNonNil]. If oapi-codegen
-// skipped decoding because Content-Type was missing or incorrect, it makes one
-// JSON decode attempt from the retained raw body.
+// decoded payload. If payload is non-nil it is returned directly; otherwise
+// body is decoded as JSON into T. Service facades call [DecodeResponse], which
+// reads and closes the response body before delegating here with a nil payload.
 func ParseResponse[T any](response *http.Response, body []byte, payload *T, expectedStatus int, otherStatuses ...int) (*T, error) {
 	statusCode, header := responseMetadata(response)
 	if !matchesStatus(statusCode, expectedStatus, otherStatuses) {

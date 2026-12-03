@@ -245,8 +245,8 @@ type AuthenticatorSchema struct {
 // BasicAuthConfig defines model for BasicAuthConfig.
 type BasicAuthConfig struct {
 	AuthType *BasicAuthConfigAuthType `json:"auth_type,omitempty"`
-	Password *string                  `json:"password,omitempty"`
-	Username *string                  `json:"username,omitempty"`
+	Password string                   `json:"password"`
+	Username string                   `json:"username"`
 }
 
 // BasicAuthConfigAuthType defines model for BasicAuthConfig.AuthType.
@@ -325,8 +325,8 @@ type ErrorSchema struct {
 // JWTAuthConfig defines model for JWTAuthConfig.
 type JWTAuthConfig struct {
 	AuthType  *JWTAuthConfigAuthType `json:"auth_type,omitempty"`
-	JwtKey    *string                `json:"jwt_key,omitempty"`
-	JwtSecret *string                `json:"jwt_secret,omitempty"`
+	JwtKey    string                 `json:"jwt_key"`
+	JwtSecret string                 `json:"jwt_secret"`
 }
 
 // JWTAuthConfigAuthType defines model for JWTAuthConfig.AuthType.
@@ -335,7 +335,7 @@ type JWTAuthConfigAuthType string
 // KeyAuthConfig defines model for KeyAuthConfig.
 type KeyAuthConfig struct {
 	AuthType *KeyAuthConfigAuthType `json:"auth_type,omitempty"`
-	KeyAuth  *string                `json:"key_auth,omitempty"`
+	KeyAuth  string                 `json:"key_auth"`
 }
 
 // KeyAuthConfigAuthType defines model for KeyAuthConfig.AuthType.

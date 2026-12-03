@@ -193,6 +193,33 @@ def paged_spec(pagination, query=('page_number', 'page_size'), code='200'):
     }
 
 
+class OperationCallTest(unittest.TestCase):
+    """The facade reads the raw response and decodes it through core."""
+
+    def generate(self, responses):
+        ops = gen_facade.parse_ops(spec_with_responses(responses), 'Example')
+        return gen_facade.gen_operations('example', ops, 'example.com/sdk')
+
+    def test_json_operation_decodes_the_raw_response(self):
+        code = self.generate({'200': json_response(), '202': json_response()})
+        self.assertIn('resp, err := c.gen.GetExample(ctx)', code)
+        self.assertIn('return core.DecodeResponse[Payload](resp, 200, 202)', code)
+        self.assertNotIn('WithResponse', code)
+        self.assertNotIn('ParseResponse', code)
+
+    def test_empty_operation_decodes_the_raw_response(self):
+        code = self.generate({'204': {'description': 'No content'}})
+        self.assertIn('resp, err := c.gen.GetExample(ctx)', code)
+        self.assertIn('return core.DecodeEmptyResponse(resp, 204)', code)
+        self.assertNotIn('WithResponse', code)
+
+    def test_client_wraps_the_raw_generated_client(self):
+        code = gen_facade.gen_client('example', [], 'example.com/sdk', '1.0.0')
+        self.assertIn('gen *gen.Client\n', code)
+        self.assertIn('gen.NewClient(server, genOpts...)', code)
+        self.assertNotIn('ClientWithResponses', code)
+
+
 class PaginationTest(unittest.TestCase):
     def generate(self, spec):
         ops = gen_facade.parse_ops(spec, 'Example')

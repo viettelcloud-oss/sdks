@@ -44,8 +44,9 @@ func newResponseTooLargeError(response *http.Response, limit int64) *ResponseToo
 
 // ReadResponseBody reads at most DefaultMaxResponseBytes from response.Body.
 // A larger body returns *ResponseTooLargeError and no data, so callers never
-// treat a cut body as a valid response. Generated Parse*Response functions call
-// it instead of io.ReadAll. The caller still closes response.Body.
+// treat a cut body as a valid response. [DecodeResponse], [DecodeEmptyResponse],
+// and generated Parse*Response helpers call it instead of io.ReadAll. The
+// caller still closes response.Body.
 func ReadResponseBody(response *http.Response) ([]byte, error) {
 	limit := DefaultMaxResponseBytes
 	if response.ContentLength > limit {

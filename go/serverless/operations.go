@@ -13,11 +13,11 @@ import (
 //
 // GET /v2/serverless/runtimes/
 func (c *Client) ListRuntimes(ctx context.Context) (*PagedRuntimeSchema, error) {
-	resp, err := c.gen.ListRuntimesWithResponse(ctx)
+	resp, err := c.gen.ListRuntimes(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedRuntimeSchema](resp, 200)
 }
 
 // ListFunctions List Functions
@@ -25,11 +25,11 @@ func (c *Client) ListRuntimes(ctx context.Context) (*PagedRuntimeSchema, error) 
 // GET /v2/serverless/functions/
 func (c *Client) ListFunctions(ctx context.Context, params ListFunctionsParams) (*PagedFunctionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFunctionsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListFunctions(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedFunctionSchema](resp, 200)
 }
 
 // CreateFunction Create Function
@@ -37,11 +37,11 @@ func (c *Client) ListFunctions(ctx context.Context, params ListFunctionsParams) 
 // POST /v2/serverless/functions/
 func (c *Client) CreateFunction(ctx context.Context, params CreateFunctionParams, body FunctionCreateSchema) (*FunctionSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateFunctionWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateFunction(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[FunctionSchema](resp, 201)
 }
 
 // GetFunction Get Function
@@ -49,11 +49,11 @@ func (c *Client) CreateFunction(ctx context.Context, params CreateFunctionParams
 // GET /v2/serverless/functions/{function_id}/
 func (c *Client) GetFunction(ctx context.Context, FunctionID core.UUID, params GetFunctionParams) (*FunctionDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetFunctionWithResponse(ctx, FunctionID, &genParams)
+	resp, err := c.gen.GetFunction(ctx, FunctionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FunctionDetailSchema](resp, 200)
 }
 
 // UpdateFunction Update Function
@@ -61,11 +61,11 @@ func (c *Client) GetFunction(ctx context.Context, FunctionID core.UUID, params G
 // PUT /v2/serverless/functions/{function_id}/
 func (c *Client) UpdateFunction(ctx context.Context, FunctionID core.UUID, params UpdateFunctionParams, body FunctionUpdateSchema) (*FunctionSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateFunctionWithResponse(ctx, FunctionID, &genParams, body)
+	resp, err := c.gen.UpdateFunction(ctx, FunctionID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FunctionSchema](resp, 200)
 }
 
 // DeleteFunction Delete Function
@@ -73,11 +73,11 @@ func (c *Client) UpdateFunction(ctx context.Context, FunctionID core.UUID, param
 // DELETE /v2/serverless/functions/{function_id}/
 func (c *Client) DeleteFunction(ctx context.Context, FunctionID core.UUID, params DeleteFunctionParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteFunctionWithResponse(ctx, FunctionID, &genParams)
+	resp, err := c.gen.DeleteFunction(ctx, FunctionID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // RollOutFunction Roll Out Function
@@ -85,11 +85,11 @@ func (c *Client) DeleteFunction(ctx context.Context, FunctionID core.UUID, param
 // POST /v2/serverless/functions/{function_id}/rollout/
 func (c *Client) RollOutFunction(ctx context.Context, FunctionID core.UUID, params RollOutFunctionParams, body FunctionRolloutSchema) (*FunctionSchema, error) {
 	genParams := params
-	resp, err := c.gen.RollOutFunctionWithResponse(ctx, FunctionID, &genParams, body)
+	resp, err := c.gen.RollOutFunction(ctx, FunctionID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FunctionSchema](resp, 200)
 }
 
 // ListFunctionRunningInstances List Function Running Instances
@@ -97,11 +97,11 @@ func (c *Client) RollOutFunction(ctx context.Context, FunctionID core.UUID, para
 // GET /v2/serverless/functions/{function_id}/running-instances/
 func (c *Client) ListFunctionRunningInstances(ctx context.Context, FunctionID core.UUID, params ListFunctionRunningInstancesParams) (*RunningInstanceListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFunctionRunningInstancesWithResponse(ctx, FunctionID, &genParams)
+	resp, err := c.gen.ListFunctionRunningInstances(ctx, FunctionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RunningInstanceListSchema](resp, 200)
 }
 
 // ListFunctionRevisionRunningInstances List Function Revision Running Instances
@@ -109,11 +109,11 @@ func (c *Client) ListFunctionRunningInstances(ctx context.Context, FunctionID co
 // GET /v2/serverless/functions/{function_id}/revisions/{revision_id}/running-instances/
 func (c *Client) ListFunctionRevisionRunningInstances(ctx context.Context, FunctionID core.UUID, RevisionID core.UUID, params ListFunctionRevisionRunningInstancesParams) (*RunningInstanceListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFunctionRevisionRunningInstancesWithResponse(ctx, FunctionID, RevisionID, &genParams)
+	resp, err := c.gen.ListFunctionRevisionRunningInstances(ctx, FunctionID, RevisionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RunningInstanceListSchema](resp, 200)
 }
 
 // GetFunctionLogs Get Function Logs
@@ -121,11 +121,11 @@ func (c *Client) ListFunctionRevisionRunningInstances(ctx context.Context, Funct
 // GET /v2/serverless/functions/{function_id}/running-instances/{running_instance_id}/logs/
 func (c *Client) GetFunctionLogs(ctx context.Context, FunctionID core.UUID, RunningInstanceID string, params GetFunctionLogsParams) (*FunctionLogSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetFunctionLogsWithResponse(ctx, FunctionID, RunningInstanceID, &genParams)
+	resp, err := c.gen.GetFunctionLogs(ctx, FunctionID, RunningInstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FunctionLogSchema](resp, 200)
 }
 
 // ListFunctionRevisions List Function Revisions
@@ -133,11 +133,11 @@ func (c *Client) GetFunctionLogs(ctx context.Context, FunctionID core.UUID, Runn
 // GET /v2/serverless/functions/{function_id}/revisions/
 func (c *Client) ListFunctionRevisions(ctx context.Context, FunctionID core.UUID, params ListFunctionRevisionsParams) (*PagedFunctionRevisionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFunctionRevisionsWithResponse(ctx, FunctionID, &genParams)
+	resp, err := c.gen.ListFunctionRevisions(ctx, FunctionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedFunctionRevisionSchema](resp, 200)
 }
 
 // GetFunctionRevision Get Function Revision
@@ -145,11 +145,11 @@ func (c *Client) ListFunctionRevisions(ctx context.Context, FunctionID core.UUID
 // GET /v2/serverless/functions/{function_id}/revisions/{revision_id}/
 func (c *Client) GetFunctionRevision(ctx context.Context, FunctionID core.UUID, RevisionID core.UUID, params GetFunctionRevisionParams) (*FunctionRevisionDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetFunctionRevisionWithResponse(ctx, FunctionID, RevisionID, &genParams)
+	resp, err := c.gen.GetFunctionRevision(ctx, FunctionID, RevisionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FunctionRevisionDetailSchema](resp, 200)
 }
 
 // ListTriggers List Triggers
@@ -157,11 +157,11 @@ func (c *Client) GetFunctionRevision(ctx context.Context, FunctionID core.UUID, 
 // GET /v2/serverless/functions/{function_id}/triggers/
 func (c *Client) ListTriggers(ctx context.Context, FunctionID core.UUID, params ListTriggersParams) (*PagedTriggerSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListTriggersWithResponse(ctx, FunctionID, &genParams)
+	resp, err := c.gen.ListTriggers(ctx, FunctionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedTriggerSchema](resp, 200)
 }
 
 // CreateTrigger Create Trigger
@@ -169,11 +169,11 @@ func (c *Client) ListTriggers(ctx context.Context, FunctionID core.UUID, params 
 // POST /v2/serverless/functions/{function_id}/triggers/
 func (c *Client) CreateTrigger(ctx context.Context, FunctionID core.UUID, params CreateTriggerParams, body TriggerCreateSchema) (*TriggerSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateTriggerWithResponse(ctx, FunctionID, &genParams, body)
+	resp, err := c.gen.CreateTrigger(ctx, FunctionID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[TriggerSchema](resp, 201)
 }
 
 // GetTrigger Get Trigger
@@ -181,11 +181,11 @@ func (c *Client) CreateTrigger(ctx context.Context, FunctionID core.UUID, params
 // GET /v2/serverless/functions/{function_id}/triggers/{trigger_id}/
 func (c *Client) GetTrigger(ctx context.Context, FunctionID core.UUID, TriggerID core.UUID, params GetTriggerParams) (*TriggerSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetTriggerWithResponse(ctx, FunctionID, TriggerID, &genParams)
+	resp, err := c.gen.GetTrigger(ctx, FunctionID, TriggerID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[TriggerSchema](resp, 200)
 }
 
 // UpdateTrigger Update Trigger
@@ -193,11 +193,11 @@ func (c *Client) GetTrigger(ctx context.Context, FunctionID core.UUID, TriggerID
 // PUT /v2/serverless/functions/{function_id}/triggers/{trigger_id}/
 func (c *Client) UpdateTrigger(ctx context.Context, FunctionID core.UUID, TriggerID core.UUID, params UpdateTriggerParams, body TriggerUpdateSchema) (*TriggerSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateTriggerWithResponse(ctx, FunctionID, TriggerID, &genParams, body)
+	resp, err := c.gen.UpdateTrigger(ctx, FunctionID, TriggerID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[TriggerSchema](resp, 200)
 }
 
 // DeleteTrigger Delete Trigger
@@ -205,11 +205,11 @@ func (c *Client) UpdateTrigger(ctx context.Context, FunctionID core.UUID, Trigge
 // DELETE /v2/serverless/functions/{function_id}/triggers/{trigger_id}/
 func (c *Client) DeleteTrigger(ctx context.Context, FunctionID core.UUID, TriggerID core.UUID, params DeleteTriggerParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteTriggerWithResponse(ctx, FunctionID, TriggerID, &genParams)
+	resp, err := c.gen.DeleteTrigger(ctx, FunctionID, TriggerID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListFunctionsIter returns an iterator over all FunctionSchema pages.
