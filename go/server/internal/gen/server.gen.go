@@ -1355,7 +1355,7 @@ type ServerBootOptions struct {
 
 // ServerChangePasswordSchema Schema for changing server password.
 type ServerChangePasswordSchema struct {
-	NewPassword *string `json:"new_password,omitempty"`
+	NewPassword string `json:"new_password"`
 }
 
 // ServerCloneSchema Schema for cloning a server (tenant surface).

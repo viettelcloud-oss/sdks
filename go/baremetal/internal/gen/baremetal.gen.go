@@ -205,7 +205,7 @@ type BaremetalInstanceCreateSchema struct {
 	KeyPairId      nullable.Nullable[core.UUID] `json:"key_pair_id,omitempty"`
 	Name           string                       `json:"name"`
 	PrivateIps     *[]BaremetalPrivateIPSchema  `json:"private_ips,omitempty"`
-	RootPassword   *string                      `json:"root_password,omitempty"`
+	RootPassword   string                       `json:"root_password"`
 	SuperClusterId nullable.Nullable[core.UUID] `json:"super_cluster_id,omitempty"`
 	ZoneId         core.UUID                    `json:"zone_id"`
 }
@@ -383,6 +383,12 @@ type PagedSuperClusterSchema struct {
 	Results  []SuperClusterSchema      `json:"results"`
 }
 
+// SuperClusterBaremetalCreateSchema defines model for SuperClusterBaremetalCreateSchema.
+type SuperClusterBaremetalCreateSchema struct {
+	// BaremetalInstanceId UUID of the Baremetal Instance to add to the super cluster.
+	BaremetalInstanceId core.UUID `json:"baremetal_instance_id"`
+}
+
 // SuperClusterCreateSchema defines model for SuperClusterCreateSchema.
 type SuperClusterCreateSchema struct {
 	// BaremetalInstanceIds List of Baremetal Instance UUIDs to add upon creation.
@@ -514,6 +520,16 @@ type UpdateSuperClusterParams struct {
 	ProjectID core.UUID `json:"Project-ID"`
 }
 
+// AddSuperClusterBaremetalParams defines parameters for AddSuperClusterBaremetal.
+type AddSuperClusterBaremetalParams struct {
+	ProjectID core.UUID `json:"Project-ID"`
+}
+
+// RemoveSuperClusterBaremetalParams defines parameters for RemoveSuperClusterBaremetal.
+type RemoveSuperClusterBaremetalParams struct {
+	ProjectID core.UUID `json:"Project-ID"`
+}
+
 // CreateBaremetalInstanceJSONRequestBody defines body for CreateBaremetalInstance for application/json ContentType.
 type CreateBaremetalInstanceJSONRequestBody = BaremetalInstanceCreateSchema
 
@@ -525,6 +541,9 @@ type CreateSuperClusterJSONRequestBody = SuperClusterCreateSchema
 
 // UpdateSuperClusterJSONRequestBody defines body for UpdateSuperCluster for application/json ContentType.
 type UpdateSuperClusterJSONRequestBody = SuperClusterPartialUpdateSchema
+
+// AddSuperClusterBaremetalJSONRequestBody defines body for AddSuperClusterBaremetal for application/json ContentType.
+type AddSuperClusterBaremetalJSONRequestBody = SuperClusterBaremetalCreateSchema
 
 // AsExistingElasticIPSchema returns the union data inside the BaremetalElasticIPSchema as a ExistingElasticIPSchema
 func (t BaremetalElasticIPSchema) AsExistingElasticIPSchema() (ExistingElasticIPSchema, error) {
@@ -943,6 +962,37 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v2/baremetal/super-clusters/{super_cluster_id}/ (the `UpdateSuperCluster` operationId).
 	UpdateSuperCluster(ctx context.Context, superClusterId core.UUID, params *UpdateSuperClusterParams, body UpdateSuperClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddSuperClusterBaremetalWithBody Add Super Cluster Baremetal
+	//
+	// **Required permissions:**
+	//
+	// - `urn:action:baremetal_compute:super_cluster:add_instances`
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/ (the `AddSuperClusterBaremetal` operationId).
+	AddSuperClusterBaremetalWithBody(ctx context.Context, superClusterId core.UUID, params *AddSuperClusterBaremetalParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddSuperClusterBaremetal Add Super Cluster Baremetal
+	//
+	// **Required permissions:**
+	//
+	// - `urn:action:baremetal_compute:super_cluster:add_instances`
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/ (the `AddSuperClusterBaremetal` operationId).
+	AddSuperClusterBaremetal(ctx context.Context, superClusterId core.UUID, params *AddSuperClusterBaremetalParams, body AddSuperClusterBaremetalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveSuperClusterBaremetal Remove Super Cluster Baremetal
+	//
+	// **Required permissions:**
+	//
+	// - `urn:action:baremetal_compute:super_cluster:remove_instances`
+	//
+	// Corresponds with DELETE /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/{instance_id}/ (the `RemoveSuperClusterBaremetal` operationId).
+	RemoveSuperClusterBaremetal(ctx context.Context, superClusterId core.UUID, instanceId core.UUID, params *RemoveSuperClusterBaremetalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // ListBaremetalInstances List Baremetal Instances
@@ -1217,6 +1267,67 @@ func (c *Client) UpdateSuperClusterWithBody(ctx context.Context, superClusterId 
 // Corresponds with PATCH /v2/baremetal/super-clusters/{super_cluster_id}/ (the `UpdateSuperCluster` operationId).
 func (c *Client) UpdateSuperCluster(ctx context.Context, superClusterId core.UUID, params *UpdateSuperClusterParams, body UpdateSuperClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateSuperClusterRequest(c.Server, superClusterId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddSuperClusterBaremetalWithBody Add Super Cluster Baremetal
+//
+// **Required permissions:**
+//
+// - `urn:action:baremetal_compute:super_cluster:add_instances`
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/ (the `AddSuperClusterBaremetal` operationId).
+func (c *Client) AddSuperClusterBaremetalWithBody(ctx context.Context, superClusterId core.UUID, params *AddSuperClusterBaremetalParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddSuperClusterBaremetalRequestWithBody(c.Server, superClusterId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddSuperClusterBaremetal Add Super Cluster Baremetal
+//
+// **Required permissions:**
+//
+// - `urn:action:baremetal_compute:super_cluster:add_instances`
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/ (the `AddSuperClusterBaremetal` operationId).
+func (c *Client) AddSuperClusterBaremetal(ctx context.Context, superClusterId core.UUID, params *AddSuperClusterBaremetalParams, body AddSuperClusterBaremetalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddSuperClusterBaremetalRequest(c.Server, superClusterId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveSuperClusterBaremetal Remove Super Cluster Baremetal
+//
+// **Required permissions:**
+//
+// - `urn:action:baremetal_compute:super_cluster:remove_instances`
+//
+// Corresponds with DELETE /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/{instance_id}/ (the `RemoveSuperClusterBaremetal` operationId).
+func (c *Client) RemoveSuperClusterBaremetal(ctx context.Context, superClusterId core.UUID, instanceId core.UUID, params *RemoveSuperClusterBaremetalParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveSuperClusterBaremetalRequest(c.Server, superClusterId, instanceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -2003,6 +2114,120 @@ func NewUpdateSuperClusterRequestWithBody(server string, superClusterId core.UUI
 	return req, nil
 }
 
+// NewAddSuperClusterBaremetalRequest calls the generic AddSuperClusterBaremetal builder with application/json body
+func NewAddSuperClusterBaremetalRequest(server string, superClusterId core.UUID, params *AddSuperClusterBaremetalParams, body AddSuperClusterBaremetalJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddSuperClusterBaremetalRequestWithBody(server, superClusterId, params, "application/json", bodyReader)
+}
+
+// NewAddSuperClusterBaremetalRequestWithBody constructs an http.Request for the AddSuperClusterBaremetal method, with any body, and a specified content type
+func NewAddSuperClusterBaremetalRequestWithBody(server string, superClusterId core.UUID, params *AddSuperClusterBaremetalParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "super_cluster_id", superClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/baremetal/super-clusters/%s/baremetals/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Project-ID", params.ProjectID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Project-ID", headerParam0)
+
+	}
+
+	return req, nil
+}
+
+// NewRemoveSuperClusterBaremetalRequest constructs an http.Request for the RemoveSuperClusterBaremetal method
+func NewRemoveSuperClusterBaremetalRequest(server string, superClusterId core.UUID, instanceId core.UUID, params *RemoveSuperClusterBaremetalParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "super_cluster_id", superClusterId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "instance_id", instanceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/baremetal/super-clusters/%s/baremetals/%s/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Project-ID", params.ProjectID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Project-ID", headerParam0)
+
+	}
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -2200,6 +2425,39 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /v2/baremetal/super-clusters/{super_cluster_id}/ (the `UpdateSuperCluster` operationId).
 	UpdateSuperClusterWithResponse(ctx context.Context, superClusterId core.UUID, params *UpdateSuperClusterParams, body UpdateSuperClusterJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSuperClusterResponse, error)
+
+	// AddSuperClusterBaremetalWithBodyWithResponse Add Super Cluster Baremetal
+	//
+	// **Required permissions:**
+	//
+	// - `urn:action:baremetal_compute:super_cluster:add_instances`
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/ (the `AddSuperClusterBaremetal` operationId).
+	AddSuperClusterBaremetalWithBodyWithResponse(ctx context.Context, superClusterId core.UUID, params *AddSuperClusterBaremetalParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddSuperClusterBaremetalResponse, error)
+
+	// AddSuperClusterBaremetalWithResponse Add Super Cluster Baremetal
+	//
+	// **Required permissions:**
+	//
+	// - `urn:action:baremetal_compute:super_cluster:add_instances`
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/ (the `AddSuperClusterBaremetal` operationId).
+	AddSuperClusterBaremetalWithResponse(ctx context.Context, superClusterId core.UUID, params *AddSuperClusterBaremetalParams, body AddSuperClusterBaremetalJSONRequestBody, reqEditors ...RequestEditorFn) (*AddSuperClusterBaremetalResponse, error)
+
+	// RemoveSuperClusterBaremetalWithResponse Remove Super Cluster Baremetal
+	//
+	// **Required permissions:**
+	//
+	// - `urn:action:baremetal_compute:super_cluster:remove_instances`
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/{instance_id}/ (the `RemoveSuperClusterBaremetal` operationId).
+	RemoveSuperClusterBaremetalWithResponse(ctx context.Context, superClusterId core.UUID, instanceId core.UUID, params *RemoveSuperClusterBaremetalParams, reqEditors ...RequestEditorFn) (*RemoveSuperClusterBaremetalResponse, error)
 }
 
 type ListBaremetalInstancesResponse struct {
@@ -2528,6 +2786,70 @@ func (r UpdateSuperClusterResponse) StatusCode() int {
 	return 0
 }
 
+type AddSuperClusterBaremetalResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *BaremetalInstanceSchema
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ValidationError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *AuthenticationError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *PermissionDenied
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *ProviderError
+}
+
+// Status returns HTTPResponse.Status
+func (r AddSuperClusterBaremetalResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddSuperClusterBaremetalResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type RemoveSuperClusterBaremetalResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ValidationError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *AuthenticationError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *PermissionDenied
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *ProviderError
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveSuperClusterBaremetalResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveSuperClusterBaremetalResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 // ListBaremetalInstancesWithResponse List Baremetal Instances
 //
 // **Required permissions:**
@@ -2764,6 +3086,57 @@ func (c *ClientWithResponses) UpdateSuperClusterWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseUpdateSuperClusterResponse(rsp)
+}
+
+// AddSuperClusterBaremetalWithBodyWithResponse Add Super Cluster Baremetal
+//
+// **Required permissions:**
+//
+// - `urn:action:baremetal_compute:super_cluster:add_instances`
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/ (the `AddSuperClusterBaremetal` operationId).
+func (c *ClientWithResponses) AddSuperClusterBaremetalWithBodyWithResponse(ctx context.Context, superClusterId core.UUID, params *AddSuperClusterBaremetalParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddSuperClusterBaremetalResponse, error) {
+	rsp, err := c.AddSuperClusterBaremetalWithBody(ctx, superClusterId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddSuperClusterBaremetalResponse(rsp)
+}
+
+// AddSuperClusterBaremetalWithResponse Add Super Cluster Baremetal
+//
+// **Required permissions:**
+//
+// - `urn:action:baremetal_compute:super_cluster:add_instances`
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/ (the `AddSuperClusterBaremetal` operationId).
+func (c *ClientWithResponses) AddSuperClusterBaremetalWithResponse(ctx context.Context, superClusterId core.UUID, params *AddSuperClusterBaremetalParams, body AddSuperClusterBaremetalJSONRequestBody, reqEditors ...RequestEditorFn) (*AddSuperClusterBaremetalResponse, error) {
+	rsp, err := c.AddSuperClusterBaremetal(ctx, superClusterId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddSuperClusterBaremetalResponse(rsp)
+}
+
+// RemoveSuperClusterBaremetalWithResponse Remove Super Cluster Baremetal
+//
+// **Required permissions:**
+//
+// - `urn:action:baremetal_compute:super_cluster:remove_instances`
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v2/baremetal/super-clusters/{super_cluster_id}/baremetals/{instance_id}/ (the `RemoveSuperClusterBaremetal` operationId).
+func (c *ClientWithResponses) RemoveSuperClusterBaremetalWithResponse(ctx context.Context, superClusterId core.UUID, instanceId core.UUID, params *RemoveSuperClusterBaremetalParams, reqEditors ...RequestEditorFn) (*RemoveSuperClusterBaremetalResponse, error) {
+	rsp, err := c.RemoveSuperClusterBaremetal(ctx, superClusterId, instanceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveSuperClusterBaremetalResponse(rsp)
 }
 
 // ParseListBaremetalInstancesResponse parses an HTTP response from a ListBaremetalInstancesWithResponse call
@@ -3327,6 +3700,124 @@ func ParseUpdateSuperClusterResponse(rsp *http.Response) (*UpdateSuperClusterRes
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest AuthenticationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest PermissionDenied
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ProviderError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAddSuperClusterBaremetalResponse parses an HTTP response from a AddSuperClusterBaremetalWithResponse call
+func ParseAddSuperClusterBaremetalResponse(rsp *http.Response) (*AddSuperClusterBaremetalResponse, error) {
+	bodyBytes, err := core.ReadResponseBody(rsp)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddSuperClusterBaremetalResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest BaremetalInstanceSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest AuthenticationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest PermissionDenied
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ProviderError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveSuperClusterBaremetalResponse parses an HTTP response from a RemoveSuperClusterBaremetalWithResponse call
+func ParseRemoveSuperClusterBaremetalResponse(rsp *http.Response) (*RemoveSuperClusterBaremetalResponse, error) {
+	bodyBytes, err := core.ReadResponseBody(rsp)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveSuperClusterBaremetalResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest ValidationError

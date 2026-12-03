@@ -14,11 +14,11 @@ import (
 // GET /v2/file-storage/filesystems/
 func (c *Client) ListFilesystem(ctx context.Context, params ListFilesystemParams) (*PagedFilesystemSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFilesystemWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListFilesystem(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedFilesystemSchema](resp, 200)
 }
 
 // CreateFilesystem Create Filesystem
@@ -26,11 +26,11 @@ func (c *Client) ListFilesystem(ctx context.Context, params ListFilesystemParams
 // POST /v2/file-storage/filesystems/
 func (c *Client) CreateFilesystem(ctx context.Context, params CreateFilesystemParams, body FilesystemCreateSchema) (*FilesystemSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateFilesystemWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateFilesystem(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[FilesystemSchema](resp, 201)
 }
 
 // GetFilesystem Get Filesystem
@@ -38,11 +38,11 @@ func (c *Client) CreateFilesystem(ctx context.Context, params CreateFilesystemPa
 // GET /v2/file-storage/filesystems/{filesystem_id}/
 func (c *Client) GetFilesystem(ctx context.Context, FilesystemID core.UUID, params GetFilesystemParams) (*FilesystemSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetFilesystemWithResponse(ctx, FilesystemID, &genParams)
+	resp, err := c.gen.GetFilesystem(ctx, FilesystemID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FilesystemSchema](resp, 200)
 }
 
 // UpdateFilesystem Update Filesystem
@@ -50,11 +50,11 @@ func (c *Client) GetFilesystem(ctx context.Context, FilesystemID core.UUID, para
 // PUT /v2/file-storage/filesystems/{filesystem_id}/
 func (c *Client) UpdateFilesystem(ctx context.Context, FilesystemID core.UUID, params UpdateFilesystemParams, body FilesystemUpdateSchema) (*FilesystemSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateFilesystemWithResponse(ctx, FilesystemID, &genParams, body)
+	resp, err := c.gen.UpdateFilesystem(ctx, FilesystemID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FilesystemSchema](resp, 200)
 }
 
 // DeleteFilesystem Delete Filesystem
@@ -62,11 +62,11 @@ func (c *Client) UpdateFilesystem(ctx context.Context, FilesystemID core.UUID, p
 // DELETE /v2/file-storage/filesystems/{filesystem_id}/
 func (c *Client) DeleteFilesystem(ctx context.Context, FilesystemID core.UUID, params DeleteFilesystemParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteFilesystemWithResponse(ctx, FilesystemID, &genParams)
+	resp, err := c.gen.DeleteFilesystem(ctx, FilesystemID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListAccessRule List Access Rule
@@ -74,11 +74,11 @@ func (c *Client) DeleteFilesystem(ctx context.Context, FilesystemID core.UUID, p
 // GET /v2/file-storage/filesystem-access-rules/
 func (c *Client) ListAccessRule(ctx context.Context, params ListAccessRuleParams) (*PagedFilesystemAccessRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListAccessRuleWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListAccessRule(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedFilesystemAccessRuleSchema](resp, 200)
 }
 
 // CreateAccessRule Create Access Rule
@@ -86,11 +86,11 @@ func (c *Client) ListAccessRule(ctx context.Context, params ListAccessRuleParams
 // POST /v2/file-storage/filesystem-access-rules/
 func (c *Client) CreateAccessRule(ctx context.Context, params CreateAccessRuleParams, body FilesystemAccessRuleCreateSchema) (*FilesystemAccessRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateAccessRuleWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateAccessRule(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[FilesystemAccessRuleSchema](resp, 201)
 }
 
 // GetAccessRule Get Access Rule
@@ -98,11 +98,11 @@ func (c *Client) CreateAccessRule(ctx context.Context, params CreateAccessRulePa
 // GET /v2/file-storage/filesystem-access-rules/{access_rule_id}/
 func (c *Client) GetAccessRule(ctx context.Context, AccessRuleID core.UUID, params GetAccessRuleParams) (*FilesystemAccessRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetAccessRuleWithResponse(ctx, AccessRuleID, &genParams)
+	resp, err := c.gen.GetAccessRule(ctx, AccessRuleID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FilesystemAccessRuleSchema](resp, 200)
 }
 
 // DeleteAccessRule Delete Access Rule
@@ -110,11 +110,11 @@ func (c *Client) GetAccessRule(ctx context.Context, AccessRuleID core.UUID, para
 // DELETE /v2/file-storage/filesystem-access-rules/{access_rule_id}/
 func (c *Client) DeleteAccessRule(ctx context.Context, AccessRuleID core.UUID, params DeleteAccessRuleParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteAccessRuleWithResponse(ctx, AccessRuleID, &genParams)
+	resp, err := c.gen.DeleteAccessRule(ctx, AccessRuleID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ResizeFilesystem Resize Filesystem
@@ -122,11 +122,11 @@ func (c *Client) DeleteAccessRule(ctx context.Context, AccessRuleID core.UUID, p
 // POST /v2/file-storage/filesystems/{filesystem_id}/resize/
 func (c *Client) ResizeFilesystem(ctx context.Context, FilesystemID core.UUID, params ResizeFilesystemParams, body FilesystemResizeSchema) error {
 	genParams := params
-	resp, err := c.gen.ResizeFilesystemWithResponse(ctx, FilesystemID, &genParams, body)
+	resp, err := c.gen.ResizeFilesystem(ctx, FilesystemID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ApplySnapshotPolicy Apply Snapshot Policy
@@ -134,11 +134,11 @@ func (c *Client) ResizeFilesystem(ctx context.Context, FilesystemID core.UUID, p
 // POST /v2/file-storage/filesystems/{filesystem_id}/apply-snapshot-policy/
 func (c *Client) ApplySnapshotPolicy(ctx context.Context, FilesystemID core.UUID, params ApplySnapshotPolicyParams, body FilesystemApplyPolicySchema) error {
 	genParams := params
-	resp, err := c.gen.ApplySnapshotPolicyWithResponse(ctx, FilesystemID, &genParams, body)
+	resp, err := c.gen.ApplySnapshotPolicy(ctx, FilesystemID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // UnapplySnapshotPolicy Unapply Snapshot Policy
@@ -146,11 +146,11 @@ func (c *Client) ApplySnapshotPolicy(ctx context.Context, FilesystemID core.UUID
 // POST /v2/file-storage/filesystems/{filesystem_id}/unapply-snapshot-policy/
 func (c *Client) UnapplySnapshotPolicy(ctx context.Context, FilesystemID core.UUID, params UnapplySnapshotPolicyParams) error {
 	genParams := params
-	resp, err := c.gen.UnapplySnapshotPolicyWithResponse(ctx, FilesystemID, &genParams)
+	resp, err := c.gen.UnapplySnapshotPolicy(ctx, FilesystemID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListFilesystemType List Filesystem Type
@@ -158,22 +158,22 @@ func (c *Client) UnapplySnapshotPolicy(ctx context.Context, FilesystemID core.UU
 // GET /v2/file-storage/filesystem-types/
 func (c *Client) ListFilesystemType(ctx context.Context, params ListFilesystemTypeParams) (*PagedFilesystemTypeSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFilesystemTypeWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListFilesystemType(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedFilesystemTypeSchema](resp, 200)
 }
 
 // GetFilesystemType Get Filesystem Type
 //
 // GET /v2/file-storage/filesystem-types/{filesystem_type_id}/
 func (c *Client) GetFilesystemType(ctx context.Context, FilesystemTypeID core.UUID) (*FilesystemTypeSchema, error) {
-	resp, err := c.gen.GetFilesystemTypeWithResponse(ctx, FilesystemTypeID)
+	resp, err := c.gen.GetFilesystemType(ctx, FilesystemTypeID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FilesystemTypeSchema](resp, 200)
 }
 
 // MigrateFilesystem Migrate Filesystem
@@ -181,11 +181,11 @@ func (c *Client) GetFilesystemType(ctx context.Context, FilesystemTypeID core.UU
 // POST /v2/file-storage/filesystems/{filesystem_id}/migrations/
 func (c *Client) MigrateFilesystem(ctx context.Context, FilesystemID core.UUID, params MigrateFilesystemParams, body FilesystemMigrateSchema) (*FilesystemMigrationSchema, error) {
 	genParams := params
-	resp, err := c.gen.MigrateFilesystemWithResponse(ctx, FilesystemID, &genParams, body)
+	resp, err := c.gen.MigrateFilesystem(ctx, FilesystemID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON202, 202)
+	return core.DecodeResponse[FilesystemMigrationSchema](resp, 202)
 }
 
 // GetFilesystemMigration Get Filesystem Migration
@@ -193,11 +193,11 @@ func (c *Client) MigrateFilesystem(ctx context.Context, FilesystemID core.UUID, 
 // GET /v2/file-storage/filesystems/{filesystem_id}/migrations/{migration_id}/
 func (c *Client) GetFilesystemMigration(ctx context.Context, FilesystemID core.UUID, MigrationID core.UUID, params GetFilesystemMigrationParams) (*FilesystemMigrationSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetFilesystemMigrationWithResponse(ctx, FilesystemID, MigrationID, &genParams)
+	resp, err := c.gen.GetFilesystemMigration(ctx, FilesystemID, MigrationID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FilesystemMigrationSchema](resp, 200)
 }
 
 // ListFilesystemSnapshotPolicies List Filesystem Snapshot Policies
@@ -205,11 +205,11 @@ func (c *Client) GetFilesystemMigration(ctx context.Context, FilesystemID core.U
 // GET /v2/file-storage/snapshot-policies/
 func (c *Client) ListFilesystemSnapshotPolicies(ctx context.Context, params ListFilesystemSnapshotPoliciesParams) (*PagedFilesystemSnapshotPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFilesystemSnapshotPoliciesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListFilesystemSnapshotPolicies(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedFilesystemSnapshotPolicySchema](resp, 200)
 }
 
 // CreateSnapshotPolicy Create Snapshot Policy
@@ -217,11 +217,11 @@ func (c *Client) ListFilesystemSnapshotPolicies(ctx context.Context, params List
 // POST /v2/file-storage/snapshot-policies/
 func (c *Client) CreateSnapshotPolicy(ctx context.Context, params CreateSnapshotPolicyParams, body FilesystemSnapshotPolicyCreateSchema) (*FilesystemSnapshotPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateSnapshotPolicyWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateSnapshotPolicy(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[FilesystemSnapshotPolicySchema](resp, 201)
 }
 
 // GetFilesystemSnapshotPolicy Get Filesystem Snapshot Policy
@@ -229,11 +229,11 @@ func (c *Client) CreateSnapshotPolicy(ctx context.Context, params CreateSnapshot
 // GET /v2/file-storage/snapshot-policies/{policy_id}/
 func (c *Client) GetFilesystemSnapshotPolicy(ctx context.Context, PolicyID core.UUID, params GetFilesystemSnapshotPolicyParams) (*FilesystemSnapshotPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.GetFilesystemSnapshotPolicyWithResponse(ctx, PolicyID, &genParams)
+	resp, err := c.gen.GetFilesystemSnapshotPolicy(ctx, PolicyID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FilesystemSnapshotPolicySchema](resp, 200)
 }
 
 // UpdateSnapshotPolicy Update Snapshot Policy
@@ -241,11 +241,11 @@ func (c *Client) GetFilesystemSnapshotPolicy(ctx context.Context, PolicyID core.
 // PUT /v2/file-storage/snapshot-policies/{policy_id}/
 func (c *Client) UpdateSnapshotPolicy(ctx context.Context, PolicyID core.UUID, params UpdateSnapshotPolicyParams, body FilesystemSnapshotPolicyUpdateSchema) (*FilesystemSnapshotPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateSnapshotPolicyWithResponse(ctx, PolicyID, &genParams, body)
+	resp, err := c.gen.UpdateSnapshotPolicy(ctx, PolicyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FilesystemSnapshotPolicySchema](resp, 200)
 }
 
 // DeleteSnapshotPolicy Delete Snapshot Policy
@@ -253,11 +253,11 @@ func (c *Client) UpdateSnapshotPolicy(ctx context.Context, PolicyID core.UUID, p
 // DELETE /v2/file-storage/snapshot-policies/{policy_id}/
 func (c *Client) DeleteSnapshotPolicy(ctx context.Context, PolicyID core.UUID, params DeleteSnapshotPolicyParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteSnapshotPolicyWithResponse(ctx, PolicyID, &genParams)
+	resp, err := c.gen.DeleteSnapshotPolicy(ctx, PolicyID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListFilesystemSnapshot List Filesystem Snapshot
@@ -265,11 +265,11 @@ func (c *Client) DeleteSnapshotPolicy(ctx context.Context, PolicyID core.UUID, p
 // GET /v2/file-storage/filesystem-snapshots/
 func (c *Client) ListFilesystemSnapshot(ctx context.Context, params ListFilesystemSnapshotParams) (*PagedFilesystemSnapshotSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFilesystemSnapshotWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListFilesystemSnapshot(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedFilesystemSnapshotSchema](resp, 200)
 }
 
 // CreateFilesystemSnapshot Create Filesystem Snapshot
@@ -277,11 +277,11 @@ func (c *Client) ListFilesystemSnapshot(ctx context.Context, params ListFilesyst
 // POST /v2/file-storage/filesystem-snapshots/
 func (c *Client) CreateFilesystemSnapshot(ctx context.Context, params CreateFilesystemSnapshotParams, body FilesystemSnapshotCreateSchema) (*FilesystemSnapshotSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateFilesystemSnapshotWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateFilesystemSnapshot(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[FilesystemSnapshotSchema](resp, 201)
 }
 
 // GetFilesystemSnapshot Get Filesystem Snapshot
@@ -289,11 +289,11 @@ func (c *Client) CreateFilesystemSnapshot(ctx context.Context, params CreateFile
 // GET /v2/file-storage/filesystem-snapshots/{filesystem_snapshot_id}/
 func (c *Client) GetFilesystemSnapshot(ctx context.Context, FilesystemSnapshotID core.UUID, params GetFilesystemSnapshotParams) (*FilesystemSnapshotSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetFilesystemSnapshotWithResponse(ctx, FilesystemSnapshotID, &genParams)
+	resp, err := c.gen.GetFilesystemSnapshot(ctx, FilesystemSnapshotID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FilesystemSnapshotSchema](resp, 200)
 }
 
 // DeleteFilesystemSnapshot Delete Filesystem Snapshot
@@ -301,11 +301,11 @@ func (c *Client) GetFilesystemSnapshot(ctx context.Context, FilesystemSnapshotID
 // DELETE /v2/file-storage/filesystem-snapshots/{filesystem_snapshot_id}/
 func (c *Client) DeleteFilesystemSnapshot(ctx context.Context, FilesystemSnapshotID core.UUID, params DeleteFilesystemSnapshotParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteFilesystemSnapshotWithResponse(ctx, FilesystemSnapshotID, &genParams)
+	resp, err := c.gen.DeleteFilesystemSnapshot(ctx, FilesystemSnapshotID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UpdateFilesystemSnapshot Update Filesystem Snapshot
@@ -313,11 +313,11 @@ func (c *Client) DeleteFilesystemSnapshot(ctx context.Context, FilesystemSnapsho
 // PUT /v2/file-storage/filesystem-snapshots/{filesystem_snapshot_id}/
 func (c *Client) UpdateFilesystemSnapshot(ctx context.Context, FilesystemSnapshotID core.UUID, params UpdateFilesystemSnapshotParams, body FilesystemSnapshotUpdateSchema) (*FilesystemSnapshotSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateFilesystemSnapshotWithResponse(ctx, FilesystemSnapshotID, &genParams, body)
+	resp, err := c.gen.UpdateFilesystemSnapshot(ctx, FilesystemSnapshotID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FilesystemSnapshotSchema](resp, 200)
 }
 
 // ListFilesystemIter returns an iterator over all FilesystemSchema pages.

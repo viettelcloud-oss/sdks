@@ -14,11 +14,11 @@ import (
 // GET /v2/api-gateway/apis/
 func (c *Client) ListApis(ctx context.Context, params ListApisParams) (*PagedAPIBaseSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListApisWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListApis(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedAPIBaseSchema](resp, 200)
 }
 
 // CreateApi Create Api
@@ -26,11 +26,11 @@ func (c *Client) ListApis(ctx context.Context, params ListApisParams) (*PagedAPI
 // POST /v2/api-gateway/apis/
 func (c *Client) CreateApi(ctx context.Context, params CreateApiParams, body APICreateSchema) (*APIBaseSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateApiWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateApi(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[APIBaseSchema](resp, 201)
 }
 
 // GetApi Get Api
@@ -38,11 +38,11 @@ func (c *Client) CreateApi(ctx context.Context, params CreateApiParams, body API
 // GET /v2/api-gateway/apis/{api_id}/
 func (c *Client) GetApi(ctx context.Context, ApiID core.UUID, params GetApiParams) (*APIDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetApiWithResponse(ctx, ApiID, &genParams)
+	resp, err := c.gen.GetApi(ctx, ApiID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[APIDetailSchema](resp, 200)
 }
 
 // DeleteApi Delete Api
@@ -50,11 +50,11 @@ func (c *Client) GetApi(ctx context.Context, ApiID core.UUID, params GetApiParam
 // DELETE /v2/api-gateway/apis/{api_id}/
 func (c *Client) DeleteApi(ctx context.Context, ApiID core.UUID, params DeleteApiParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteApiWithResponse(ctx, ApiID, &genParams)
+	resp, err := c.gen.DeleteApi(ctx, ApiID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListAuthenticators List Authenticators
@@ -62,11 +62,11 @@ func (c *Client) DeleteApi(ctx context.Context, ApiID core.UUID, params DeleteAp
 // GET /v2/api-gateway/authenticators/
 func (c *Client) ListAuthenticators(ctx context.Context, params ListAuthenticatorsParams) (*PagedAuthenticatorSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListAuthenticatorsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListAuthenticators(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedAuthenticatorSchema](resp, 200)
 }
 
 // CreateAuthenticator Create Authenticator
@@ -74,11 +74,11 @@ func (c *Client) ListAuthenticators(ctx context.Context, params ListAuthenticato
 // POST /v2/api-gateway/authenticators/
 func (c *Client) CreateAuthenticator(ctx context.Context, params CreateAuthenticatorParams, body AuthenticatorCreateSchema) (*AuthenticatorDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateAuthenticatorWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateAuthenticator(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[AuthenticatorDetailSchema](resp, 201)
 }
 
 // GetAuthenticator Get Authenticator
@@ -86,11 +86,11 @@ func (c *Client) CreateAuthenticator(ctx context.Context, params CreateAuthentic
 // GET /v2/api-gateway/authenticators/{authenticator_id}/
 func (c *Client) GetAuthenticator(ctx context.Context, AuthenticatorID core.UUID, params GetAuthenticatorParams) (*AuthenticatorDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetAuthenticatorWithResponse(ctx, AuthenticatorID, &genParams)
+	resp, err := c.gen.GetAuthenticator(ctx, AuthenticatorID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[AuthenticatorDetailSchema](resp, 200)
 }
 
 // UpdateAuthenticator Update Authenticator
@@ -98,11 +98,11 @@ func (c *Client) GetAuthenticator(ctx context.Context, AuthenticatorID core.UUID
 // PATCH /v2/api-gateway/authenticators/{authenticator_id}/
 func (c *Client) UpdateAuthenticator(ctx context.Context, AuthenticatorID core.UUID, params UpdateAuthenticatorParams, body AuthenticatorPartialUpdateSchema) (*AuthenticatorSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateAuthenticatorWithResponse(ctx, AuthenticatorID, &genParams, body)
+	resp, err := c.gen.UpdateAuthenticator(ctx, AuthenticatorID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[AuthenticatorSchema](resp, 200)
 }
 
 // DeleteAuthenticator Delete Authenticator
@@ -110,11 +110,11 @@ func (c *Client) UpdateAuthenticator(ctx context.Context, AuthenticatorID core.U
 // DELETE /v2/api-gateway/authenticators/{authenticator_id}/
 func (c *Client) DeleteAuthenticator(ctx context.Context, AuthenticatorID core.UUID, params DeleteAuthenticatorParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteAuthenticatorWithResponse(ctx, AuthenticatorID, &genParams)
+	resp, err := c.gen.DeleteAuthenticator(ctx, AuthenticatorID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListUpstreams List Upstreams
@@ -122,11 +122,11 @@ func (c *Client) DeleteAuthenticator(ctx context.Context, AuthenticatorID core.U
 // GET /v2/api-gateway/upstreams/
 func (c *Client) ListUpstreams(ctx context.Context, params ListUpstreamsParams) (*PagedUpstreamSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListUpstreamsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListUpstreams(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedUpstreamSchema](resp, 200)
 }
 
 // CreateUpstream Create Upstream
@@ -134,11 +134,11 @@ func (c *Client) ListUpstreams(ctx context.Context, params ListUpstreamsParams) 
 // POST /v2/api-gateway/upstreams/
 func (c *Client) CreateUpstream(ctx context.Context, params CreateUpstreamParams, body UpstreamCreateSchema) (*UpstreamSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateUpstreamWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateUpstream(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[UpstreamSchema](resp, 201)
 }
 
 // GetUpstream Get Upstream
@@ -146,11 +146,11 @@ func (c *Client) CreateUpstream(ctx context.Context, params CreateUpstreamParams
 // GET /v2/api-gateway/upstreams/{upstream_id}/
 func (c *Client) GetUpstream(ctx context.Context, UpstreamID core.UUID, params GetUpstreamParams) (*UpstreamSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetUpstreamWithResponse(ctx, UpstreamID, &genParams)
+	resp, err := c.gen.GetUpstream(ctx, UpstreamID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[UpstreamSchema](resp, 200)
 }
 
 // UpdateUpstream Update Upstream
@@ -158,11 +158,11 @@ func (c *Client) GetUpstream(ctx context.Context, UpstreamID core.UUID, params G
 // PATCH /v2/api-gateway/upstreams/{upstream_id}/
 func (c *Client) UpdateUpstream(ctx context.Context, UpstreamID core.UUID, params UpdateUpstreamParams, body UpstreamPartialUpdateSchema) (*UpstreamSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateUpstreamWithResponse(ctx, UpstreamID, &genParams, body)
+	resp, err := c.gen.UpdateUpstream(ctx, UpstreamID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[UpstreamSchema](resp, 200)
 }
 
 // DeleteUpstream Delete Upstream
@@ -170,11 +170,11 @@ func (c *Client) UpdateUpstream(ctx context.Context, UpstreamID core.UUID, param
 // DELETE /v2/api-gateway/upstreams/{upstream_id}/
 func (c *Client) DeleteUpstream(ctx context.Context, UpstreamID core.UUID, params DeleteUpstreamParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteUpstreamWithResponse(ctx, UpstreamID, &genParams)
+	resp, err := c.gen.DeleteUpstream(ctx, UpstreamID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListStages List Stages
@@ -182,11 +182,11 @@ func (c *Client) DeleteUpstream(ctx context.Context, UpstreamID core.UUID, param
 // GET /v2/api-gateway/stages/
 func (c *Client) ListStages(ctx context.Context, params ListStagesParams) (*PagedStageSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListStagesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListStages(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedStageSchema](resp, 200)
 }
 
 // CreateStage Create Stage
@@ -194,11 +194,11 @@ func (c *Client) ListStages(ctx context.Context, params ListStagesParams) (*Page
 // POST /v2/api-gateway/stages/
 func (c *Client) CreateStage(ctx context.Context, params CreateStageParams, body StageCreateSchema) (*StageSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateStageWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateStage(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[StageSchema](resp, 201)
 }
 
 // GetStage Get Stage
@@ -206,11 +206,11 @@ func (c *Client) CreateStage(ctx context.Context, params CreateStageParams, body
 // GET /v2/api-gateway/stages/{stage_id}/
 func (c *Client) GetStage(ctx context.Context, StageID core.UUID, params GetStageParams) (*StageSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetStageWithResponse(ctx, StageID, &genParams)
+	resp, err := c.gen.GetStage(ctx, StageID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[StageSchema](resp, 200)
 }
 
 // UpdateStage Update Stage
@@ -218,11 +218,11 @@ func (c *Client) GetStage(ctx context.Context, StageID core.UUID, params GetStag
 // PATCH /v2/api-gateway/stages/{stage_id}/
 func (c *Client) UpdateStage(ctx context.Context, StageID core.UUID, params UpdateStageParams, body StagePartialUpdateSchema) (*StageSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateStageWithResponse(ctx, StageID, &genParams, body)
+	resp, err := c.gen.UpdateStage(ctx, StageID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[StageSchema](resp, 200)
 }
 
 // DeleteStage Delete Stage
@@ -230,11 +230,11 @@ func (c *Client) UpdateStage(ctx context.Context, StageID core.UUID, params Upda
 // DELETE /v2/api-gateway/stages/{stage_id}/
 func (c *Client) DeleteStage(ctx context.Context, StageID core.UUID, params DeleteStageParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteStageWithResponse(ctx, StageID, &genParams)
+	resp, err := c.gen.DeleteStage(ctx, StageID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // DeployStageView Deploy Stage View
@@ -242,11 +242,11 @@ func (c *Client) DeleteStage(ctx context.Context, StageID core.UUID, params Dele
 // POST /v2/api-gateway/stages/{stage_id}/deploy/
 func (c *Client) DeployStageView(ctx context.Context, StageID core.UUID, params DeployStageViewParams) error {
 	genParams := params
-	resp, err := c.gen.DeployStageViewWithResponse(ctx, StageID, &genParams)
+	resp, err := c.gen.DeployStageView(ctx, StageID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 200)
+	return core.DecodeEmptyResponse(resp, 200)
 }
 
 // ListRoutes List Routes
@@ -254,11 +254,11 @@ func (c *Client) DeployStageView(ctx context.Context, StageID core.UUID, params 
 // GET /v2/api-gateway/routes/
 func (c *Client) ListRoutes(ctx context.Context, params ListRoutesParams) (*PagedRouteSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListRoutesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListRoutes(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedRouteSchema](resp, 200)
 }
 
 // CreateRoute Create Route
@@ -266,11 +266,11 @@ func (c *Client) ListRoutes(ctx context.Context, params ListRoutesParams) (*Page
 // POST /v2/api-gateway/routes/
 func (c *Client) CreateRoute(ctx context.Context, params CreateRouteParams, body RouteCreateSchema) (*RouteDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateRouteWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateRoute(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[RouteDetailSchema](resp, 201)
 }
 
 // GetRoute Get Route
@@ -278,11 +278,11 @@ func (c *Client) CreateRoute(ctx context.Context, params CreateRouteParams, body
 // GET /v2/api-gateway/routes/{route_id}/
 func (c *Client) GetRoute(ctx context.Context, RouteID core.UUID, params GetRouteParams) (*RouteDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetRouteWithResponse(ctx, RouteID, &genParams)
+	resp, err := c.gen.GetRoute(ctx, RouteID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RouteDetailSchema](resp, 200)
 }
 
 // UpdateRoute Update Route
@@ -290,11 +290,11 @@ func (c *Client) GetRoute(ctx context.Context, RouteID core.UUID, params GetRout
 // PATCH /v2/api-gateway/routes/{route_id}/
 func (c *Client) UpdateRoute(ctx context.Context, RouteID core.UUID, params UpdateRouteParams, body RoutePartialUpdateSchema) (*RouteSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateRouteWithResponse(ctx, RouteID, &genParams, body)
+	resp, err := c.gen.UpdateRoute(ctx, RouteID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RouteSchema](resp, 200)
 }
 
 // DeleteRoute Delete Route
@@ -302,11 +302,11 @@ func (c *Client) UpdateRoute(ctx context.Context, RouteID core.UUID, params Upda
 // DELETE /v2/api-gateway/routes/{route_id}/
 func (c *Client) DeleteRoute(ctx context.Context, RouteID core.UUID, params DeleteRouteParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteRouteWithResponse(ctx, RouteID, &genParams)
+	resp, err := c.gen.DeleteRoute(ctx, RouteID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListCorsConfigs List Cors Configs
@@ -314,11 +314,11 @@ func (c *Client) DeleteRoute(ctx context.Context, RouteID core.UUID, params Dele
 // GET /v2/api-gateway/cors-configs/
 func (c *Client) ListCorsConfigs(ctx context.Context, params ListCorsConfigsParams) (*PagedCORSConfigSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListCorsConfigsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListCorsConfigs(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedCORSConfigSchema](resp, 200)
 }
 
 // GetCorsConfig Get Cors Config
@@ -326,11 +326,11 @@ func (c *Client) ListCorsConfigs(ctx context.Context, params ListCorsConfigsPara
 // GET /v2/api-gateway/cors-configs/{cors_config_id}/
 func (c *Client) GetCorsConfig(ctx context.Context, CorsConfigID core.UUID, params GetCorsConfigParams) (*CORSConfigSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetCorsConfigWithResponse(ctx, CorsConfigID, &genParams)
+	resp, err := c.gen.GetCorsConfig(ctx, CorsConfigID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[CORSConfigSchema](resp, 200)
 }
 
 // UpdateCorsConfig Update Cors Config
@@ -338,11 +338,11 @@ func (c *Client) GetCorsConfig(ctx context.Context, CorsConfigID core.UUID, para
 // PATCH /v2/api-gateway/cors-configs/{cors_config_id}/
 func (c *Client) UpdateCorsConfig(ctx context.Context, CorsConfigID core.UUID, params UpdateCorsConfigParams, body CORSConfigPartialUpdateSchema) (*CORSConfigSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateCorsConfigWithResponse(ctx, CorsConfigID, &genParams, body)
+	resp, err := c.gen.UpdateCorsConfig(ctx, CorsConfigID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[CORSConfigSchema](resp, 200)
 }
 
 // ListCustomDomains List Custom Domains
@@ -350,11 +350,11 @@ func (c *Client) UpdateCorsConfig(ctx context.Context, CorsConfigID core.UUID, p
 // GET /v2/api-gateway/custom-domains/
 func (c *Client) ListCustomDomains(ctx context.Context, params ListCustomDomainsParams) (*PagedCustomDomainSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListCustomDomainsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListCustomDomains(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedCustomDomainSchema](resp, 200)
 }
 
 // CreateCustomDomain Create Custom Domain
@@ -362,11 +362,11 @@ func (c *Client) ListCustomDomains(ctx context.Context, params ListCustomDomains
 // POST /v2/api-gateway/custom-domains/
 func (c *Client) CreateCustomDomain(ctx context.Context, params CreateCustomDomainParams, body CustomDomainCreateSchema) (*CustomDomainSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateCustomDomainWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateCustomDomain(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[CustomDomainSchema](resp, 201)
 }
 
 // UpdateCustomDomain Update Custom Domain
@@ -374,11 +374,11 @@ func (c *Client) CreateCustomDomain(ctx context.Context, params CreateCustomDoma
 // PATCH /v2/api-gateway/custom-domains/{custom_domain_id}/
 func (c *Client) UpdateCustomDomain(ctx context.Context, CustomDomainID core.UUID, params UpdateCustomDomainParams, body CustomDomainPartialUpdateSchema) (*CustomDomainSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateCustomDomainWithResponse(ctx, CustomDomainID, &genParams, body)
+	resp, err := c.gen.UpdateCustomDomain(ctx, CustomDomainID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[CustomDomainSchema](resp, 200)
 }
 
 // GetCustomDomain Get Custom Domain
@@ -386,11 +386,11 @@ func (c *Client) UpdateCustomDomain(ctx context.Context, CustomDomainID core.UUI
 // GET /v2/api-gateway/custom-domains/{custom_domain_id}/
 func (c *Client) GetCustomDomain(ctx context.Context, CustomDomainID core.UUID, params GetCustomDomainParams) (*CustomDomainSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetCustomDomainWithResponse(ctx, CustomDomainID, &genParams)
+	resp, err := c.gen.GetCustomDomain(ctx, CustomDomainID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[CustomDomainSchema](resp, 200)
 }
 
 // DeleteCustomDomain Delete Custom Domain
@@ -398,11 +398,11 @@ func (c *Client) GetCustomDomain(ctx context.Context, CustomDomainID core.UUID, 
 // DELETE /v2/api-gateway/custom-domains/{custom_domain_id}/
 func (c *Client) DeleteCustomDomain(ctx context.Context, CustomDomainID core.UUID, params DeleteCustomDomainParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteCustomDomainWithResponse(ctx, CustomDomainID, &genParams)
+	resp, err := c.gen.DeleteCustomDomain(ctx, CustomDomainID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListApisIter returns an iterator over all APIBaseSchema pages.

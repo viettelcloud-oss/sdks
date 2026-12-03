@@ -14,11 +14,11 @@ import (
 // GET /v2/network/elastic-ips/
 func (c *Client) ListElasticIps(ctx context.Context, params ListElasticIpsParams) (*PagedElasticIPSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListElasticIpsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListElasticIps(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedElasticIPSchema](resp, 200)
 }
 
 // CreateElasticIp Create Elastic Ip
@@ -26,11 +26,11 @@ func (c *Client) ListElasticIps(ctx context.Context, params ListElasticIpsParams
 // POST /v2/network/elastic-ips/
 func (c *Client) CreateElasticIp(ctx context.Context, params CreateElasticIpParams, body ElasticIPCreateSchema) (*ElasticIPSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateElasticIpWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateElasticIp(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ElasticIPSchema](resp, 201)
 }
 
 // GetElasticIp Get Elastic Ip
@@ -38,11 +38,11 @@ func (c *Client) CreateElasticIp(ctx context.Context, params CreateElasticIpPara
 // GET /v2/network/elastic-ips/{eip_id}/
 func (c *Client) GetElasticIp(ctx context.Context, EipID core.UUID, params GetElasticIpParams) (*ElasticIPDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetElasticIpWithResponse(ctx, EipID, &genParams)
+	resp, err := c.gen.GetElasticIp(ctx, EipID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ElasticIPDetailSchema](resp, 200)
 }
 
 // UpdateElasticIp Update Elastic Ip
@@ -50,11 +50,11 @@ func (c *Client) GetElasticIp(ctx context.Context, EipID core.UUID, params GetEl
 // PUT /v2/network/elastic-ips/{eip_id}/
 func (c *Client) UpdateElasticIp(ctx context.Context, EipID core.UUID, params UpdateElasticIpParams, body ElasticIPUpdateSchema) (*ElasticIPDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateElasticIpWithResponse(ctx, EipID, &genParams, body)
+	resp, err := c.gen.UpdateElasticIp(ctx, EipID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ElasticIPDetailSchema](resp, 200)
 }
 
 // PartialUpdateElasticIp Partial Update Elastic Ip
@@ -62,11 +62,11 @@ func (c *Client) UpdateElasticIp(ctx context.Context, EipID core.UUID, params Up
 // PATCH /v2/network/elastic-ips/{eip_id}/
 func (c *Client) PartialUpdateElasticIp(ctx context.Context, EipID core.UUID, params PartialUpdateElasticIpParams, body ElasticIPPartialUpdateSchema) (*ElasticIPDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateElasticIpWithResponse(ctx, EipID, &genParams, body)
+	resp, err := c.gen.PartialUpdateElasticIp(ctx, EipID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ElasticIPDetailSchema](resp, 200)
 }
 
 // DeleteElasticIp Delete Elastic Ip
@@ -74,11 +74,11 @@ func (c *Client) PartialUpdateElasticIp(ctx context.Context, EipID core.UUID, pa
 // DELETE /v2/network/elastic-ips/{eip_id}/
 func (c *Client) DeleteElasticIp(ctx context.Context, EipID core.UUID, params DeleteElasticIpParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteElasticIpWithResponse(ctx, EipID, &genParams)
+	resp, err := c.gen.DeleteElasticIp(ctx, EipID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // EstimateElasticIpCost Estimate Elastic Ip Cost
@@ -86,11 +86,11 @@ func (c *Client) DeleteElasticIp(ctx context.Context, EipID core.UUID, params De
 // POST /v2/network/elastic-ips/estimate-cost/
 func (c *Client) EstimateElasticIpCost(ctx context.Context, params EstimateElasticIpCostParams, body ElasticIPCreateSchema) (*EstimatedPaygCostSchema, error) {
 	genParams := params
-	resp, err := c.gen.EstimateElasticIpCostWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.EstimateElasticIpCost(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[EstimatedPaygCostSchema](resp, 200)
 }
 
 // ListVpcs List Vpcs
@@ -98,11 +98,11 @@ func (c *Client) EstimateElasticIpCost(ctx context.Context, params EstimateElast
 // GET /v2/network/vpcs/
 func (c *Client) ListVpcs(ctx context.Context, params ListVpcsParams) (*PagedVPCSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVpcsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVpcs(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVPCSchema](resp, 200)
 }
 
 // CreateVpc Create Vpc
@@ -110,11 +110,11 @@ func (c *Client) ListVpcs(ctx context.Context, params ListVpcsParams) (*PagedVPC
 // POST /v2/network/vpcs/
 func (c *Client) CreateVpc(ctx context.Context, params CreateVpcParams, body VPCCreateSchema) (*VPCSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateVpcWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateVpc(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[VPCSchema](resp, 201)
 }
 
 // GetVpc Get Vpc
@@ -122,11 +122,11 @@ func (c *Client) CreateVpc(ctx context.Context, params CreateVpcParams, body VPC
 // GET /v2/network/vpcs/{vpc_id}/
 func (c *Client) GetVpc(ctx context.Context, VPCID core.UUID, params GetVpcParams) (*VPCSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetVpcWithResponse(ctx, VPCID, &genParams)
+	resp, err := c.gen.GetVpc(ctx, VPCID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPCSchema](resp, 200)
 }
 
 // UpdateVpc Update Vpc
@@ -134,11 +134,11 @@ func (c *Client) GetVpc(ctx context.Context, VPCID core.UUID, params GetVpcParam
 // PUT /v2/network/vpcs/{vpc_id}/
 func (c *Client) UpdateVpc(ctx context.Context, VPCID core.UUID, params UpdateVpcParams, body VPCUpdateSchema) (*VPCSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateVpcWithResponse(ctx, VPCID, &genParams, body)
+	resp, err := c.gen.UpdateVpc(ctx, VPCID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPCSchema](resp, 200)
 }
 
 // DeleteVpc Delete Vpc
@@ -146,11 +146,11 @@ func (c *Client) UpdateVpc(ctx context.Context, VPCID core.UUID, params UpdateVp
 // DELETE /v2/network/vpcs/{vpc_id}/
 func (c *Client) DeleteVpc(ctx context.Context, VPCID core.UUID, params DeleteVpcParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteVpcWithResponse(ctx, VPCID, &genParams)
+	resp, err := c.gen.DeleteVpc(ctx, VPCID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ShareVpc Share Vpc
@@ -158,11 +158,11 @@ func (c *Client) DeleteVpc(ctx context.Context, VPCID core.UUID, params DeleteVp
 // POST /v2/network/vpcs/{vpc_id}/share/
 func (c *Client) ShareVpc(ctx context.Context, VPCID core.UUID, params ShareVpcParams, body VPCShareSchema) (*VPCSchema, error) {
 	genParams := params
-	resp, err := c.gen.ShareVpcWithResponse(ctx, VPCID, &genParams, body)
+	resp, err := c.gen.ShareVpc(ctx, VPCID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPCSchema](resp, 200)
 }
 
 // UnshareVpc Unshare Vpc
@@ -170,11 +170,11 @@ func (c *Client) ShareVpc(ctx context.Context, VPCID core.UUID, params ShareVpcP
 // POST /v2/network/vpcs/{vpc_id}/unshare/
 func (c *Client) UnshareVpc(ctx context.Context, VPCID core.UUID, params UnshareVpcParams, body VPCUnshareSchema) (*VPCSchema, error) {
 	genParams := params
-	resp, err := c.gen.UnshareVpcWithResponse(ctx, VPCID, &genParams, body)
+	resp, err := c.gen.UnshareVpc(ctx, VPCID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPCSchema](resp, 200)
 }
 
 // ListSubnets List Subnets
@@ -182,11 +182,11 @@ func (c *Client) UnshareVpc(ctx context.Context, VPCID core.UUID, params Unshare
 // GET /v2/network/subnets/
 func (c *Client) ListSubnets(ctx context.Context, params ListSubnetsParams) (*PagedSubnetSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListSubnetsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListSubnets(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedSubnetSchema](resp, 200)
 }
 
 // CreateSubnet Create Subnet
@@ -194,11 +194,11 @@ func (c *Client) ListSubnets(ctx context.Context, params ListSubnetsParams) (*Pa
 // POST /v2/network/subnets/
 func (c *Client) CreateSubnet(ctx context.Context, params CreateSubnetParams, body SubnetCreateSchema) (*SubnetSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateSubnetWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateSubnet(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[SubnetSchema](resp, 201)
 }
 
 // GetSubnet Get Subnet
@@ -206,11 +206,11 @@ func (c *Client) CreateSubnet(ctx context.Context, params CreateSubnetParams, bo
 // GET /v2/network/subnets/{subnet_id}/
 func (c *Client) GetSubnet(ctx context.Context, SubnetID core.UUID, params GetSubnetParams) (*SubnetSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetSubnetWithResponse(ctx, SubnetID, &genParams)
+	resp, err := c.gen.GetSubnet(ctx, SubnetID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SubnetSchema](resp, 200)
 }
 
 // UpdateSubnet Update Subnet
@@ -218,11 +218,11 @@ func (c *Client) GetSubnet(ctx context.Context, SubnetID core.UUID, params GetSu
 // PUT /v2/network/subnets/{subnet_id}/
 func (c *Client) UpdateSubnet(ctx context.Context, SubnetID core.UUID, params UpdateSubnetParams, body SubnetUpdateSchema) (*SubnetSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateSubnetWithResponse(ctx, SubnetID, &genParams, body)
+	resp, err := c.gen.UpdateSubnet(ctx, SubnetID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SubnetSchema](resp, 200)
 }
 
 // PartialUpdateSubnet Partial Update Subnet
@@ -230,11 +230,11 @@ func (c *Client) UpdateSubnet(ctx context.Context, SubnetID core.UUID, params Up
 // PATCH /v2/network/subnets/{subnet_id}/
 func (c *Client) PartialUpdateSubnet(ctx context.Context, SubnetID core.UUID, params PartialUpdateSubnetParams, body SubnetPartialUpdateSchema) (*SubnetSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateSubnetWithResponse(ctx, SubnetID, &genParams, body)
+	resp, err := c.gen.PartialUpdateSubnet(ctx, SubnetID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SubnetSchema](resp, 200)
 }
 
 // DeleteSubnet Delete Subnet
@@ -242,11 +242,11 @@ func (c *Client) PartialUpdateSubnet(ctx context.Context, SubnetID core.UUID, pa
 // DELETE /v2/network/subnets/{subnet_id}/
 func (c *Client) DeleteSubnet(ctx context.Context, SubnetID core.UUID, params DeleteSubnetParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteSubnetWithResponse(ctx, SubnetID, &genParams)
+	resp, err := c.gen.DeleteSubnet(ctx, SubnetID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListPrivateIps List Private Ips
@@ -254,11 +254,11 @@ func (c *Client) DeleteSubnet(ctx context.Context, SubnetID core.UUID, params De
 // GET /v2/network/private-ips/
 func (c *Client) ListPrivateIps(ctx context.Context, params ListPrivateIpsParams) (*PagedPrivateIPSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListPrivateIpsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListPrivateIps(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedPrivateIPSchema](resp, 200)
 }
 
 // CreatePrivateIp Create Private Ip
@@ -266,11 +266,11 @@ func (c *Client) ListPrivateIps(ctx context.Context, params ListPrivateIpsParams
 // POST /v2/network/private-ips/
 func (c *Client) CreatePrivateIp(ctx context.Context, params CreatePrivateIpParams, body PrivateIPCreateSchema) (*PrivateIPSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreatePrivateIpWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreatePrivateIp(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[PrivateIPSchema](resp, 201)
 }
 
 // GetPrivateIp Get Private Ip
@@ -278,11 +278,11 @@ func (c *Client) CreatePrivateIp(ctx context.Context, params CreatePrivateIpPara
 // GET /v2/network/private-ips/{private_ip_id}/
 func (c *Client) GetPrivateIp(ctx context.Context, PrivateIPID core.UUID, params GetPrivateIpParams) (*PrivateIPSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetPrivateIpWithResponse(ctx, PrivateIPID, &genParams)
+	resp, err := c.gen.GetPrivateIp(ctx, PrivateIPID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivateIPSchema](resp, 200)
 }
 
 // UpdatePrivateIp Update Private Ip
@@ -290,11 +290,11 @@ func (c *Client) GetPrivateIp(ctx context.Context, PrivateIPID core.UUID, params
 // PUT /v2/network/private-ips/{private_ip_id}/
 func (c *Client) UpdatePrivateIp(ctx context.Context, PrivateIPID core.UUID, params UpdatePrivateIpParams, body PrivateIPUpdateSchema) (*PrivateIPSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdatePrivateIpWithResponse(ctx, PrivateIPID, &genParams, body)
+	resp, err := c.gen.UpdatePrivateIp(ctx, PrivateIPID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivateIPSchema](resp, 200)
 }
 
 // PartialUpdatePrivateIp Partial Update Private Ip
@@ -302,11 +302,11 @@ func (c *Client) UpdatePrivateIp(ctx context.Context, PrivateIPID core.UUID, par
 // PATCH /v2/network/private-ips/{private_ip_id}/
 func (c *Client) PartialUpdatePrivateIp(ctx context.Context, PrivateIPID core.UUID, params PartialUpdatePrivateIpParams, body PrivateIPPartialUpdateSchema) (*PrivateIPSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdatePrivateIpWithResponse(ctx, PrivateIPID, &genParams, body)
+	resp, err := c.gen.PartialUpdatePrivateIp(ctx, PrivateIPID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivateIPSchema](resp, 200)
 }
 
 // DeletePrivateIp Delete Private Ip
@@ -314,11 +314,11 @@ func (c *Client) PartialUpdatePrivateIp(ctx context.Context, PrivateIPID core.UU
 // DELETE /v2/network/private-ips/{private_ip_id}/
 func (c *Client) DeletePrivateIp(ctx context.Context, PrivateIPID core.UUID, params DeletePrivateIpParams) error {
 	genParams := params
-	resp, err := c.gen.DeletePrivateIpWithResponse(ctx, PrivateIPID, &genParams)
+	resp, err := c.gen.DeletePrivateIp(ctx, PrivateIPID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // UpdatePrivateIpAllowedVips Update Private Ip Allowed Vips
@@ -326,11 +326,11 @@ func (c *Client) DeletePrivateIp(ctx context.Context, PrivateIPID core.UUID, par
 // PUT /v2/network/private-ips/{private_ip_id}/allowed-vips/
 func (c *Client) UpdatePrivateIpAllowedVips(ctx context.Context, PrivateIPID core.UUID, params UpdatePrivateIpAllowedVipsParams, body PrivateIPAllowedVIPsUpdateSchema) (*PrivateIPSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdatePrivateIpAllowedVipsWithResponse(ctx, PrivateIPID, &genParams, body)
+	resp, err := c.gen.UpdatePrivateIpAllowedVips(ctx, PrivateIPID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivateIPSchema](resp, 200)
 }
 
 // ListDirectConnects List Direct Connects
@@ -338,11 +338,11 @@ func (c *Client) UpdatePrivateIpAllowedVips(ctx context.Context, PrivateIPID cor
 // GET /v2/network/direct-connects/
 func (c *Client) ListDirectConnects(ctx context.Context, params ListDirectConnectsParams) (*PagedDirectConnectSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDirectConnectsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDirectConnects(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDirectConnectSchema](resp, 200)
 }
 
 // CreateDirectConnect Create Direct Connect
@@ -350,11 +350,11 @@ func (c *Client) ListDirectConnects(ctx context.Context, params ListDirectConnec
 // POST /v2/network/direct-connects/
 func (c *Client) CreateDirectConnect(ctx context.Context, params CreateDirectConnectParams, body DirectConnectCreateSchema) (*DirectConnectSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateDirectConnectWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateDirectConnect(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[DirectConnectSchema](resp, 201)
 }
 
 // GetDirectConnect Get Direct Connect
@@ -362,11 +362,11 @@ func (c *Client) CreateDirectConnect(ctx context.Context, params CreateDirectCon
 // GET /v2/network/direct-connects/{direct_connect_id}/
 func (c *Client) GetDirectConnect(ctx context.Context, DirectConnectID core.UUID, params GetDirectConnectParams) (*DirectConnectSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetDirectConnectWithResponse(ctx, DirectConnectID, &genParams)
+	resp, err := c.gen.GetDirectConnect(ctx, DirectConnectID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DirectConnectSchema](resp, 200)
 }
 
 // UpdateDirectConnect Update Direct Connect
@@ -374,11 +374,11 @@ func (c *Client) GetDirectConnect(ctx context.Context, DirectConnectID core.UUID
 // PUT /v2/network/direct-connects/{direct_connect_id}/
 func (c *Client) UpdateDirectConnect(ctx context.Context, DirectConnectID core.UUID, params UpdateDirectConnectParams, body DirectConnectUpdateSchema) (*DirectConnectSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateDirectConnectWithResponse(ctx, DirectConnectID, &genParams, body)
+	resp, err := c.gen.UpdateDirectConnect(ctx, DirectConnectID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DirectConnectSchema](resp, 200)
 }
 
 // DeleteDirectConnect Delete Direct Connect
@@ -386,11 +386,11 @@ func (c *Client) UpdateDirectConnect(ctx context.Context, DirectConnectID core.U
 // DELETE /v2/network/direct-connects/{direct_connect_id}/
 func (c *Client) DeleteDirectConnect(ctx context.Context, DirectConnectID core.UUID, params DeleteDirectConnectParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteDirectConnectWithResponse(ctx, DirectConnectID, &genParams)
+	resp, err := c.gen.DeleteDirectConnect(ctx, DirectConnectID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListRouteTables List Route Tables
@@ -398,11 +398,11 @@ func (c *Client) DeleteDirectConnect(ctx context.Context, DirectConnectID core.U
 // GET /v2/network/route-tables/
 func (c *Client) ListRouteTables(ctx context.Context, params ListRouteTablesParams) (*PagedRouteTableSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListRouteTablesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListRouteTables(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedRouteTableSchema](resp, 200)
 }
 
 // GetRouteTable Get Route Table
@@ -410,11 +410,11 @@ func (c *Client) ListRouteTables(ctx context.Context, params ListRouteTablesPara
 // GET /v2/network/route-tables/{route_table_id}/
 func (c *Client) GetRouteTable(ctx context.Context, RouteTableID core.UUID, params GetRouteTableParams) (*RouteTableSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetRouteTableWithResponse(ctx, RouteTableID, &genParams)
+	resp, err := c.gen.GetRouteTable(ctx, RouteTableID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RouteTableSchema](resp, 200)
 }
 
 // ListRouteTableSubnets List Route Table Subnets
@@ -422,11 +422,11 @@ func (c *Client) GetRouteTable(ctx context.Context, RouteTableID core.UUID, para
 // GET /v2/network/route-tables/{route_table_id}/subnets/
 func (c *Client) ListRouteTableSubnets(ctx context.Context, RouteTableID core.UUID, params ListRouteTableSubnetsParams) (*PagedRouteTableSubnetSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListRouteTableSubnetsWithResponse(ctx, RouteTableID, &genParams)
+	resp, err := c.gen.ListRouteTableSubnets(ctx, RouteTableID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedRouteTableSubnetSchema](resp, 200)
 }
 
 // UpdateRouteTableInternetAccess Update Route Table Internet Access
@@ -434,11 +434,11 @@ func (c *Client) ListRouteTableSubnets(ctx context.Context, RouteTableID core.UU
 // PUT /v2/network/route-tables/{route_table_id}/internet-access/
 func (c *Client) UpdateRouteTableInternetAccess(ctx context.Context, RouteTableID core.UUID, params UpdateRouteTableInternetAccessParams, body RouteTableInternetAccessUpdateSchema) (*RouteTableSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateRouteTableInternetAccessWithResponse(ctx, RouteTableID, &genParams, body)
+	resp, err := c.gen.UpdateRouteTableInternetAccess(ctx, RouteTableID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RouteTableSchema](resp, 200)
 }
 
 // ListRouteTableRoutes List Route Table Routes
@@ -446,11 +446,11 @@ func (c *Client) UpdateRouteTableInternetAccess(ctx context.Context, RouteTableI
 // GET /v2/network/rt-routes/
 func (c *Client) ListRouteTableRoutes(ctx context.Context, params ListRouteTableRoutesParams) (*PagedRouteTableRouteSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListRouteTableRoutesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListRouteTableRoutes(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedRouteTableRouteSchema](resp, 200)
 }
 
 // CreateRouteTableRoute Create Route Table Route
@@ -458,11 +458,11 @@ func (c *Client) ListRouteTableRoutes(ctx context.Context, params ListRouteTable
 // POST /v2/network/rt-routes/
 func (c *Client) CreateRouteTableRoute(ctx context.Context, params CreateRouteTableRouteParams, body RouteTableRouteCreateSchema) (*RouteTableRouteSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateRouteTableRouteWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateRouteTableRoute(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[RouteTableRouteSchema](resp, 201)
 }
 
 // GetRouteTableRoute Get Route Table Route
@@ -470,11 +470,11 @@ func (c *Client) CreateRouteTableRoute(ctx context.Context, params CreateRouteTa
 // GET /v2/network/rt-routes/{route_table_route_id}/
 func (c *Client) GetRouteTableRoute(ctx context.Context, RouteTableRouteID core.UUID, params GetRouteTableRouteParams) (*RouteTableRouteSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetRouteTableRouteWithResponse(ctx, RouteTableRouteID, &genParams)
+	resp, err := c.gen.GetRouteTableRoute(ctx, RouteTableRouteID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RouteTableRouteSchema](resp, 200)
 }
 
 // DeleteRouteTableRoute Delete Route Table Route
@@ -482,11 +482,11 @@ func (c *Client) GetRouteTableRoute(ctx context.Context, RouteTableRouteID core.
 // DELETE /v2/network/rt-routes/{route_table_route_id}/
 func (c *Client) DeleteRouteTableRoute(ctx context.Context, RouteTableRouteID core.UUID, params DeleteRouteTableRouteParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteRouteTableRouteWithResponse(ctx, RouteTableRouteID, &genParams)
+	resp, err := c.gen.DeleteRouteTableRoute(ctx, RouteTableRouteID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListVpcPeerings List Vpc Peerings
@@ -494,11 +494,11 @@ func (c *Client) DeleteRouteTableRoute(ctx context.Context, RouteTableRouteID co
 // GET /v2/network/vpc-peerings/
 func (c *Client) ListVpcPeerings(ctx context.Context, params ListVpcPeeringsParams) (*PagedVPCPeeringSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVpcPeeringsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVpcPeerings(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVPCPeeringSchema](resp, 200)
 }
 
 // CreateVpcPeering Create Vpc Peering
@@ -506,11 +506,11 @@ func (c *Client) ListVpcPeerings(ctx context.Context, params ListVpcPeeringsPara
 // POST /v2/network/vpc-peerings/
 func (c *Client) CreateVpcPeering(ctx context.Context, params CreateVpcPeeringParams, body VPCPeeringCreateSchema) (*VPCPeeringSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateVpcPeeringWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateVpcPeering(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[VPCPeeringSchema](resp, 201)
 }
 
 // GetVpcPeering Get Vpc Peering
@@ -518,11 +518,11 @@ func (c *Client) CreateVpcPeering(ctx context.Context, params CreateVpcPeeringPa
 // GET /v2/network/vpc-peerings/{vpc_peering_id}/
 func (c *Client) GetVpcPeering(ctx context.Context, VPCPeeringID core.UUID, params GetVpcPeeringParams) (*VPCPeeringSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetVpcPeeringWithResponse(ctx, VPCPeeringID, &genParams)
+	resp, err := c.gen.GetVpcPeering(ctx, VPCPeeringID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPCPeeringSchema](resp, 200)
 }
 
 // UpdateVpcPeering Update Vpc Peering
@@ -530,11 +530,11 @@ func (c *Client) GetVpcPeering(ctx context.Context, VPCPeeringID core.UUID, para
 // PUT /v2/network/vpc-peerings/{vpc_peering_id}/
 func (c *Client) UpdateVpcPeering(ctx context.Context, VPCPeeringID core.UUID, params UpdateVpcPeeringParams, body VPCPeeringUpdateSchema) (*VPCPeeringSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateVpcPeeringWithResponse(ctx, VPCPeeringID, &genParams, body)
+	resp, err := c.gen.UpdateVpcPeering(ctx, VPCPeeringID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VPCPeeringSchema](resp, 200)
 }
 
 // DeleteVpcPeering Delete Vpc Peering
@@ -542,11 +542,11 @@ func (c *Client) UpdateVpcPeering(ctx context.Context, VPCPeeringID core.UUID, p
 // DELETE /v2/network/vpc-peerings/{vpc_peering_id}/
 func (c *Client) DeleteVpcPeering(ctx context.Context, VPCPeeringID core.UUID, params DeleteVpcPeeringParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteVpcPeeringWithResponse(ctx, VPCPeeringID, &genParams)
+	resp, err := c.gen.DeleteVpcPeering(ctx, VPCPeeringID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // AcceptVpcPeering Accept Vpc Peering
@@ -554,11 +554,11 @@ func (c *Client) DeleteVpcPeering(ctx context.Context, VPCPeeringID core.UUID, p
 // POST /v2/network/vpc-peerings/{vpc_peering_id}/accept/
 func (c *Client) AcceptVpcPeering(ctx context.Context, VPCPeeringID core.UUID, params AcceptVpcPeeringParams) error {
 	genParams := params
-	resp, err := c.gen.AcceptVpcPeeringWithResponse(ctx, VPCPeeringID, &genParams)
+	resp, err := c.gen.AcceptVpcPeering(ctx, VPCPeeringID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // RejectVpcPeering Reject Vpc Peering
@@ -566,11 +566,11 @@ func (c *Client) AcceptVpcPeering(ctx context.Context, VPCPeeringID core.UUID, p
 // POST /v2/network/vpc-peerings/{vpc_peering_id}/reject/
 func (c *Client) RejectVpcPeering(ctx context.Context, VPCPeeringID core.UUID, params RejectVpcPeeringParams) error {
 	genParams := params
-	resp, err := c.gen.RejectVpcPeeringWithResponse(ctx, VPCPeeringID, &genParams)
+	resp, err := c.gen.RejectVpcPeering(ctx, VPCPeeringID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListSecurityGroups List Security Groups
@@ -578,11 +578,11 @@ func (c *Client) RejectVpcPeering(ctx context.Context, VPCPeeringID core.UUID, p
 // GET /v2/network/security-groups/
 func (c *Client) ListSecurityGroups(ctx context.Context, params ListSecurityGroupsParams) (*PagedSecurityGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListSecurityGroupsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListSecurityGroups(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedSecurityGroupSchema](resp, 200)
 }
 
 // CreateSecurityGroup Create Security Group
@@ -590,11 +590,11 @@ func (c *Client) ListSecurityGroups(ctx context.Context, params ListSecurityGrou
 // POST /v2/network/security-groups/
 func (c *Client) CreateSecurityGroup(ctx context.Context, params CreateSecurityGroupParams, body SecurityGroupCreateSchema) (*SecurityGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateSecurityGroupWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateSecurityGroup(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[SecurityGroupSchema](resp, 201)
 }
 
 // GetSecurityGroup Get Security Group
@@ -602,11 +602,11 @@ func (c *Client) CreateSecurityGroup(ctx context.Context, params CreateSecurityG
 // GET /v2/network/security-groups/{security_group_id}/
 func (c *Client) GetSecurityGroup(ctx context.Context, SecurityGroupID core.UUID, params GetSecurityGroupParams) (*SecurityGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetSecurityGroupWithResponse(ctx, SecurityGroupID, &genParams)
+	resp, err := c.gen.GetSecurityGroup(ctx, SecurityGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SecurityGroupSchema](resp, 200)
 }
 
 // UpdateSecurityGroup Update Security Group
@@ -614,11 +614,11 @@ func (c *Client) GetSecurityGroup(ctx context.Context, SecurityGroupID core.UUID
 // PUT /v2/network/security-groups/{security_group_id}/
 func (c *Client) UpdateSecurityGroup(ctx context.Context, SecurityGroupID core.UUID, params UpdateSecurityGroupParams, body SecurityGroupUpdateSchema) (*SecurityGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateSecurityGroupWithResponse(ctx, SecurityGroupID, &genParams, body)
+	resp, err := c.gen.UpdateSecurityGroup(ctx, SecurityGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SecurityGroupSchema](resp, 200)
 }
 
 // PartialUpdateSecurityGroup Partial Update Security Group
@@ -626,11 +626,11 @@ func (c *Client) UpdateSecurityGroup(ctx context.Context, SecurityGroupID core.U
 // PATCH /v2/network/security-groups/{security_group_id}/
 func (c *Client) PartialUpdateSecurityGroup(ctx context.Context, SecurityGroupID core.UUID, params PartialUpdateSecurityGroupParams, body SecurityGroupPartialUpdateSchema) (*SecurityGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateSecurityGroupWithResponse(ctx, SecurityGroupID, &genParams, body)
+	resp, err := c.gen.PartialUpdateSecurityGroup(ctx, SecurityGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SecurityGroupSchema](resp, 200)
 }
 
 // DeleteSecurityGroup Delete Security Group
@@ -638,11 +638,11 @@ func (c *Client) PartialUpdateSecurityGroup(ctx context.Context, SecurityGroupID
 // DELETE /v2/network/security-groups/{security_group_id}/
 func (c *Client) DeleteSecurityGroup(ctx context.Context, SecurityGroupID core.UUID, params DeleteSecurityGroupParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteSecurityGroupWithResponse(ctx, SecurityGroupID, &genParams)
+	resp, err := c.gen.DeleteSecurityGroup(ctx, SecurityGroupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListSecurityGroupRules List Security Group Rules
@@ -650,11 +650,11 @@ func (c *Client) DeleteSecurityGroup(ctx context.Context, SecurityGroupID core.U
 // GET /v2/network/security-group-rules/
 func (c *Client) ListSecurityGroupRules(ctx context.Context, params ListSecurityGroupRulesParams) (*PagedSecurityGroupRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListSecurityGroupRulesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListSecurityGroupRules(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedSecurityGroupRuleSchema](resp, 200)
 }
 
 // CreateSecurityGroupRule Create Security Group Rule
@@ -662,11 +662,11 @@ func (c *Client) ListSecurityGroupRules(ctx context.Context, params ListSecurity
 // POST /v2/network/security-group-rules/
 func (c *Client) CreateSecurityGroupRule(ctx context.Context, params CreateSecurityGroupRuleParams, body SecurityGroupRuleCreateSchema) (*SecurityGroupRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateSecurityGroupRuleWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateSecurityGroupRule(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[SecurityGroupRuleSchema](resp, 201)
 }
 
 // GetSecurityGroupRule Get Security Group Rule
@@ -674,11 +674,11 @@ func (c *Client) CreateSecurityGroupRule(ctx context.Context, params CreateSecur
 // GET /v2/network/security-group-rules/{security_group_rule_id}/
 func (c *Client) GetSecurityGroupRule(ctx context.Context, SecurityGroupRuleID core.UUID, params GetSecurityGroupRuleParams) (*SecurityGroupRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetSecurityGroupRuleWithResponse(ctx, SecurityGroupRuleID, &genParams)
+	resp, err := c.gen.GetSecurityGroupRule(ctx, SecurityGroupRuleID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SecurityGroupRuleSchema](resp, 200)
 }
 
 // UpdateSecurityGroupRule Update Security Group Rule
@@ -686,11 +686,11 @@ func (c *Client) GetSecurityGroupRule(ctx context.Context, SecurityGroupRuleID c
 // PUT /v2/network/security-group-rules/{security_group_rule_id}/
 func (c *Client) UpdateSecurityGroupRule(ctx context.Context, SecurityGroupRuleID core.UUID, params UpdateSecurityGroupRuleParams, body SecurityGroupRuleUpdateSchema) (*SecurityGroupRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateSecurityGroupRuleWithResponse(ctx, SecurityGroupRuleID, &genParams, body)
+	resp, err := c.gen.UpdateSecurityGroupRule(ctx, SecurityGroupRuleID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SecurityGroupRuleSchema](resp, 200)
 }
 
 // PartialUpdateSecurityGroupRule Partial Update Security Group Rule
@@ -698,11 +698,11 @@ func (c *Client) UpdateSecurityGroupRule(ctx context.Context, SecurityGroupRuleI
 // PATCH /v2/network/security-group-rules/{security_group_rule_id}/
 func (c *Client) PartialUpdateSecurityGroupRule(ctx context.Context, SecurityGroupRuleID core.UUID, params PartialUpdateSecurityGroupRuleParams, body SecurityGroupRulePartialUpdateSchema) (*SecurityGroupRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateSecurityGroupRuleWithResponse(ctx, SecurityGroupRuleID, &genParams, body)
+	resp, err := c.gen.PartialUpdateSecurityGroupRule(ctx, SecurityGroupRuleID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SecurityGroupRuleSchema](resp, 200)
 }
 
 // DeleteSecurityGroupRule Delete Security Group Rule
@@ -710,11 +710,11 @@ func (c *Client) PartialUpdateSecurityGroupRule(ctx context.Context, SecurityGro
 // DELETE /v2/network/security-group-rules/{security_group_rule_id}/
 func (c *Client) DeleteSecurityGroupRule(ctx context.Context, SecurityGroupRuleID core.UUID, params DeleteSecurityGroupRuleParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteSecurityGroupRuleWithResponse(ctx, SecurityGroupRuleID, &genParams)
+	resp, err := c.gen.DeleteSecurityGroupRule(ctx, SecurityGroupRuleID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListElasticIpsIter returns an iterator over all ElasticIPSchema pages.

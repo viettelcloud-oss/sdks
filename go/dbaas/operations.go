@@ -14,22 +14,22 @@ import (
 // GET /v2/dbaas/dbaas-zones/
 func (c *Client) ListDbaasZones(ctx context.Context, params ListDbaasZonesParams) (*PagedDBaaSZoneSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbaasZonesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbaasZones(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBaaSZoneSchema](resp, 200)
 }
 
 // GetDbaasZone Get Dbaas Zone
 //
 // GET /v2/dbaas/dbaas-zones/{zone_id}/
 func (c *Client) GetDbaasZone(ctx context.Context, ZoneID core.UUID) (*DBaaSZoneSchema, error) {
-	resp, err := c.gen.GetDbaasZoneWithResponse(ctx, ZoneID)
+	resp, err := c.gen.GetDbaasZone(ctx, ZoneID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBaaSZoneSchema](resp, 200)
 }
 
 // ListDbVersions List Db Versions
@@ -37,22 +37,22 @@ func (c *Client) GetDbaasZone(ctx context.Context, ZoneID core.UUID) (*DBaaSZone
 // GET /v2/dbaas/db-versions/
 func (c *Client) ListDbVersions(ctx context.Context, params ListDbVersionsParams) (*PagedDBaaSVersionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbVersionsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbVersions(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBaaSVersionSchema](resp, 200)
 }
 
 // GetDbVersion Get Db Version
 //
 // GET /v2/dbaas/db-versions/{version_id}/
 func (c *Client) GetDbVersion(ctx context.Context, VersionID core.UUID) (*DBaaSVersionSchema, error) {
-	resp, err := c.gen.GetDbVersionWithResponse(ctx, VersionID)
+	resp, err := c.gen.GetDbVersion(ctx, VersionID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBaaSVersionSchema](resp, 200)
 }
 
 // ListDbaasFlavors List Dbaas Flavors
@@ -60,22 +60,22 @@ func (c *Client) GetDbVersion(ctx context.Context, VersionID core.UUID) (*DBaaSV
 // GET /v2/dbaas/dbaas-flavors/
 func (c *Client) ListDbaasFlavors(ctx context.Context, params ListDbaasFlavorsParams) (*PagedDBaaSRegionFlavorSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbaasFlavorsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbaasFlavors(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBaaSRegionFlavorSchema](resp, 200)
 }
 
 // GetDbaasFlavor Get Dbaas Flavor
 //
 // GET /v2/dbaas/dbaas-flavors/{flavor_id}/
 func (c *Client) GetDbaasFlavor(ctx context.Context, FlavorID core.UUID) (*DBaaSRegionFlavorSchema, error) {
-	resp, err := c.gen.GetDbaasFlavorWithResponse(ctx, FlavorID)
+	resp, err := c.gen.GetDbaasFlavor(ctx, FlavorID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBaaSRegionFlavorSchema](resp, 200)
 }
 
 // ListDbaasVolumeTypes List Dbaas Volume Types
@@ -83,22 +83,22 @@ func (c *Client) GetDbaasFlavor(ctx context.Context, FlavorID core.UUID) (*DBaaS
 // GET /v2/dbaas/dbaas-volume-types/
 func (c *Client) ListDbaasVolumeTypes(ctx context.Context, params ListDbaasVolumeTypesParams) (*PagedDBaaSRegionVolumeTypeSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbaasVolumeTypesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbaasVolumeTypes(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBaaSRegionVolumeTypeSchema](resp, 200)
 }
 
 // GetDbaasVolumeType Get Dbaas Volume Type
 //
 // GET /v2/dbaas/dbaas-volume-types/{volume_type_id}/
 func (c *Client) GetDbaasVolumeType(ctx context.Context, VolumeTypeID core.UUID) (*DBaaSRegionVolumeTypeSchema, error) {
-	resp, err := c.gen.GetDbaasVolumeTypeWithResponse(ctx, VolumeTypeID)
+	resp, err := c.gen.GetDbaasVolumeType(ctx, VolumeTypeID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBaaSRegionVolumeTypeSchema](resp, 200)
 }
 
 // ListDbInstances List Db Instances
@@ -106,11 +106,11 @@ func (c *Client) GetDbaasVolumeType(ctx context.Context, VolumeTypeID core.UUID)
 // GET /v2/dbaas/db-instances/
 func (c *Client) ListDbInstances(ctx context.Context, params ListDbInstancesParams) (*PagedDBInstanceSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbInstancesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbInstances(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBInstanceSchema](resp, 200)
 }
 
 // CreateDbInstance Create Db Instance
@@ -118,11 +118,11 @@ func (c *Client) ListDbInstances(ctx context.Context, params ListDbInstancesPara
 // POST /v2/dbaas/db-instances/
 func (c *Client) CreateDbInstance(ctx context.Context, params CreateDbInstanceParams, body DBInstanceCreateSchema) (*DBInstanceSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateDbInstanceWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateDbInstance(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[DBInstanceSchema](resp, 201)
 }
 
 // GetDbInstance Get Db Instance
@@ -130,11 +130,11 @@ func (c *Client) CreateDbInstance(ctx context.Context, params CreateDbInstancePa
 // GET /v2/dbaas/db-instances/{instance_id}/
 func (c *Client) GetDbInstance(ctx context.Context, InstanceID core.UUID, params GetDbInstanceParams) (*DBInstanceSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetDbInstanceWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.GetDbInstance(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBInstanceSchema](resp, 200)
 }
 
 // DeleteDbInstance Delete Db Instance
@@ -142,11 +142,11 @@ func (c *Client) GetDbInstance(ctx context.Context, InstanceID core.UUID, params
 // DELETE /v2/dbaas/db-instances/{instance_id}/
 func (c *Client) DeleteDbInstance(ctx context.Context, InstanceID core.UUID, params DeleteDbInstanceParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteDbInstanceWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.DeleteDbInstance(ctx, InstanceID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UpdateDbInstance Update Db Instance
@@ -154,11 +154,11 @@ func (c *Client) DeleteDbInstance(ctx context.Context, InstanceID core.UUID, par
 // PATCH /v2/dbaas/db-instances/{instance_id}/
 func (c *Client) UpdateDbInstance(ctx context.Context, InstanceID core.UUID, params UpdateDbInstanceParams, body DBInstancePartialUpdateSchema) error {
 	genParams := params
-	resp, err := c.gen.UpdateDbInstanceWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.UpdateDbInstance(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UpdateDbInstanceVolumeSize Update Db Instance Volume Size
@@ -166,11 +166,11 @@ func (c *Client) UpdateDbInstance(ctx context.Context, InstanceID core.UUID, par
 // PUT /v2/dbaas/db-instances/{instance_id}/volume-size/
 func (c *Client) UpdateDbInstanceVolumeSize(ctx context.Context, InstanceID core.UUID, params UpdateDbInstanceVolumeSizeParams, body DBInstanceVolumeSizeUpdateSchema) error {
 	genParams := params
-	resp, err := c.gen.UpdateDbInstanceVolumeSizeWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.UpdateDbInstanceVolumeSize(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UpdateDbInstanceFlavor Update Db Instance Flavor
@@ -178,11 +178,11 @@ func (c *Client) UpdateDbInstanceVolumeSize(ctx context.Context, InstanceID core
 // PUT /v2/dbaas/db-instances/{instance_id}/flavor/
 func (c *Client) UpdateDbInstanceFlavor(ctx context.Context, InstanceID core.UUID, params UpdateDbInstanceFlavorParams, body DBInstanceFlavorUpdateSchema) error {
 	genParams := params
-	resp, err := c.gen.UpdateDbInstanceFlavorWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.UpdateDbInstanceFlavor(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListDbInstanceBackups List Db Instance Backups
@@ -190,11 +190,11 @@ func (c *Client) UpdateDbInstanceFlavor(ctx context.Context, InstanceID core.UUI
 // GET /v2/dbaas/db-instance-backups/
 func (c *Client) ListDbInstanceBackups(ctx context.Context, params ListDbInstanceBackupsParams) (*PagedDBInstanceBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbInstanceBackupsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbInstanceBackups(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBInstanceBackupSchema](resp, 200)
 }
 
 // CreateDbInstanceBackup Create Db Instance Backup
@@ -202,11 +202,11 @@ func (c *Client) ListDbInstanceBackups(ctx context.Context, params ListDbInstanc
 // POST /v2/dbaas/db-instance-backups/
 func (c *Client) CreateDbInstanceBackup(ctx context.Context, params CreateDbInstanceBackupParams, body DBInstanceBackupCreateSchema) (*DBInstanceBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateDbInstanceBackupWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateDbInstanceBackup(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[DBInstanceBackupSchema](resp, 201)
 }
 
 // GetDbInstanceBackup Get Db Instance Backup
@@ -214,11 +214,11 @@ func (c *Client) CreateDbInstanceBackup(ctx context.Context, params CreateDbInst
 // GET /v2/dbaas/db-instance-backups/{backup_id}/
 func (c *Client) GetDbInstanceBackup(ctx context.Context, BackupID core.UUID, params GetDbInstanceBackupParams) (*DBInstanceBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetDbInstanceBackupWithResponse(ctx, BackupID, &genParams)
+	resp, err := c.gen.GetDbInstanceBackup(ctx, BackupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBInstanceBackupSchema](resp, 200)
 }
 
 // UpdateDbInstanceBackup Update Db Instance Backup
@@ -226,11 +226,11 @@ func (c *Client) GetDbInstanceBackup(ctx context.Context, BackupID core.UUID, pa
 // PUT /v2/dbaas/db-instance-backups/{backup_id}/
 func (c *Client) UpdateDbInstanceBackup(ctx context.Context, BackupID core.UUID, params UpdateDbInstanceBackupParams, body DBInstanceBackupUpdateSchema) (*DBInstanceBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateDbInstanceBackupWithResponse(ctx, BackupID, &genParams, body)
+	resp, err := c.gen.UpdateDbInstanceBackup(ctx, BackupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBInstanceBackupSchema](resp, 200)
 }
 
 // PartialUpdateDbInstanceBackup Partial Update Db Instance Backup
@@ -238,11 +238,11 @@ func (c *Client) UpdateDbInstanceBackup(ctx context.Context, BackupID core.UUID,
 // PATCH /v2/dbaas/db-instance-backups/{backup_id}/
 func (c *Client) PartialUpdateDbInstanceBackup(ctx context.Context, BackupID core.UUID, params PartialUpdateDbInstanceBackupParams, body DBInstanceBackupPartialUpdateSchema) (*DBInstanceBackupSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateDbInstanceBackupWithResponse(ctx, BackupID, &genParams, body)
+	resp, err := c.gen.PartialUpdateDbInstanceBackup(ctx, BackupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBInstanceBackupSchema](resp, 200)
 }
 
 // DeleteDbInstanceBackup Delete Db Instance Backup
@@ -250,11 +250,11 @@ func (c *Client) PartialUpdateDbInstanceBackup(ctx context.Context, BackupID cor
 // DELETE /v2/dbaas/db-instance-backups/{backup_id}/
 func (c *Client) DeleteDbInstanceBackup(ctx context.Context, BackupID core.UUID, params DeleteDbInstanceBackupParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteDbInstanceBackupWithResponse(ctx, BackupID, &genParams)
+	resp, err := c.gen.DeleteDbInstanceBackup(ctx, BackupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListDbInstanceReplicas List Db Instance Replicas
@@ -262,11 +262,11 @@ func (c *Client) DeleteDbInstanceBackup(ctx context.Context, BackupID core.UUID,
 // GET /v2/dbaas/db-instance-replicas/
 func (c *Client) ListDbInstanceReplicas(ctx context.Context, params ListDbInstanceReplicasParams) (*PagedDBInstanceReplicaSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbInstanceReplicasWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDbInstanceReplicas(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBInstanceReplicaSchema](resp, 200)
 }
 
 // CreateDbInstanceReplica Create Db Instance Replica
@@ -274,11 +274,11 @@ func (c *Client) ListDbInstanceReplicas(ctx context.Context, params ListDbInstan
 // POST /v2/dbaas/db-instance-replicas/
 func (c *Client) CreateDbInstanceReplica(ctx context.Context, params CreateDbInstanceReplicaParams, body DBInstanceReplicaCreateSchema) (*DBInstanceReplicaSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateDbInstanceReplicaWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateDbInstanceReplica(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[DBInstanceReplicaSchema](resp, 201)
 }
 
 // GetDbInstanceReplica Get Db Instance Replica
@@ -286,11 +286,11 @@ func (c *Client) CreateDbInstanceReplica(ctx context.Context, params CreateDbIns
 // GET /v2/dbaas/db-instance-replicas/{replica_id}/
 func (c *Client) GetDbInstanceReplica(ctx context.Context, ReplicaID core.UUID, params GetDbInstanceReplicaParams) (*DBInstanceReplicaSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetDbInstanceReplicaWithResponse(ctx, ReplicaID, &genParams)
+	resp, err := c.gen.GetDbInstanceReplica(ctx, ReplicaID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBInstanceReplicaSchema](resp, 200)
 }
 
 // UpdateDbInstanceReplica Update Db Instance Replica
@@ -298,11 +298,11 @@ func (c *Client) GetDbInstanceReplica(ctx context.Context, ReplicaID core.UUID, 
 // PUT /v2/dbaas/db-instance-replicas/{replica_id}/
 func (c *Client) UpdateDbInstanceReplica(ctx context.Context, ReplicaID core.UUID, params UpdateDbInstanceReplicaParams, body DBInstanceReplicaUpdateSchema) (*DBInstanceReplicaSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateDbInstanceReplicaWithResponse(ctx, ReplicaID, &genParams, body)
+	resp, err := c.gen.UpdateDbInstanceReplica(ctx, ReplicaID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBInstanceReplicaSchema](resp, 200)
 }
 
 // PartialUpdateDbInstanceReplica Partial Update Db Instance Replica
@@ -310,11 +310,11 @@ func (c *Client) UpdateDbInstanceReplica(ctx context.Context, ReplicaID core.UUI
 // PATCH /v2/dbaas/db-instance-replicas/{replica_id}/
 func (c *Client) PartialUpdateDbInstanceReplica(ctx context.Context, ReplicaID core.UUID, params PartialUpdateDbInstanceReplicaParams, body DBInstanceReplicaPartialUpdateSchema) (*DBInstanceReplicaSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateDbInstanceReplicaWithResponse(ctx, ReplicaID, &genParams, body)
+	resp, err := c.gen.PartialUpdateDbInstanceReplica(ctx, ReplicaID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBInstanceReplicaSchema](resp, 200)
 }
 
 // DeleteDbInstanceReplica Delete Db Instance Replica
@@ -322,11 +322,11 @@ func (c *Client) PartialUpdateDbInstanceReplica(ctx context.Context, ReplicaID c
 // DELETE /v2/dbaas/db-instance-replicas/{replica_id}/
 func (c *Client) DeleteDbInstanceReplica(ctx context.Context, ReplicaID core.UUID, params DeleteDbInstanceReplicaParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteDbInstanceReplicaWithResponse(ctx, ReplicaID, &genParams)
+	resp, err := c.gen.DeleteDbInstanceReplica(ctx, ReplicaID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListFlavorMappings List Flavor Mappings
@@ -334,22 +334,22 @@ func (c *Client) DeleteDbInstanceReplica(ctx context.Context, ReplicaID core.UUI
 // GET /v2/dbaas/flavor-mappings/
 func (c *Client) ListFlavorMappings(ctx context.Context, params ListFlavorMappingsParams) (*PagedFlavorMappingSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFlavorMappingsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListFlavorMappings(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedFlavorMappingSchema](resp, 200)
 }
 
 // GetFlavorMapping Get Flavor Mapping
 //
 // GET /v2/dbaas/flavor-mappings/{mapping_id}/
 func (c *Client) GetFlavorMapping(ctx context.Context, MappingID core.UUID) (*FlavorMappingSchema, error) {
-	resp, err := c.gen.GetFlavorMappingWithResponse(ctx, MappingID)
+	resp, err := c.gen.GetFlavorMapping(ctx, MappingID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[FlavorMappingSchema](resp, 200)
 }
 
 // ListVolumeTypeMappings List Volume Type Mappings
@@ -357,22 +357,22 @@ func (c *Client) GetFlavorMapping(ctx context.Context, MappingID core.UUID) (*Fl
 // GET /v2/dbaas/volume-type-mappings/
 func (c *Client) ListVolumeTypeMappings(ctx context.Context, params ListVolumeTypeMappingsParams) (*PagedVolumeTypeMappingSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListVolumeTypeMappingsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListVolumeTypeMappings(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedVolumeTypeMappingSchema](resp, 200)
 }
 
 // GetVolumeTypeMapping Get Volume Type Mapping
 //
 // GET /v2/dbaas/volume-type-mappings/{mapping_id}/
 func (c *Client) GetVolumeTypeMapping(ctx context.Context, MappingID core.UUID) (*VolumeTypeMappingSchema, error) {
-	resp, err := c.gen.GetVolumeTypeMappingWithResponse(ctx, MappingID)
+	resp, err := c.gen.GetVolumeTypeMapping(ctx, MappingID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[VolumeTypeMappingSchema](resp, 200)
 }
 
 // ListUpgradableVersions List Upgradable Versions
@@ -380,11 +380,11 @@ func (c *Client) GetVolumeTypeMapping(ctx context.Context, MappingID core.UUID) 
 // GET /v2/dbaas/db-versions/{version_id}/upgradable-versions/
 func (c *Client) ListUpgradableVersions(ctx context.Context, VersionID core.UUID, params ListUpgradableVersionsParams) (*PagedDBaaSVersionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListUpgradableVersionsWithResponse(ctx, VersionID, &genParams)
+	resp, err := c.gen.ListUpgradableVersions(ctx, VersionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDBaaSVersionSchema](resp, 200)
 }
 
 // ListDbVersionAdvancedConfigParams List Db Version Advanced Config Params
@@ -392,11 +392,11 @@ func (c *Client) ListUpgradableVersions(ctx context.Context, VersionID core.UUID
 // GET /v2/dbaas/db-versions/{version_id}/advanced-configuration-parameters/
 func (c *Client) ListDbVersionAdvancedConfigParams(ctx context.Context, VersionID core.UUID, params ListDbVersionAdvancedConfigParamsParams) (*DBVersionAdvancedConfigParamListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbVersionAdvancedConfigParamsWithResponse(ctx, VersionID, &genParams)
+	resp, err := c.gen.ListDbVersionAdvancedConfigParams(ctx, VersionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBVersionAdvancedConfigParamListSchema](resp, 200)
 }
 
 // GetOperationLogs Get Operation Logs
@@ -404,11 +404,11 @@ func (c *Client) ListDbVersionAdvancedConfigParams(ctx context.Context, VersionI
 // GET /v2/dbaas/db-instances/{instance_id}/operation-logs/
 func (c *Client) GetOperationLogs(ctx context.Context, InstanceID core.UUID, params GetOperationLogsParams) (*DBaaSOperationLogListSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetOperationLogsWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.GetOperationLogs(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBaaSOperationLogListSchema](resp, 200)
 }
 
 // GetSslCaCert Get Ssl Ca Cert
@@ -416,11 +416,11 @@ func (c *Client) GetOperationLogs(ctx context.Context, InstanceID core.UUID, par
 // GET /v2/dbaas/db-instances/{instance_id}/ssl-ca-cert/
 func (c *Client) GetSslCaCert(ctx context.Context, InstanceID core.UUID, params GetSslCaCertParams) (*SSLCACertSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetSslCaCertWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.GetSslCaCert(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[SSLCACertSchema](resp, 200)
 }
 
 // ListLogFiles List Log Files
@@ -428,11 +428,11 @@ func (c *Client) GetSslCaCert(ctx context.Context, InstanceID core.UUID, params 
 // GET /v2/dbaas/db-instances/{instance_id}/log-files/
 func (c *Client) ListLogFiles(ctx context.Context, InstanceID core.UUID, params ListLogFilesParams) (*DBaaSLogFileListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListLogFilesWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.ListLogFiles(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBaaSLogFileListSchema](resp, 200)
 }
 
 // GetLogFileDownloadUrl Get Log File Download Url
@@ -440,11 +440,11 @@ func (c *Client) ListLogFiles(ctx context.Context, InstanceID core.UUID, params 
 // GET /v2/dbaas/db-instances/{instance_id}/log-files/{file_id}/get-download-url/
 func (c *Client) GetLogFileDownloadUrl(ctx context.Context, InstanceID core.UUID, FileID string, params GetLogFileDownloadUrlParams) (*LogFileDownloadUrlSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetLogFileDownloadUrlWithResponse(ctx, InstanceID, FileID, &genParams)
+	resp, err := c.gen.GetLogFileDownloadUrl(ctx, InstanceID, FileID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogFileDownloadUrlSchema](resp, 200)
 }
 
 // ListDbInstanceAdvancedConfigParams List Db Instance Advanced Config Params
@@ -452,11 +452,11 @@ func (c *Client) GetLogFileDownloadUrl(ctx context.Context, InstanceID core.UUID
 // GET /v2/dbaas/db-instances/{instance_id}/advanced-configuration-parameters/
 func (c *Client) ListDbInstanceAdvancedConfigParams(ctx context.Context, InstanceID core.UUID, params ListDbInstanceAdvancedConfigParamsParams) (*DBIAdvancedConfigListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDbInstanceAdvancedConfigParamsWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.ListDbInstanceAdvancedConfigParams(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBIAdvancedConfigListSchema](resp, 200)
 }
 
 // ListConnectionPools List Connection Pools
@@ -464,11 +464,11 @@ func (c *Client) ListDbInstanceAdvancedConfigParams(ctx context.Context, Instanc
 // GET /v2/dbaas/db-instances/{instance_id}/connection-pools/
 func (c *Client) ListConnectionPools(ctx context.Context, InstanceID core.UUID, params ListConnectionPoolsParams) (*DBaaSPgPoolListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListConnectionPoolsWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.ListConnectionPools(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBaaSPgPoolListSchema](resp, 200)
 }
 
 // CreateConnectionPool Create Connection Pool
@@ -476,11 +476,11 @@ func (c *Client) ListConnectionPools(ctx context.Context, InstanceID core.UUID, 
 // POST /v2/dbaas/db-instances/{instance_id}/connection-pools/
 func (c *Client) CreateConnectionPool(ctx context.Context, InstanceID core.UUID, params CreateConnectionPoolParams, body PoolCreateSchema) error {
 	genParams := params
-	resp, err := c.gen.CreateConnectionPoolWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.CreateConnectionPool(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // GetConnectionPool Get Connection Pool
@@ -488,11 +488,11 @@ func (c *Client) CreateConnectionPool(ctx context.Context, InstanceID core.UUID,
 // GET /v2/dbaas/db-instances/{instance_id}/connection-pools/{pool_id}/
 func (c *Client) GetConnectionPool(ctx context.Context, InstanceID core.UUID, PoolID core.UUID, params GetConnectionPoolParams) (*DBaaSPgPoolSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetConnectionPoolWithResponse(ctx, InstanceID, PoolID, &genParams)
+	resp, err := c.gen.GetConnectionPool(ctx, InstanceID, PoolID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBaaSPgPoolSchema](resp, 200)
 }
 
 // DeleteConnectionPool Delete Connection Pool
@@ -500,11 +500,11 @@ func (c *Client) GetConnectionPool(ctx context.Context, InstanceID core.UUID, Po
 // DELETE /v2/dbaas/db-instances/{instance_id}/connection-pools/{pool_id}/
 func (c *Client) DeleteConnectionPool(ctx context.Context, InstanceID core.UUID, PoolID core.UUID, params DeleteConnectionPoolParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteConnectionPoolWithResponse(ctx, InstanceID, PoolID, &genParams)
+	resp, err := c.gen.DeleteConnectionPool(ctx, InstanceID, PoolID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UpdateConnectionPool Update Connection Pool
@@ -512,11 +512,11 @@ func (c *Client) DeleteConnectionPool(ctx context.Context, InstanceID core.UUID,
 // PATCH /v2/dbaas/db-instances/{instance_id}/connection-pools/{pool_id}/
 func (c *Client) UpdateConnectionPool(ctx context.Context, InstanceID core.UUID, PoolID core.UUID, params UpdateConnectionPoolParams, body PoolPartialUpdateSchema) error {
 	genParams := params
-	resp, err := c.gen.UpdateConnectionPoolWithResponse(ctx, InstanceID, PoolID, &genParams, body)
+	resp, err := c.gen.UpdateConnectionPool(ctx, InstanceID, PoolID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListAdvancedConfigs List Advanced Configs
@@ -524,11 +524,11 @@ func (c *Client) UpdateConnectionPool(ctx context.Context, InstanceID core.UUID,
 // GET /v2/dbaas/db-instances/{instance_id}/advanced-configs/
 func (c *Client) ListAdvancedConfigs(ctx context.Context, InstanceID core.UUID, params ListAdvancedConfigsParams) (*DBIAdvancedConfigListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListAdvancedConfigsWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.ListAdvancedConfigs(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBIAdvancedConfigListSchema](resp, 200)
 }
 
 // ListCurrentQueries List Current Queries
@@ -536,11 +536,11 @@ func (c *Client) ListAdvancedConfigs(ctx context.Context, InstanceID core.UUID, 
 // GET /v2/dbaas/db-instances/{instance_id}/queries/
 func (c *Client) ListCurrentQueries(ctx context.Context, InstanceID core.UUID, params ListCurrentQueriesParams) (*DBaaSCurrentQueryListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListCurrentQueriesWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.ListCurrentQueries(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DBaaSCurrentQueryListSchema](resp, 200)
 }
 
 // KillQuery Kill Query
@@ -548,11 +548,11 @@ func (c *Client) ListCurrentQueries(ctx context.Context, InstanceID core.UUID, p
 // POST /v2/dbaas/db-instances/{instance_id}/queries/{pid}/kill/
 func (c *Client) KillQuery(ctx context.Context, InstanceID core.UUID, Pid string, params KillQueryParams) error {
 	genParams := params
-	resp, err := c.gen.KillQueryWithResponse(ctx, InstanceID, Pid, &genParams)
+	resp, err := c.gen.KillQuery(ctx, InstanceID, Pid, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // UpdateAllowedCidrs Update Allowed Cidrs
@@ -560,11 +560,11 @@ func (c *Client) KillQuery(ctx context.Context, InstanceID core.UUID, Pid string
 // PATCH /v2/dbaas/db-instances/{instance_id}/allowed-cidrs/
 func (c *Client) UpdateAllowedCidrs(ctx context.Context, InstanceID core.UUID, params UpdateAllowedCidrsParams, body UpdateAllowedCidrsSchema) error {
 	genParams := params
-	resp, err := c.gen.UpdateAllowedCidrsWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.UpdateAllowedCidrs(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UpdateRootPassword Update Root Password
@@ -572,11 +572,11 @@ func (c *Client) UpdateAllowedCidrs(ctx context.Context, InstanceID core.UUID, p
 // PATCH /v2/dbaas/db-instances/{instance_id}/root-credential/
 func (c *Client) UpdateRootPassword(ctx context.Context, InstanceID core.UUID, params UpdateRootPasswordParams, body UpdateRootPasswordSchema) error {
 	genParams := params
-	resp, err := c.gen.UpdateRootPasswordWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.UpdateRootPassword(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // UpgradeMinorVersion Upgrade Minor Version
@@ -584,11 +584,11 @@ func (c *Client) UpdateRootPassword(ctx context.Context, InstanceID core.UUID, p
 // PATCH /v2/dbaas/db-instances/{instance_id}/upgrade-minor-version/
 func (c *Client) UpgradeMinorVersion(ctx context.Context, InstanceID core.UUID, params UpgradeMinorVersionParams, body UpgradeMinorVersionSchema) error {
 	genParams := params
-	resp, err := c.gen.UpgradeMinorVersionWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.UpgradeMinorVersion(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ApplyAdvancedConfigs Apply Advanced Configs
@@ -596,11 +596,11 @@ func (c *Client) UpgradeMinorVersion(ctx context.Context, InstanceID core.UUID, 
 // PUT /v2/dbaas/db-instances/{instance_id}/advanced-configs/apply/
 func (c *Client) ApplyAdvancedConfigs(ctx context.Context, InstanceID core.UUID, params ApplyAdvancedConfigsParams, body UpdateAdvancedConfigParamsSchema) error {
 	genParams := params
-	resp, err := c.gen.ApplyAdvancedConfigsWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.ApplyAdvancedConfigs(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListPrivilegeUsers List Privilege Users
@@ -608,11 +608,11 @@ func (c *Client) ApplyAdvancedConfigs(ctx context.Context, InstanceID core.UUID,
 // GET /v2/dbaas/db-instances/{instance_id}/privilege/users/
 func (c *Client) ListPrivilegeUsers(ctx context.Context, InstanceID core.UUID, params ListPrivilegeUsersParams) (*PrivilegeUserListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListPrivilegeUsersWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.ListPrivilegeUsers(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivilegeUserListSchema](resp, 200)
 }
 
 // CreatePrivilegeUser Create Privilege User
@@ -620,11 +620,11 @@ func (c *Client) ListPrivilegeUsers(ctx context.Context, InstanceID core.UUID, p
 // POST /v2/dbaas/db-instances/{instance_id}/privilege/users/
 func (c *Client) CreatePrivilegeUser(ctx context.Context, InstanceID core.UUID, params CreatePrivilegeUserParams, body PrivilegeUserCreateSchema) (*PrivilegeMessageSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreatePrivilegeUserWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.CreatePrivilegeUser(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON202, 202)
+	return core.DecodeResponse[PrivilegeMessageSchema](resp, 202)
 }
 
 // UpdatePrivilegeUser Update Privilege User
@@ -632,11 +632,11 @@ func (c *Client) CreatePrivilegeUser(ctx context.Context, InstanceID core.UUID, 
 // PATCH /v2/dbaas/db-instances/{instance_id}/privilege/users/{user_name}/
 func (c *Client) UpdatePrivilegeUser(ctx context.Context, InstanceID core.UUID, UserName string, params UpdatePrivilegeUserParams, body PrivilegeUserPartialUpdateSchema) (*PrivilegeMessageSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdatePrivilegeUserWithResponse(ctx, InstanceID, UserName, &genParams, body)
+	resp, err := c.gen.UpdatePrivilegeUser(ctx, InstanceID, UserName, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON202, 202)
+	return core.DecodeResponse[PrivilegeMessageSchema](resp, 202)
 }
 
 // DeletePrivilegeUser Delete Privilege User
@@ -644,11 +644,11 @@ func (c *Client) UpdatePrivilegeUser(ctx context.Context, InstanceID core.UUID, 
 // DELETE /v2/dbaas/db-instances/{instance_id}/privilege/users/{user_name}/
 func (c *Client) DeletePrivilegeUser(ctx context.Context, InstanceID core.UUID, UserName string, params DeletePrivilegeUserParams) (*PrivilegeMessageSchema, error) {
 	genParams := params
-	resp, err := c.gen.DeletePrivilegeUserWithResponse(ctx, InstanceID, UserName, &genParams)
+	resp, err := c.gen.DeletePrivilegeUser(ctx, InstanceID, UserName, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON202, 202)
+	return core.DecodeResponse[PrivilegeMessageSchema](resp, 202)
 }
 
 // ListPrivilegeDatabases List Privilege Databases
@@ -656,11 +656,11 @@ func (c *Client) DeletePrivilegeUser(ctx context.Context, InstanceID core.UUID, 
 // GET /v2/dbaas/db-instances/{instance_id}/privilege/databases/
 func (c *Client) ListPrivilegeDatabases(ctx context.Context, InstanceID core.UUID, params ListPrivilegeDatabasesParams) (*PrivilegeDatabaseListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListPrivilegeDatabasesWithResponse(ctx, InstanceID, &genParams)
+	resp, err := c.gen.ListPrivilegeDatabases(ctx, InstanceID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivilegeDatabaseListSchema](resp, 200)
 }
 
 // CreatePrivilegeDatabase Create Privilege Database
@@ -668,11 +668,11 @@ func (c *Client) ListPrivilegeDatabases(ctx context.Context, InstanceID core.UUI
 // POST /v2/dbaas/db-instances/{instance_id}/privilege/databases/
 func (c *Client) CreatePrivilegeDatabase(ctx context.Context, InstanceID core.UUID, params CreatePrivilegeDatabaseParams, body PrivilegeDatabaseCreateSchema) (*PrivilegeMessageSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreatePrivilegeDatabaseWithResponse(ctx, InstanceID, &genParams, body)
+	resp, err := c.gen.CreatePrivilegeDatabase(ctx, InstanceID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON202, 202)
+	return core.DecodeResponse[PrivilegeMessageSchema](resp, 202)
 }
 
 // DeletePrivilegeDatabase Delete Privilege Database
@@ -680,11 +680,11 @@ func (c *Client) CreatePrivilegeDatabase(ctx context.Context, InstanceID core.UU
 // DELETE /v2/dbaas/db-instances/{instance_id}/privilege/databases/{db_name}/
 func (c *Client) DeletePrivilegeDatabase(ctx context.Context, InstanceID core.UUID, DbName string, params DeletePrivilegeDatabaseParams) (*PrivilegeMessageSchema, error) {
 	genParams := params
-	resp, err := c.gen.DeletePrivilegeDatabaseWithResponse(ctx, InstanceID, DbName, &genParams)
+	resp, err := c.gen.DeletePrivilegeDatabase(ctx, InstanceID, DbName, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON202, 202)
+	return core.DecodeResponse[PrivilegeMessageSchema](resp, 202)
 }
 
 // ListPrivilegeUserDatabases List Privilege User Databases
@@ -692,11 +692,11 @@ func (c *Client) DeletePrivilegeDatabase(ctx context.Context, InstanceID core.UU
 // GET /v2/dbaas/db-instances/{instance_id}/privilege/users/{user_name}/databases/
 func (c *Client) ListPrivilegeUserDatabases(ctx context.Context, InstanceID core.UUID, UserName string, params ListPrivilegeUserDatabasesParams) (*PrivilegeUserDatabaseListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListPrivilegeUserDatabasesWithResponse(ctx, InstanceID, UserName, &genParams)
+	resp, err := c.gen.ListPrivilegeUserDatabases(ctx, InstanceID, UserName, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivilegeUserDatabaseListSchema](resp, 200)
 }
 
 // GrantPrivilegeUserDatabases Grant Privilege User Databases
@@ -704,11 +704,11 @@ func (c *Client) ListPrivilegeUserDatabases(ctx context.Context, InstanceID core
 // PUT /v2/dbaas/db-instances/{instance_id}/privilege/users/{user_name}/databases/
 func (c *Client) GrantPrivilegeUserDatabases(ctx context.Context, InstanceID core.UUID, UserName string, params GrantPrivilegeUserDatabasesParams, body PrivilegeGrantDatabaseSchema) (*PrivilegeMessageSchema, error) {
 	genParams := params
-	resp, err := c.gen.GrantPrivilegeUserDatabasesWithResponse(ctx, InstanceID, UserName, &genParams, body)
+	resp, err := c.gen.GrantPrivilegeUserDatabases(ctx, InstanceID, UserName, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON202, 202)
+	return core.DecodeResponse[PrivilegeMessageSchema](resp, 202)
 }
 
 // RevokePrivilegeUserDatabase Revoke Privilege User Database
@@ -716,11 +716,11 @@ func (c *Client) GrantPrivilegeUserDatabases(ctx context.Context, InstanceID cor
 // DELETE /v2/dbaas/db-instances/{instance_id}/privilege/users/{user_name}/databases/{db_name}/
 func (c *Client) RevokePrivilegeUserDatabase(ctx context.Context, InstanceID core.UUID, UserName string, DbName string, params RevokePrivilegeUserDatabaseParams) (*PrivilegeMessageSchema, error) {
 	genParams := params
-	resp, err := c.gen.RevokePrivilegeUserDatabaseWithResponse(ctx, InstanceID, UserName, DbName, &genParams)
+	resp, err := c.gen.RevokePrivilegeUserDatabase(ctx, InstanceID, UserName, DbName, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON202, 202)
+	return core.DecodeResponse[PrivilegeMessageSchema](resp, 202)
 }
 
 // ListDbaasZonesIter returns an iterator over all DBaaSZoneSchema pages.

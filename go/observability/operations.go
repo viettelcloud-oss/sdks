@@ -14,11 +14,11 @@ import (
 // GET /v2/observability/receivers/
 func (c *Client) ListReceivers(ctx context.Context, params ListReceiversParams) (*PagedReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListReceiversWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListReceivers(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedReceiverSchema](resp, 200)
 }
 
 // CreateReceiver Create Receiver
@@ -26,11 +26,11 @@ func (c *Client) ListReceivers(ctx context.Context, params ListReceiversParams) 
 // POST /v2/observability/receivers/
 func (c *Client) CreateReceiver(ctx context.Context, params CreateReceiverParams, body ReceiverCreateSchema) (*ReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateReceiverWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateReceiver(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ReceiverSchema](resp, 201)
 }
 
 // GetReceiver Get Receiver
@@ -38,11 +38,11 @@ func (c *Client) CreateReceiver(ctx context.Context, params CreateReceiverParams
 // GET /v2/observability/receivers/{receiver_id}/
 func (c *Client) GetReceiver(ctx context.Context, ReceiverID core.UUID, params GetReceiverParams) (*ReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetReceiverWithResponse(ctx, ReceiverID, &genParams)
+	resp, err := c.gen.GetReceiver(ctx, ReceiverID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ReceiverSchema](resp, 200)
 }
 
 // UpdateReceiver Update Receiver
@@ -50,11 +50,11 @@ func (c *Client) GetReceiver(ctx context.Context, ReceiverID core.UUID, params G
 // PUT /v2/observability/receivers/{receiver_id}/
 func (c *Client) UpdateReceiver(ctx context.Context, ReceiverID core.UUID, params UpdateReceiverParams, body ReceiverUpdateSchema) (*ReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateReceiverWithResponse(ctx, ReceiverID, &genParams, body)
+	resp, err := c.gen.UpdateReceiver(ctx, ReceiverID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ReceiverSchema](resp, 200)
 }
 
 // DeleteReceiver Delete Receiver
@@ -62,11 +62,11 @@ func (c *Client) UpdateReceiver(ctx context.Context, ReceiverID core.UUID, param
 // DELETE /v2/observability/receivers/{receiver_id}/
 func (c *Client) DeleteReceiver(ctx context.Context, ReceiverID core.UUID, params DeleteReceiverParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteReceiverWithResponse(ctx, ReceiverID, &genParams)
+	resp, err := c.gen.DeleteReceiver(ctx, ReceiverID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListTokens List Tokens
@@ -74,11 +74,11 @@ func (c *Client) DeleteReceiver(ctx context.Context, ReceiverID core.UUID, param
 // GET /v2/observability/tokens/
 func (c *Client) ListTokens(ctx context.Context, params ListTokensParams) (*PagedTokenSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListTokensWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListTokens(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedTokenSchema](resp, 200)
 }
 
 // CreateToken Create Token
@@ -86,11 +86,11 @@ func (c *Client) ListTokens(ctx context.Context, params ListTokensParams) (*Page
 // POST /v2/observability/tokens/
 func (c *Client) CreateToken(ctx context.Context, params CreateTokenParams, body TokenCreateSchema) (*TokenCreatedSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateTokenWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateToken(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[TokenCreatedSchema](resp, 201)
 }
 
 // GetToken Get Token
@@ -98,11 +98,11 @@ func (c *Client) CreateToken(ctx context.Context, params CreateTokenParams, body
 // GET /v2/observability/tokens/{token_id}/
 func (c *Client) GetToken(ctx context.Context, TokenID core.UUID, params GetTokenParams) (*TokenSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetTokenWithResponse(ctx, TokenID, &genParams)
+	resp, err := c.gen.GetToken(ctx, TokenID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[TokenSchema](resp, 200)
 }
 
 // UpdateToken Update Token
@@ -110,11 +110,11 @@ func (c *Client) GetToken(ctx context.Context, TokenID core.UUID, params GetToke
 // PUT /v2/observability/tokens/{token_id}/
 func (c *Client) UpdateToken(ctx context.Context, TokenID core.UUID, params UpdateTokenParams, body TokenUpdateSchema) (*TokenSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateTokenWithResponse(ctx, TokenID, &genParams, body)
+	resp, err := c.gen.UpdateToken(ctx, TokenID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[TokenSchema](resp, 200)
 }
 
 // DeleteToken Delete Token
@@ -122,11 +122,11 @@ func (c *Client) UpdateToken(ctx context.Context, TokenID core.UUID, params Upda
 // DELETE /v2/observability/tokens/{token_id}/
 func (c *Client) DeleteToken(ctx context.Context, TokenID core.UUID, params DeleteTokenParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteTokenWithResponse(ctx, TokenID, &genParams)
+	resp, err := c.gen.DeleteToken(ctx, TokenID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListDashboards List Dashboards
@@ -134,11 +134,11 @@ func (c *Client) DeleteToken(ctx context.Context, TokenID core.UUID, params Dele
 // GET /v2/observability/dashboards/
 func (c *Client) ListDashboards(ctx context.Context, params ListDashboardsParams) (*PagedDashboardBaseSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDashboardsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDashboards(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDashboardBaseSchema](resp, 200)
 }
 
 // CreateDashboard Create Dashboard
@@ -146,11 +146,11 @@ func (c *Client) ListDashboards(ctx context.Context, params ListDashboardsParams
 // POST /v2/observability/dashboards/
 func (c *Client) CreateDashboard(ctx context.Context, params CreateDashboardParams, body DashboardCreateSchema) (*DashboardSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateDashboardWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateDashboard(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[DashboardSchema](resp, 201)
 }
 
 // GetDashboard Get Dashboard
@@ -158,11 +158,11 @@ func (c *Client) CreateDashboard(ctx context.Context, params CreateDashboardPara
 // GET /v2/observability/dashboards/{dashboard_id}/
 func (c *Client) GetDashboard(ctx context.Context, DashboardID core.UUID, params GetDashboardParams) (*DashboardSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetDashboardWithResponse(ctx, DashboardID, &genParams)
+	resp, err := c.gen.GetDashboard(ctx, DashboardID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DashboardSchema](resp, 200)
 }
 
 // UpdateDashboard Update Dashboard
@@ -170,11 +170,11 @@ func (c *Client) GetDashboard(ctx context.Context, DashboardID core.UUID, params
 // PATCH /v2/observability/dashboards/{dashboard_id}/
 func (c *Client) UpdateDashboard(ctx context.Context, DashboardID core.UUID, params UpdateDashboardParams, body DashboardPartialUpdateSchema) (*DashboardSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateDashboardWithResponse(ctx, DashboardID, &genParams, body)
+	resp, err := c.gen.UpdateDashboard(ctx, DashboardID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DashboardSchema](resp, 200)
 }
 
 // DeleteDashboard Delete Dashboard
@@ -182,11 +182,11 @@ func (c *Client) UpdateDashboard(ctx context.Context, DashboardID core.UUID, par
 // DELETE /v2/observability/dashboards/{dashboard_id}/
 func (c *Client) DeleteDashboard(ctx context.Context, DashboardID core.UUID, params DeleteDashboardParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteDashboardWithResponse(ctx, DashboardID, &genParams)
+	resp, err := c.gen.DeleteDashboard(ctx, DashboardID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListDashboardTemplates List Dashboard Templates
@@ -194,22 +194,22 @@ func (c *Client) DeleteDashboard(ctx context.Context, DashboardID core.UUID, par
 // GET /v2/observability/dashboard-templates/
 func (c *Client) ListDashboardTemplates(ctx context.Context, params ListDashboardTemplatesParams) (*PagedDashboardTemplateBaseSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListDashboardTemplatesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListDashboardTemplates(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedDashboardTemplateBaseSchema](resp, 200)
 }
 
 // GetDashboardTemplate Get Dashboard Template
 //
 // GET /v2/observability/dashboard-templates/{dashboard_template_id}/
 func (c *Client) GetDashboardTemplate(ctx context.Context, DashboardTemplateID core.UUID) (*DashboardTemplateSchema, error) {
-	resp, err := c.gen.GetDashboardTemplateWithResponse(ctx, DashboardTemplateID)
+	resp, err := c.gen.GetDashboardTemplate(ctx, DashboardTemplateID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[DashboardTemplateSchema](resp, 200)
 }
 
 // ListMetricRuleGroups List Metric Rule Groups
@@ -217,11 +217,11 @@ func (c *Client) GetDashboardTemplate(ctx context.Context, DashboardTemplateID c
 // GET /v2/observability/metric-rule-groups/
 func (c *Client) ListMetricRuleGroups(ctx context.Context, params ListMetricRuleGroupsParams) (*PagedMetricRuleGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListMetricRuleGroupsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListMetricRuleGroups(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedMetricRuleGroupSchema](resp, 200)
 }
 
 // CreateMetricRuleGroup Create Metric Rule Group
@@ -229,11 +229,11 @@ func (c *Client) ListMetricRuleGroups(ctx context.Context, params ListMetricRule
 // POST /v2/observability/metric-rule-groups/
 func (c *Client) CreateMetricRuleGroup(ctx context.Context, params CreateMetricRuleGroupParams, body MetricRuleGroupCreateSchema) (*MetricRuleGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateMetricRuleGroupWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateMetricRuleGroup(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[MetricRuleGroupSchema](resp, 201)
 }
 
 // GetMetricRuleGroup Get Metric Rule Group
@@ -241,11 +241,11 @@ func (c *Client) CreateMetricRuleGroup(ctx context.Context, params CreateMetricR
 // GET /v2/observability/metric-rule-groups/{metric_rule_group_id}/
 func (c *Client) GetMetricRuleGroup(ctx context.Context, MetricRuleGroupID core.UUID, params GetMetricRuleGroupParams) (*MetricRuleGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetMetricRuleGroupWithResponse(ctx, MetricRuleGroupID, &genParams)
+	resp, err := c.gen.GetMetricRuleGroup(ctx, MetricRuleGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MetricRuleGroupSchema](resp, 200)
 }
 
 // UpdateMetricRuleGroup Update Metric Rule Group
@@ -253,11 +253,11 @@ func (c *Client) GetMetricRuleGroup(ctx context.Context, MetricRuleGroupID core.
 // PUT /v2/observability/metric-rule-groups/{metric_rule_group_id}/
 func (c *Client) UpdateMetricRuleGroup(ctx context.Context, MetricRuleGroupID core.UUID, params UpdateMetricRuleGroupParams, body MetricRuleGroupUpdateSchema) (*MetricRuleGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateMetricRuleGroupWithResponse(ctx, MetricRuleGroupID, &genParams, body)
+	resp, err := c.gen.UpdateMetricRuleGroup(ctx, MetricRuleGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MetricRuleGroupSchema](resp, 200)
 }
 
 // DeleteMetricRuleGroup Delete Metric Rule Group
@@ -265,11 +265,11 @@ func (c *Client) UpdateMetricRuleGroup(ctx context.Context, MetricRuleGroupID co
 // DELETE /v2/observability/metric-rule-groups/{metric_rule_group_id}/
 func (c *Client) DeleteMetricRuleGroup(ctx context.Context, MetricRuleGroupID core.UUID, params DeleteMetricRuleGroupParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteMetricRuleGroupWithResponse(ctx, MetricRuleGroupID, &genParams)
+	resp, err := c.gen.DeleteMetricRuleGroup(ctx, MetricRuleGroupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListMetricRules List Metric Rules
@@ -277,11 +277,11 @@ func (c *Client) DeleteMetricRuleGroup(ctx context.Context, MetricRuleGroupID co
 // GET /v2/observability/metric-rules/
 func (c *Client) ListMetricRules(ctx context.Context, params ListMetricRulesParams) (*PagedMetricRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListMetricRulesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListMetricRules(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedMetricRuleSchema](resp, 200)
 }
 
 // CreateMetricRule Create Metric Rule
@@ -289,11 +289,11 @@ func (c *Client) ListMetricRules(ctx context.Context, params ListMetricRulesPara
 // POST /v2/observability/metric-rules/
 func (c *Client) CreateMetricRule(ctx context.Context, params CreateMetricRuleParams, body MetricRuleCreateSchema) (*MetricRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateMetricRuleWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateMetricRule(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[MetricRuleSchema](resp, 201)
 }
 
 // GetMetricRule Get Metric Rule
@@ -301,11 +301,11 @@ func (c *Client) CreateMetricRule(ctx context.Context, params CreateMetricRulePa
 // GET /v2/observability/metric-rules/{metric_rule_id}/
 func (c *Client) GetMetricRule(ctx context.Context, MetricRuleID core.UUID, params GetMetricRuleParams) (*MetricRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetMetricRuleWithResponse(ctx, MetricRuleID, &genParams)
+	resp, err := c.gen.GetMetricRule(ctx, MetricRuleID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MetricRuleSchema](resp, 200)
 }
 
 // UpdateMetricRule Update Metric Rule
@@ -313,11 +313,11 @@ func (c *Client) GetMetricRule(ctx context.Context, MetricRuleID core.UUID, para
 // PUT /v2/observability/metric-rules/{metric_rule_id}/
 func (c *Client) UpdateMetricRule(ctx context.Context, MetricRuleID core.UUID, params UpdateMetricRuleParams, body MetricRuleUpdateSchema) (*MetricRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateMetricRuleWithResponse(ctx, MetricRuleID, &genParams, body)
+	resp, err := c.gen.UpdateMetricRule(ctx, MetricRuleID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MetricRuleSchema](resp, 200)
 }
 
 // DeleteMetricRule Delete Metric Rule
@@ -325,11 +325,11 @@ func (c *Client) UpdateMetricRule(ctx context.Context, MetricRuleID core.UUID, p
 // DELETE /v2/observability/metric-rules/{metric_rule_id}/
 func (c *Client) DeleteMetricRule(ctx context.Context, MetricRuleID core.UUID, params DeleteMetricRuleParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteMetricRuleWithResponse(ctx, MetricRuleID, &genParams)
+	resp, err := c.gen.DeleteMetricRule(ctx, MetricRuleID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListMetricRuleGroupReceivers List Metric Rule Group Receivers
@@ -337,11 +337,11 @@ func (c *Client) DeleteMetricRule(ctx context.Context, MetricRuleID core.UUID, p
 // GET /v2/observability/metric-rule-group-receivers/
 func (c *Client) ListMetricRuleGroupReceivers(ctx context.Context, params ListMetricRuleGroupReceiversParams) (*PagedMetricRuleGroupReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListMetricRuleGroupReceiversWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListMetricRuleGroupReceivers(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedMetricRuleGroupReceiverSchema](resp, 200)
 }
 
 // CreateMetricRuleGroupReceiver Create Metric Rule Group Receiver
@@ -349,11 +349,11 @@ func (c *Client) ListMetricRuleGroupReceivers(ctx context.Context, params ListMe
 // POST /v2/observability/metric-rule-group-receivers/
 func (c *Client) CreateMetricRuleGroupReceiver(ctx context.Context, params CreateMetricRuleGroupReceiverParams, body MetricRuleGroupReceiverCreateSchema) (*MetricRuleGroupReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateMetricRuleGroupReceiverWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateMetricRuleGroupReceiver(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[MetricRuleGroupReceiverSchema](resp, 201)
 }
 
 // GetMetricRuleGroupReceiver Get Metric Rule Group Receiver
@@ -361,11 +361,11 @@ func (c *Client) CreateMetricRuleGroupReceiver(ctx context.Context, params Creat
 // GET /v2/observability/metric-rule-group-receivers/{metric_rule_group_receiver_id}/
 func (c *Client) GetMetricRuleGroupReceiver(ctx context.Context, MetricRuleGroupReceiverID core.UUID, params GetMetricRuleGroupReceiverParams) (*MetricRuleGroupReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetMetricRuleGroupReceiverWithResponse(ctx, MetricRuleGroupReceiverID, &genParams)
+	resp, err := c.gen.GetMetricRuleGroupReceiver(ctx, MetricRuleGroupReceiverID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MetricRuleGroupReceiverSchema](resp, 200)
 }
 
 // UpdateMetricRuleGroupReceiver Update Metric Rule Group Receiver
@@ -373,11 +373,11 @@ func (c *Client) GetMetricRuleGroupReceiver(ctx context.Context, MetricRuleGroup
 // PUT /v2/observability/metric-rule-group-receivers/{metric_rule_group_receiver_id}/
 func (c *Client) UpdateMetricRuleGroupReceiver(ctx context.Context, MetricRuleGroupReceiverID core.UUID, params UpdateMetricRuleGroupReceiverParams, body MetricRuleGroupReceiverUpdateSchema) (*MetricRuleGroupReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateMetricRuleGroupReceiverWithResponse(ctx, MetricRuleGroupReceiverID, &genParams, body)
+	resp, err := c.gen.UpdateMetricRuleGroupReceiver(ctx, MetricRuleGroupReceiverID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MetricRuleGroupReceiverSchema](resp, 200)
 }
 
 // DeleteMetricRuleGroupReceiver Delete Metric Rule Group Receiver
@@ -385,11 +385,11 @@ func (c *Client) UpdateMetricRuleGroupReceiver(ctx context.Context, MetricRuleGr
 // DELETE /v2/observability/metric-rule-group-receivers/{metric_rule_group_receiver_id}/
 func (c *Client) DeleteMetricRuleGroupReceiver(ctx context.Context, MetricRuleGroupReceiverID core.UUID, params DeleteMetricRuleGroupReceiverParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteMetricRuleGroupReceiverWithResponse(ctx, MetricRuleGroupReceiverID, &genParams)
+	resp, err := c.gen.DeleteMetricRuleGroupReceiver(ctx, MetricRuleGroupReceiverID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListMetricRuleTemplates List Metric Rule Templates
@@ -397,22 +397,22 @@ func (c *Client) DeleteMetricRuleGroupReceiver(ctx context.Context, MetricRuleGr
 // GET /v2/observability/metric-rule-templates/
 func (c *Client) ListMetricRuleTemplates(ctx context.Context, params ListMetricRuleTemplatesParams) (*PagedMetricRuleTemplateSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListMetricRuleTemplatesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListMetricRuleTemplates(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedMetricRuleTemplateSchema](resp, 200)
 }
 
 // GetMetricRuleTemplate Get Metric Rule Template
 //
 // GET /v2/observability/metric-rule-templates/{metric_rule_template_id}/
 func (c *Client) GetMetricRuleTemplate(ctx context.Context, MetricRuleTemplateID core.UUID) (*MetricRuleTemplateSchema, error) {
-	resp, err := c.gen.GetMetricRuleTemplateWithResponse(ctx, MetricRuleTemplateID)
+	resp, err := c.gen.GetMetricRuleTemplate(ctx, MetricRuleTemplateID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MetricRuleTemplateSchema](resp, 200)
 }
 
 // ListIncidents List Incidents
@@ -420,11 +420,11 @@ func (c *Client) GetMetricRuleTemplate(ctx context.Context, MetricRuleTemplateID
 // GET /v2/observability/incidents/
 func (c *Client) ListIncidents(ctx context.Context, params ListIncidentsParams) (*PaginatedIncidentSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListIncidentsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListIncidents(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PaginatedIncidentSchema](resp, 200)
 }
 
 // ListLogStores List Log Stores
@@ -432,11 +432,11 @@ func (c *Client) ListIncidents(ctx context.Context, params ListIncidentsParams) 
 // GET /v2/observability/log-stores/
 func (c *Client) ListLogStores(ctx context.Context, params ListLogStoresParams) (*PagedLogStoreSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListLogStoresWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListLogStores(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedLogStoreSchema](resp, 200)
 }
 
 // CreateLogStore Create Log Store
@@ -444,11 +444,11 @@ func (c *Client) ListLogStores(ctx context.Context, params ListLogStoresParams) 
 // POST /v2/observability/log-stores/
 func (c *Client) CreateLogStore(ctx context.Context, params CreateLogStoreParams, body LogStoreCreateSchema) (*LogStoreSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateLogStoreWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateLogStore(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[LogStoreSchema](resp, 201)
 }
 
 // GetLogStore Get Log Store
@@ -456,11 +456,11 @@ func (c *Client) CreateLogStore(ctx context.Context, params CreateLogStoreParams
 // GET /v2/observability/log-stores/{log_store_id}/
 func (c *Client) GetLogStore(ctx context.Context, LogStoreID core.UUID, params GetLogStoreParams) (*LogStoreSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetLogStoreWithResponse(ctx, LogStoreID, &genParams)
+	resp, err := c.gen.GetLogStore(ctx, LogStoreID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogStoreSchema](resp, 200)
 }
 
 // UpdateLogStore Update Log Store
@@ -468,11 +468,11 @@ func (c *Client) GetLogStore(ctx context.Context, LogStoreID core.UUID, params G
 // PUT /v2/observability/log-stores/{log_store_id}/
 func (c *Client) UpdateLogStore(ctx context.Context, LogStoreID core.UUID, params UpdateLogStoreParams, body LogStoreUpdateSchema) (*LogStoreSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateLogStoreWithResponse(ctx, LogStoreID, &genParams, body)
+	resp, err := c.gen.UpdateLogStore(ctx, LogStoreID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogStoreSchema](resp, 200)
 }
 
 // DeleteLogStore Delete Log Store
@@ -480,11 +480,11 @@ func (c *Client) UpdateLogStore(ctx context.Context, LogStoreID core.UUID, param
 // DELETE /v2/observability/log-stores/{log_store_id}/
 func (c *Client) DeleteLogStore(ctx context.Context, LogStoreID core.UUID, params DeleteLogStoreParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteLogStoreWithResponse(ctx, LogStoreID, &genParams)
+	resp, err := c.gen.DeleteLogStore(ctx, LogStoreID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListLogRuleGroups List Log Rule Groups
@@ -492,11 +492,11 @@ func (c *Client) DeleteLogStore(ctx context.Context, LogStoreID core.UUID, param
 // GET /v2/observability/log-rule-groups/
 func (c *Client) ListLogRuleGroups(ctx context.Context, params ListLogRuleGroupsParams) (*PagedLogRuleGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListLogRuleGroupsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListLogRuleGroups(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedLogRuleGroupSchema](resp, 200)
 }
 
 // CreateLogRuleGroup Create Log Rule Group
@@ -504,11 +504,11 @@ func (c *Client) ListLogRuleGroups(ctx context.Context, params ListLogRuleGroups
 // POST /v2/observability/log-rule-groups/
 func (c *Client) CreateLogRuleGroup(ctx context.Context, params CreateLogRuleGroupParams, body LogRuleGroupCreateSchema) (*LogRuleGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateLogRuleGroupWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateLogRuleGroup(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[LogRuleGroupSchema](resp, 201)
 }
 
 // GetLogRuleGroup Get Log Rule Group
@@ -516,11 +516,11 @@ func (c *Client) CreateLogRuleGroup(ctx context.Context, params CreateLogRuleGro
 // GET /v2/observability/log-rule-groups/{log_rule_group_id}/
 func (c *Client) GetLogRuleGroup(ctx context.Context, LogRuleGroupID core.UUID, params GetLogRuleGroupParams) (*LogRuleGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetLogRuleGroupWithResponse(ctx, LogRuleGroupID, &genParams)
+	resp, err := c.gen.GetLogRuleGroup(ctx, LogRuleGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogRuleGroupSchema](resp, 200)
 }
 
 // UpdateLogRuleGroup Update Log Rule Group
@@ -528,11 +528,11 @@ func (c *Client) GetLogRuleGroup(ctx context.Context, LogRuleGroupID core.UUID, 
 // PUT /v2/observability/log-rule-groups/{log_rule_group_id}/
 func (c *Client) UpdateLogRuleGroup(ctx context.Context, LogRuleGroupID core.UUID, params UpdateLogRuleGroupParams, body LogRuleGroupUpdateSchema) (*LogRuleGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateLogRuleGroupWithResponse(ctx, LogRuleGroupID, &genParams, body)
+	resp, err := c.gen.UpdateLogRuleGroup(ctx, LogRuleGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogRuleGroupSchema](resp, 200)
 }
 
 // DeleteLogRuleGroup Delete Log Rule Group
@@ -540,11 +540,11 @@ func (c *Client) UpdateLogRuleGroup(ctx context.Context, LogRuleGroupID core.UUI
 // DELETE /v2/observability/log-rule-groups/{log_rule_group_id}/
 func (c *Client) DeleteLogRuleGroup(ctx context.Context, LogRuleGroupID core.UUID, params DeleteLogRuleGroupParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteLogRuleGroupWithResponse(ctx, LogRuleGroupID, &genParams)
+	resp, err := c.gen.DeleteLogRuleGroup(ctx, LogRuleGroupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListLogRules List Log Rules
@@ -552,11 +552,11 @@ func (c *Client) DeleteLogRuleGroup(ctx context.Context, LogRuleGroupID core.UUI
 // GET /v2/observability/log-rules/
 func (c *Client) ListLogRules(ctx context.Context, params ListLogRulesParams) (*PagedLogRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListLogRulesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListLogRules(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedLogRuleSchema](resp, 200)
 }
 
 // CreateLogRule Create Log Rule
@@ -564,11 +564,11 @@ func (c *Client) ListLogRules(ctx context.Context, params ListLogRulesParams) (*
 // POST /v2/observability/log-rules/
 func (c *Client) CreateLogRule(ctx context.Context, params CreateLogRuleParams, body LogRuleCreateSchema) (*LogRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateLogRuleWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateLogRule(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[LogRuleSchema](resp, 201)
 }
 
 // GetLogRule Get Log Rule
@@ -576,11 +576,11 @@ func (c *Client) CreateLogRule(ctx context.Context, params CreateLogRuleParams, 
 // GET /v2/observability/log-rules/{log_rule_id}/
 func (c *Client) GetLogRule(ctx context.Context, LogRuleID core.UUID, params GetLogRuleParams) (*LogRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetLogRuleWithResponse(ctx, LogRuleID, &genParams)
+	resp, err := c.gen.GetLogRule(ctx, LogRuleID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogRuleSchema](resp, 200)
 }
 
 // UpdateLogRule Update Log Rule
@@ -588,11 +588,11 @@ func (c *Client) GetLogRule(ctx context.Context, LogRuleID core.UUID, params Get
 // PUT /v2/observability/log-rules/{log_rule_id}/
 func (c *Client) UpdateLogRule(ctx context.Context, LogRuleID core.UUID, params UpdateLogRuleParams, body LogRuleUpdateSchema) (*LogRuleSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateLogRuleWithResponse(ctx, LogRuleID, &genParams, body)
+	resp, err := c.gen.UpdateLogRule(ctx, LogRuleID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogRuleSchema](resp, 200)
 }
 
 // DeleteLogRule Delete Log Rule
@@ -600,11 +600,11 @@ func (c *Client) UpdateLogRule(ctx context.Context, LogRuleID core.UUID, params 
 // DELETE /v2/observability/log-rules/{log_rule_id}/
 func (c *Client) DeleteLogRule(ctx context.Context, LogRuleID core.UUID, params DeleteLogRuleParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteLogRuleWithResponse(ctx, LogRuleID, &genParams)
+	resp, err := c.gen.DeleteLogRule(ctx, LogRuleID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListLogRuleGroupReceivers List Log Rule Group Receivers
@@ -612,11 +612,11 @@ func (c *Client) DeleteLogRule(ctx context.Context, LogRuleID core.UUID, params 
 // GET /v2/observability/log-rule-group-receivers/
 func (c *Client) ListLogRuleGroupReceivers(ctx context.Context, params ListLogRuleGroupReceiversParams) (*PagedLogRuleGroupReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListLogRuleGroupReceiversWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListLogRuleGroupReceivers(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedLogRuleGroupReceiverSchema](resp, 200)
 }
 
 // CreateLogRuleGroupReceiver Create Log Rule Group Receiver
@@ -624,11 +624,11 @@ func (c *Client) ListLogRuleGroupReceivers(ctx context.Context, params ListLogRu
 // POST /v2/observability/log-rule-group-receivers/
 func (c *Client) CreateLogRuleGroupReceiver(ctx context.Context, params CreateLogRuleGroupReceiverParams, body LogRuleGroupReceiverCreateSchema) (*LogRuleGroupReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateLogRuleGroupReceiverWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateLogRuleGroupReceiver(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[LogRuleGroupReceiverSchema](resp, 201)
 }
 
 // GetLogRuleGroupReceiver Get Log Rule Group Receiver
@@ -636,11 +636,11 @@ func (c *Client) CreateLogRuleGroupReceiver(ctx context.Context, params CreateLo
 // GET /v2/observability/log-rule-group-receivers/{log_rule_group_receiver_id}/
 func (c *Client) GetLogRuleGroupReceiver(ctx context.Context, LogRuleGroupReceiverID core.UUID, params GetLogRuleGroupReceiverParams) (*LogRuleGroupReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetLogRuleGroupReceiverWithResponse(ctx, LogRuleGroupReceiverID, &genParams)
+	resp, err := c.gen.GetLogRuleGroupReceiver(ctx, LogRuleGroupReceiverID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogRuleGroupReceiverSchema](resp, 200)
 }
 
 // UpdateLogRuleGroupReceiver Update Log Rule Group Receiver
@@ -648,11 +648,11 @@ func (c *Client) GetLogRuleGroupReceiver(ctx context.Context, LogRuleGroupReceiv
 // PUT /v2/observability/log-rule-group-receivers/{log_rule_group_receiver_id}/
 func (c *Client) UpdateLogRuleGroupReceiver(ctx context.Context, LogRuleGroupReceiverID core.UUID, params UpdateLogRuleGroupReceiverParams, body LogRuleGroupReceiverUpdateSchema) (*LogRuleGroupReceiverSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateLogRuleGroupReceiverWithResponse(ctx, LogRuleGroupReceiverID, &genParams, body)
+	resp, err := c.gen.UpdateLogRuleGroupReceiver(ctx, LogRuleGroupReceiverID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogRuleGroupReceiverSchema](resp, 200)
 }
 
 // DeleteLogRuleGroupReceiver Delete Log Rule Group Receiver
@@ -660,11 +660,11 @@ func (c *Client) UpdateLogRuleGroupReceiver(ctx context.Context, LogRuleGroupRec
 // DELETE /v2/observability/log-rule-group-receivers/{log_rule_group_receiver_id}/
 func (c *Client) DeleteLogRuleGroupReceiver(ctx context.Context, LogRuleGroupReceiverID core.UUID, params DeleteLogRuleGroupReceiverParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteLogRuleGroupReceiverWithResponse(ctx, LogRuleGroupReceiverID, &genParams)
+	resp, err := c.gen.DeleteLogRuleGroupReceiver(ctx, LogRuleGroupReceiverID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListLogRuleTemplates List Log Rule Templates
@@ -672,22 +672,22 @@ func (c *Client) DeleteLogRuleGroupReceiver(ctx context.Context, LogRuleGroupRec
 // GET /v2/observability/log-rule-templates/
 func (c *Client) ListLogRuleTemplates(ctx context.Context, params ListLogRuleTemplatesParams) (*PagedLogRuleTemplateSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListLogRuleTemplatesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListLogRuleTemplates(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedLogRuleTemplateSchema](resp, 200)
 }
 
 // GetLogRuleTemplate Get Log Rule Template
 //
 // GET /v2/observability/log-rule-templates/{log_rule_template_id}/
 func (c *Client) GetLogRuleTemplate(ctx context.Context, LogRuleTemplateID core.UUID) (*LogRuleTemplateSchema, error) {
-	resp, err := c.gen.GetLogRuleTemplateWithResponse(ctx, LogRuleTemplateID)
+	resp, err := c.gen.GetLogRuleTemplate(ctx, LogRuleTemplateID)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogRuleTemplateSchema](resp, 200)
 }
 
 // ListLogDashboards List Log Dashboards
@@ -695,11 +695,11 @@ func (c *Client) GetLogRuleTemplate(ctx context.Context, LogRuleTemplateID core.
 // GET /v2/observability/log-dashboards/
 func (c *Client) ListLogDashboards(ctx context.Context, params ListLogDashboardsParams) (*PagedLogDashboardBaseSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListLogDashboardsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListLogDashboards(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedLogDashboardBaseSchema](resp, 200)
 }
 
 // CreateLogDashboard Create Log Dashboard
@@ -707,11 +707,11 @@ func (c *Client) ListLogDashboards(ctx context.Context, params ListLogDashboards
 // POST /v2/observability/log-dashboards/
 func (c *Client) CreateLogDashboard(ctx context.Context, params CreateLogDashboardParams, body LogDashboardCreateSchema) (*LogDashboardDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateLogDashboardWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateLogDashboard(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[LogDashboardDetailSchema](resp, 201)
 }
 
 // GetLogDashboard Get Log Dashboard
@@ -719,11 +719,11 @@ func (c *Client) CreateLogDashboard(ctx context.Context, params CreateLogDashboa
 // GET /v2/observability/log-dashboards/{dashboard_id}/
 func (c *Client) GetLogDashboard(ctx context.Context, DashboardID core.UUID, params GetLogDashboardParams) (*LogDashboardDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetLogDashboardWithResponse(ctx, DashboardID, &genParams)
+	resp, err := c.gen.GetLogDashboard(ctx, DashboardID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogDashboardDetailSchema](resp, 200)
 }
 
 // UpdateLogDashboard Update Log Dashboard
@@ -731,11 +731,11 @@ func (c *Client) GetLogDashboard(ctx context.Context, DashboardID core.UUID, par
 // PATCH /v2/observability/log-dashboards/{dashboard_id}/
 func (c *Client) UpdateLogDashboard(ctx context.Context, DashboardID core.UUID, params UpdateLogDashboardParams, body LogDashboardPartialUpdateSchema) (*LogDashboardDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateLogDashboardWithResponse(ctx, DashboardID, &genParams, body)
+	resp, err := c.gen.UpdateLogDashboard(ctx, DashboardID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[LogDashboardDetailSchema](resp, 200)
 }
 
 // DeleteLogDashboard Delete Log Dashboard
@@ -743,11 +743,11 @@ func (c *Client) UpdateLogDashboard(ctx context.Context, DashboardID core.UUID, 
 // DELETE /v2/observability/log-dashboards/{dashboard_id}/
 func (c *Client) DeleteLogDashboard(ctx context.Context, DashboardID core.UUID, params DeleteLogDashboardParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteLogDashboardWithResponse(ctx, DashboardID, &genParams)
+	resp, err := c.gen.DeleteLogDashboard(ctx, DashboardID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListReceiversIter returns an iterator over all ReceiverSchema pages.

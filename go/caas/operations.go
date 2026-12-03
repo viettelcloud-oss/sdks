@@ -14,11 +14,11 @@ import (
 // GET /v2/caas/flavors/
 func (c *Client) ListFlavors(ctx context.Context, params ListFlavorsParams) (*PagedCaaSFlavorSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListFlavorsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListFlavors(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedCaaSFlavorSchema](resp, 200)
 }
 
 // ListContainerGroups List Container Groups
@@ -26,11 +26,11 @@ func (c *Client) ListFlavors(ctx context.Context, params ListFlavorsParams) (*Pa
 // GET /v2/caas/container-groups/
 func (c *Client) ListContainerGroups(ctx context.Context, params ListContainerGroupsParams) (*PagedContainerGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListContainerGroupsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListContainerGroups(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedContainerGroupSchema](resp, 200)
 }
 
 // CreateContainerGroup Create Container Group
@@ -38,11 +38,11 @@ func (c *Client) ListContainerGroups(ctx context.Context, params ListContainerGr
 // POST /v2/caas/container-groups/
 func (c *Client) CreateContainerGroup(ctx context.Context, params CreateContainerGroupParams, body ContainerGroupCreateSchema) (*ContainerGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateContainerGroupWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateContainerGroup(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ContainerGroupSchema](resp, 201)
 }
 
 // GetContainerGroup Get Container Group
@@ -50,11 +50,11 @@ func (c *Client) CreateContainerGroup(ctx context.Context, params CreateContaine
 // GET /v2/caas/container-groups/{container_group_id}/
 func (c *Client) GetContainerGroup(ctx context.Context, ContainerGroupID core.UUID, params GetContainerGroupParams) (*ContainerGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetContainerGroupWithResponse(ctx, ContainerGroupID, &genParams)
+	resp, err := c.gen.GetContainerGroup(ctx, ContainerGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerGroupSchema](resp, 200)
 }
 
 // UpdateContainerGroup Update Container Group
@@ -62,11 +62,11 @@ func (c *Client) GetContainerGroup(ctx context.Context, ContainerGroupID core.UU
 // PUT /v2/caas/container-groups/{container_group_id}/
 func (c *Client) UpdateContainerGroup(ctx context.Context, ContainerGroupID core.UUID, params UpdateContainerGroupParams, body ContainerGroupUpdateSchema) (*ContainerGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateContainerGroupWithResponse(ctx, ContainerGroupID, &genParams, body)
+	resp, err := c.gen.UpdateContainerGroup(ctx, ContainerGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerGroupSchema](resp, 200)
 }
 
 // DeleteContainerGroup Delete Container Group
@@ -74,22 +74,22 @@ func (c *Client) UpdateContainerGroup(ctx context.Context, ContainerGroupID core
 // DELETE /v2/caas/container-groups/{container_group_id}/
 func (c *Client) DeleteContainerGroup(ctx context.Context, ContainerGroupID core.UUID, params DeleteContainerGroupParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteContainerGroupWithResponse(ctx, ContainerGroupID, &genParams)
+	resp, err := c.gen.DeleteContainerGroup(ctx, ContainerGroupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // GetContainerGroupMetricsSchema Get Container Group Metrics Schema
 //
 // GET /v2/caas/container-groups/metrics-schema/
 func (c *Client) GetContainerGroupMetricsSchema(ctx context.Context) (*MetricSchema, error) {
-	resp, err := c.gen.GetContainerGroupMetricsSchemaWithResponse(ctx)
+	resp, err := c.gen.GetContainerGroupMetricsSchema(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MetricSchema](resp, 200)
 }
 
 // GetContainerGroupMetrics Get Container Group Metrics
@@ -97,11 +97,11 @@ func (c *Client) GetContainerGroupMetricsSchema(ctx context.Context) (*MetricSch
 // GET /v2/caas/container-groups/{container_group_id}/metrics/
 func (c *Client) GetContainerGroupMetrics(ctx context.Context, ContainerGroupID core.UUID, params GetContainerGroupMetricsParams) (*PagedMetricResultSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetContainerGroupMetricsWithResponse(ctx, ContainerGroupID, &genParams)
+	resp, err := c.gen.GetContainerGroupMetrics(ctx, ContainerGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedMetricResultSchema](resp, 200)
 }
 
 // RollOutContainerGroup Roll Out Container Group
@@ -109,11 +109,11 @@ func (c *Client) GetContainerGroupMetrics(ctx context.Context, ContainerGroupID 
 // POST /v2/caas/container-groups/{container_group_id}/rollout/
 func (c *Client) RollOutContainerGroup(ctx context.Context, ContainerGroupID core.UUID, params RollOutContainerGroupParams, body ContainerGroupRolloutSchema) (*ContainerGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.RollOutContainerGroupWithResponse(ctx, ContainerGroupID, &genParams, body)
+	resp, err := c.gen.RollOutContainerGroup(ctx, ContainerGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerGroupSchema](resp, 200)
 }
 
 // ListContainerGroupRevisions List Container Group Revisions
@@ -121,11 +121,11 @@ func (c *Client) RollOutContainerGroup(ctx context.Context, ContainerGroupID cor
 // GET /v2/caas/container-groups/{container_group_id}/revisions/
 func (c *Client) ListContainerGroupRevisions(ctx context.Context, ContainerGroupID core.UUID, params ListContainerGroupRevisionsParams) (*PagedContainerGroupRevisionSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListContainerGroupRevisionsWithResponse(ctx, ContainerGroupID, &genParams)
+	resp, err := c.gen.ListContainerGroupRevisions(ctx, ContainerGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedContainerGroupRevisionSchema](resp, 200)
 }
 
 // GetContainerGroupRevision Get Container Group Revision
@@ -133,11 +133,11 @@ func (c *Client) ListContainerGroupRevisions(ctx context.Context, ContainerGroup
 // GET /v2/caas/container-groups/{container_group_id}/revisions/{revision_id}/
 func (c *Client) GetContainerGroupRevision(ctx context.Context, ContainerGroupID core.UUID, RevisionID core.UUID, params GetContainerGroupRevisionParams) (*ContainerGroupRevisionDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetContainerGroupRevisionWithResponse(ctx, ContainerGroupID, RevisionID, &genParams)
+	resp, err := c.gen.GetContainerGroupRevision(ctx, ContainerGroupID, RevisionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerGroupRevisionDetailSchema](resp, 200)
 }
 
 // ListRunningInstances List Running Instances
@@ -145,11 +145,11 @@ func (c *Client) GetContainerGroupRevision(ctx context.Context, ContainerGroupID
 // GET /v2/caas/container-groups/{container_group_id}/running-instances/
 func (c *Client) ListRunningInstances(ctx context.Context, ContainerGroupID core.UUID, params ListRunningInstancesParams) (*RunningInstanceListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListRunningInstancesWithResponse(ctx, ContainerGroupID, &genParams)
+	resp, err := c.gen.ListRunningInstances(ctx, ContainerGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RunningInstanceListSchema](resp, 200)
 }
 
 // ListRevisionRunningInstances List Revision Running Instances
@@ -157,11 +157,11 @@ func (c *Client) ListRunningInstances(ctx context.Context, ContainerGroupID core
 // GET /v2/caas/container-groups/{container_group_id}/revisions/{revision_id}/running-instances/
 func (c *Client) ListRevisionRunningInstances(ctx context.Context, ContainerGroupID core.UUID, RevisionID core.UUID, params ListRevisionRunningInstancesParams) (*RunningInstanceListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListRevisionRunningInstancesWithResponse(ctx, ContainerGroupID, RevisionID, &genParams)
+	resp, err := c.gen.ListRevisionRunningInstances(ctx, ContainerGroupID, RevisionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RunningInstanceListSchema](resp, 200)
 }
 
 // GetContainerLogs Get Container Logs
@@ -169,11 +169,11 @@ func (c *Client) ListRevisionRunningInstances(ctx context.Context, ContainerGrou
 // GET /v2/caas/container-groups/{container_group_id}/running-instances/{running_instance_id}/containers/{container_name}/logs/
 func (c *Client) GetContainerLogs(ctx context.Context, ContainerGroupID core.UUID, RunningInstanceID string, ContainerName string, params GetContainerLogsParams) (*ContainerLogSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetContainerLogsWithResponse(ctx, ContainerGroupID, RunningInstanceID, ContainerName, &genParams)
+	resp, err := c.gen.GetContainerLogs(ctx, ContainerGroupID, RunningInstanceID, ContainerName, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerLogSchema](resp, 200)
 }
 
 // ListContainerGroupsIter returns an iterator over all ContainerGroupSchema pages.

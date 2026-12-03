@@ -658,7 +658,7 @@ type DBInstanceCreateSchema struct {
 	Name               string                                     `json:"name"`
 	RegionId           core.UUID                                  `json:"region_id"`
 	Restore            nullable.Nullable[DBInstanceRestoreSchema] `json:"restore,omitempty"`
-	RootPassword       *string                                    `json:"root_password,omitempty"`
+	RootPassword       string                                     `json:"root_password"`
 	Solution           Solution                                   `json:"solution"`
 	SubnetId           core.UUID                                  `json:"subnet_id"`
 	VolumeTypeId       core.UUID                                  `json:"volume_type_id"`
@@ -1250,7 +1250,7 @@ type PrivilegeMessageSchema struct {
 type PrivilegeUserCreateSchema struct {
 	Databases *[]NestedUserDbCreateSchema `json:"databases,omitempty"`
 	Host      *string                     `json:"host,omitempty"`
-	Password  *string                     `json:"password,omitempty"`
+	Password  string                      `json:"password"`
 	Privilege *UserPrivilege              `json:"privilege,omitempty"`
 	UserName  string                      `json:"user_name"`
 }
@@ -1314,7 +1314,7 @@ type UpdateAutoIncreaseVolumeSizeConfigSchema struct {
 
 // UpdateRootPasswordSchema defines model for UpdateRootPasswordSchema.
 type UpdateRootPasswordSchema struct {
-	NewRootPassword *string `json:"new_root_password,omitempty"`
+	NewRootPassword string `json:"new_root_password"`
 }
 
 // UpgradeMinorVersionSchema defines model for UpgradeMinorVersionSchema.

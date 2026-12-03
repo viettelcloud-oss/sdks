@@ -4,6 +4,7 @@ package baremetal
 
 import gen "github.com/viettelcloud-oss/sdks/go/baremetal/internal/gen"
 
+type AddSuperClusterBaremetalParams = gen.AddSuperClusterBaremetalParams
 type AuthenticationError = gen.AuthenticationError
 type BaremetalElasticIPSchema = gen.BaremetalElasticIPSchema
 type BaremetalFlavorFamily = gen.BaremetalFlavorFamily
@@ -41,6 +42,8 @@ type PagedBaremetalInstanceSchema = gen.PagedBaremetalInstanceSchema
 type PagedSuperClusterSchema = gen.PagedSuperClusterSchema
 type PermissionDenied = gen.PermissionDenied
 type ProviderError = gen.ProviderError
+type RemoveSuperClusterBaremetalParams = gen.RemoveSuperClusterBaremetalParams
+type SuperClusterBaremetalCreateSchema = gen.SuperClusterBaremetalCreateSchema
 type SuperClusterCreateSchema = gen.SuperClusterCreateSchema
 type SuperClusterDetailSchema = gen.SuperClusterDetailSchema
 type SuperClusterPartialUpdateSchema = gen.SuperClusterPartialUpdateSchema

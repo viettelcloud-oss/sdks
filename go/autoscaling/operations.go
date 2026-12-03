@@ -14,11 +14,11 @@ import (
 // GET /v2/autoscaling/scaling-groups/
 func (c *Client) ListScalingGroups(ctx context.Context, params ListScalingGroupsParams) (*PagedScalingGroupSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListScalingGroupsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListScalingGroups(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedScalingGroupSchema](resp, 200)
 }
 
 // CreateScalingGroup Create Scaling Group
@@ -26,11 +26,11 @@ func (c *Client) ListScalingGroups(ctx context.Context, params ListScalingGroups
 // POST /v2/autoscaling/scaling-groups/
 func (c *Client) CreateScalingGroup(ctx context.Context, params CreateScalingGroupParams, body ScalingGroupCreateSchema) (*ScalingGroupDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateScalingGroupWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateScalingGroup(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ScalingGroupDetailSchema](resp, 201)
 }
 
 // GetScalingGroup Get Scaling Group
@@ -38,11 +38,11 @@ func (c *Client) CreateScalingGroup(ctx context.Context, params CreateScalingGro
 // GET /v2/autoscaling/scaling-groups/{scaling_group_id}/
 func (c *Client) GetScalingGroup(ctx context.Context, ScalingGroupID core.UUID, params GetScalingGroupParams) (*ScalingGroupDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetScalingGroupWithResponse(ctx, ScalingGroupID, &genParams)
+	resp, err := c.gen.GetScalingGroup(ctx, ScalingGroupID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ScalingGroupDetailSchema](resp, 200)
 }
 
 // UpdateScalingGroup Update Scaling Group
@@ -50,11 +50,11 @@ func (c *Client) GetScalingGroup(ctx context.Context, ScalingGroupID core.UUID, 
 // PUT /v2/autoscaling/scaling-groups/{scaling_group_id}/
 func (c *Client) UpdateScalingGroup(ctx context.Context, ScalingGroupID core.UUID, params UpdateScalingGroupParams, body ScalingGroupUpdateSchema) (*ScalingGroupDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateScalingGroupWithResponse(ctx, ScalingGroupID, &genParams, body)
+	resp, err := c.gen.UpdateScalingGroup(ctx, ScalingGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ScalingGroupDetailSchema](resp, 200)
 }
 
 // PartialUpdateScalingGroup Partial Update Scaling Group
@@ -62,11 +62,11 @@ func (c *Client) UpdateScalingGroup(ctx context.Context, ScalingGroupID core.UUI
 // PATCH /v2/autoscaling/scaling-groups/{scaling_group_id}/
 func (c *Client) PartialUpdateScalingGroup(ctx context.Context, ScalingGroupID core.UUID, params PartialUpdateScalingGroupParams, body ScalingGroupPartialUpdateSchema) (*ScalingGroupDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdateScalingGroupWithResponse(ctx, ScalingGroupID, &genParams, body)
+	resp, err := c.gen.PartialUpdateScalingGroup(ctx, ScalingGroupID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ScalingGroupDetailSchema](resp, 200)
 }
 
 // DeleteScalingGroup Delete Scaling Group
@@ -74,11 +74,11 @@ func (c *Client) PartialUpdateScalingGroup(ctx context.Context, ScalingGroupID c
 // DELETE /v2/autoscaling/scaling-groups/{scaling_group_id}/
 func (c *Client) DeleteScalingGroup(ctx context.Context, ScalingGroupID core.UUID, params DeleteScalingGroupParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteScalingGroupWithResponse(ctx, ScalingGroupID, &genParams)
+	resp, err := c.gen.DeleteScalingGroup(ctx, ScalingGroupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListScalingSchedules List Scaling Schedules
@@ -86,11 +86,11 @@ func (c *Client) DeleteScalingGroup(ctx context.Context, ScalingGroupID core.UUI
 // GET /v2/autoscaling/scaling-schedules/
 func (c *Client) ListScalingSchedules(ctx context.Context, params ListScalingSchedulesParams) (*PagedScalingScheduleSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListScalingSchedulesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListScalingSchedules(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedScalingScheduleSchema](resp, 200)
 }
 
 // CreateScalingSchedule Create Scaling Schedule
@@ -98,11 +98,11 @@ func (c *Client) ListScalingSchedules(ctx context.Context, params ListScalingSch
 // POST /v2/autoscaling/scaling-schedules/
 func (c *Client) CreateScalingSchedule(ctx context.Context, params CreateScalingScheduleParams, body ScalingScheduleCreateSchema) (*ScalingScheduleDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateScalingScheduleWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateScalingSchedule(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ScalingScheduleDetailSchema](resp, 201)
 }
 
 // GetScalingSchedule Get Scaling Schedule
@@ -110,11 +110,11 @@ func (c *Client) CreateScalingSchedule(ctx context.Context, params CreateScaling
 // GET /v2/autoscaling/scaling-schedules/{schedule_id}/
 func (c *Client) GetScalingSchedule(ctx context.Context, ScheduleID core.UUID, params GetScalingScheduleParams) (*ScalingScheduleDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetScalingScheduleWithResponse(ctx, ScheduleID, &genParams)
+	resp, err := c.gen.GetScalingSchedule(ctx, ScheduleID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ScalingScheduleDetailSchema](resp, 200)
 }
 
 // UpdateScalingSchedule Update Scaling Schedule
@@ -122,11 +122,11 @@ func (c *Client) GetScalingSchedule(ctx context.Context, ScheduleID core.UUID, p
 // PUT /v2/autoscaling/scaling-schedules/{schedule_id}/
 func (c *Client) UpdateScalingSchedule(ctx context.Context, ScheduleID core.UUID, params UpdateScalingScheduleParams, body ScalingScheduleUpdateSchema) (*ScalingScheduleDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateScalingScheduleWithResponse(ctx, ScheduleID, &genParams, body)
+	resp, err := c.gen.UpdateScalingSchedule(ctx, ScheduleID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ScalingScheduleDetailSchema](resp, 200)
 }
 
 // DeleteScalingSchedule Delete Scaling Schedule
@@ -134,11 +134,11 @@ func (c *Client) UpdateScalingSchedule(ctx context.Context, ScheduleID core.UUID
 // DELETE /v2/autoscaling/scaling-schedules/{schedule_id}/
 func (c *Client) DeleteScalingSchedule(ctx context.Context, ScheduleID core.UUID, params DeleteScalingScheduleParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteScalingScheduleWithResponse(ctx, ScheduleID, &genParams)
+	resp, err := c.gen.DeleteScalingSchedule(ctx, ScheduleID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListScalingPolicies List Scaling Policies
@@ -146,11 +146,11 @@ func (c *Client) DeleteScalingSchedule(ctx context.Context, ScheduleID core.UUID
 // GET /v2/autoscaling/scaling-policies/
 func (c *Client) ListScalingPolicies(ctx context.Context, params ListScalingPoliciesParams) (*PagedScalingPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListScalingPoliciesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListScalingPolicies(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedScalingPolicySchema](resp, 200)
 }
 
 // CreateScalingPolicy Create Scaling Policy
@@ -158,11 +158,11 @@ func (c *Client) ListScalingPolicies(ctx context.Context, params ListScalingPoli
 // POST /v2/autoscaling/scaling-policies/
 func (c *Client) CreateScalingPolicy(ctx context.Context, params CreateScalingPolicyParams, body ScalingPolicyCreateSchema) (*ScalingPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateScalingPolicyWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateScalingPolicy(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[ScalingPolicySchema](resp, 201)
 }
 
 // GetScalingPolicy Get Scaling Policy
@@ -170,11 +170,11 @@ func (c *Client) CreateScalingPolicy(ctx context.Context, params CreateScalingPo
 // GET /v2/autoscaling/scaling-policies/{policy_id}/
 func (c *Client) GetScalingPolicy(ctx context.Context, PolicyID core.UUID, params GetScalingPolicyParams) (*ScalingPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.GetScalingPolicyWithResponse(ctx, PolicyID, &genParams)
+	resp, err := c.gen.GetScalingPolicy(ctx, PolicyID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ScalingPolicySchema](resp, 200)
 }
 
 // UpdateScalingPolicy Update Scaling Policy
@@ -182,11 +182,11 @@ func (c *Client) GetScalingPolicy(ctx context.Context, PolicyID core.UUID, param
 // PUT /v2/autoscaling/scaling-policies/{policy_id}/
 func (c *Client) UpdateScalingPolicy(ctx context.Context, PolicyID core.UUID, params UpdateScalingPolicyParams, body ScalingPolicyUpdateSchema) (*ScalingPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateScalingPolicyWithResponse(ctx, PolicyID, &genParams, body)
+	resp, err := c.gen.UpdateScalingPolicy(ctx, PolicyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ScalingPolicySchema](resp, 200)
 }
 
 // DeleteScalingPolicy Delete Scaling Policy
@@ -194,11 +194,11 @@ func (c *Client) UpdateScalingPolicy(ctx context.Context, PolicyID core.UUID, pa
 // DELETE /v2/autoscaling/scaling-policies/{policy_id}/
 func (c *Client) DeleteScalingPolicy(ctx context.Context, PolicyID core.UUID, params DeleteScalingPolicyParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteScalingPolicyWithResponse(ctx, PolicyID, &genParams)
+	resp, err := c.gen.DeleteScalingPolicy(ctx, PolicyID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // SuspendScalingGroup Suspend Scaling Group
@@ -206,11 +206,11 @@ func (c *Client) DeleteScalingPolicy(ctx context.Context, PolicyID core.UUID, pa
 // POST /v2/autoscaling/scaling-groups/{scaling_group_id}/suspend/
 func (c *Client) SuspendScalingGroup(ctx context.Context, ScalingGroupID core.UUID, params SuspendScalingGroupParams) error {
 	genParams := params
-	resp, err := c.gen.SuspendScalingGroupWithResponse(ctx, ScalingGroupID, &genParams)
+	resp, err := c.gen.SuspendScalingGroup(ctx, ScalingGroupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ResumeScalingGroup Resume Scaling Group
@@ -218,11 +218,11 @@ func (c *Client) SuspendScalingGroup(ctx context.Context, ScalingGroupID core.UU
 // POST /v2/autoscaling/scaling-groups/{scaling_group_id}/resume/
 func (c *Client) ResumeScalingGroup(ctx context.Context, ScalingGroupID core.UUID, params ResumeScalingGroupParams) error {
 	genParams := params
-	resp, err := c.gen.ResumeScalingGroupWithResponse(ctx, ScalingGroupID, &genParams)
+	resp, err := c.gen.ResumeScalingGroup(ctx, ScalingGroupID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListScalingGroupsIter returns an iterator over all ScalingGroupSchema pages.

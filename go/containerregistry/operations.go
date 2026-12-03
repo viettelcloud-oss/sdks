@@ -14,11 +14,11 @@ import (
 // GET /v2/container-registry/members/
 func (c *Client) ListMembers(ctx context.Context, params ListMembersParams) (*MemberListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListMembersWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListMembers(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MemberListSchema](resp, 200)
 }
 
 // UpdateMember Update Member
@@ -26,11 +26,11 @@ func (c *Client) ListMembers(ctx context.Context, params ListMembersParams) (*Me
 // PATCH /v2/container-registry/members/{username}/
 func (c *Client) UpdateMember(ctx context.Context, Username string, params UpdateMemberParams, body MemberUpdateSchema) (*MemberSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateMemberWithResponse(ctx, Username, &genParams, body)
+	resp, err := c.gen.UpdateMember(ctx, Username, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[MemberSchema](resp, 200)
 }
 
 // ListRetentionPolicies List Retention Policies
@@ -38,11 +38,11 @@ func (c *Client) UpdateMember(ctx context.Context, Username string, params Updat
 // GET /v2/container-registry/retention-policies/
 func (c *Client) ListRetentionPolicies(ctx context.Context, params ListRetentionPoliciesParams) (*PagedRetentionPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListRetentionPoliciesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListRetentionPolicies(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedRetentionPolicySchema](resp, 200)
 }
 
 // CreateRetentionPolicy Create Retention Policy
@@ -50,11 +50,11 @@ func (c *Client) ListRetentionPolicies(ctx context.Context, params ListRetention
 // POST /v2/container-registry/retention-policies/
 func (c *Client) CreateRetentionPolicy(ctx context.Context, params CreateRetentionPolicyParams, body RetentionPolicyCreateSchema) (*RetentionPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateRetentionPolicyWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateRetentionPolicy(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[RetentionPolicySchema](resp, 201)
 }
 
 // GetRetentionPolicy Get Retention Policy
@@ -62,11 +62,11 @@ func (c *Client) CreateRetentionPolicy(ctx context.Context, params CreateRetenti
 // GET /v2/container-registry/retention-policies/{policy_id}/
 func (c *Client) GetRetentionPolicy(ctx context.Context, PolicyID core.UUID, params GetRetentionPolicyParams) (*RetentionPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.GetRetentionPolicyWithResponse(ctx, PolicyID, &genParams)
+	resp, err := c.gen.GetRetentionPolicy(ctx, PolicyID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RetentionPolicySchema](resp, 200)
 }
 
 // UpdateRetentionPolicy Update Retention Policy
@@ -74,11 +74,11 @@ func (c *Client) GetRetentionPolicy(ctx context.Context, PolicyID core.UUID, par
 // PUT /v2/container-registry/retention-policies/{policy_id}/
 func (c *Client) UpdateRetentionPolicy(ctx context.Context, PolicyID core.UUID, params UpdateRetentionPolicyParams, body RetentionPolicyUpdateSchema) (*RetentionPolicySchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateRetentionPolicyWithResponse(ctx, PolicyID, &genParams, body)
+	resp, err := c.gen.UpdateRetentionPolicy(ctx, PolicyID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[RetentionPolicySchema](resp, 200)
 }
 
 // DeleteRetentionPolicy Delete Retention Policy
@@ -86,11 +86,11 @@ func (c *Client) UpdateRetentionPolicy(ctx context.Context, PolicyID core.UUID, 
 // DELETE /v2/container-registry/retention-policies/{policy_id}/
 func (c *Client) DeleteRetentionPolicy(ctx context.Context, PolicyID core.UUID, params DeleteRetentionPolicyParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteRetentionPolicyWithResponse(ctx, PolicyID, &genParams)
+	resp, err := c.gen.DeleteRetentionPolicy(ctx, PolicyID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListExecutions List Executions
@@ -98,11 +98,11 @@ func (c *Client) DeleteRetentionPolicy(ctx context.Context, PolicyID core.UUID, 
 // GET /v2/container-registry/executions/
 func (c *Client) ListExecutions(ctx context.Context, params ListExecutionsParams) (*ExecutionListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListExecutionsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListExecutions(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ExecutionListSchema](resp, 200)
 }
 
 // CreateExecution Create Execution
@@ -110,11 +110,11 @@ func (c *Client) ListExecutions(ctx context.Context, params ListExecutionsParams
 // POST /v2/container-registry/executions/
 func (c *Client) CreateExecution(ctx context.Context, params CreateExecutionParams, body ExecutionCreateSchema) error {
 	genParams := params
-	resp, err := c.gen.CreateExecutionWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateExecution(ctx, &genParams, body)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 201)
+	return core.DecodeEmptyResponse(resp, 201)
 }
 
 // ListExecutionTasks List Execution Tasks
@@ -122,11 +122,11 @@ func (c *Client) CreateExecution(ctx context.Context, params CreateExecutionPara
 // GET /v2/container-registry/executions/{execution_id}/tasks/
 func (c *Client) ListExecutionTasks(ctx context.Context, ExecutionID string, params ListExecutionTasksParams) (*ExecutionTaskListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListExecutionTasksWithResponse(ctx, ExecutionID, &genParams)
+	resp, err := c.gen.ListExecutionTasks(ctx, ExecutionID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ExecutionTaskListSchema](resp, 200)
 }
 
 // ListWebhooks List Webhooks
@@ -134,11 +134,11 @@ func (c *Client) ListExecutionTasks(ctx context.Context, ExecutionID string, par
 // GET /v2/container-registry/webhooks/
 func (c *Client) ListWebhooks(ctx context.Context, params ListWebhooksParams) (*PagedWebhookBaseSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListWebhooksWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListWebhooks(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedWebhookBaseSchema](resp, 200)
 }
 
 // CreateWebhook Create Webhook
@@ -146,11 +146,11 @@ func (c *Client) ListWebhooks(ctx context.Context, params ListWebhooksParams) (*
 // POST /v2/container-registry/webhooks/
 func (c *Client) CreateWebhook(ctx context.Context, params CreateWebhookParams, body WebhookCreateSchema) (*WebhookBaseSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateWebhookWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateWebhook(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[WebhookBaseSchema](resp, 201)
 }
 
 // GetWebhook Get Webhook
@@ -158,11 +158,11 @@ func (c *Client) CreateWebhook(ctx context.Context, params CreateWebhookParams, 
 // GET /v2/container-registry/webhooks/{webhook_id}/
 func (c *Client) GetWebhook(ctx context.Context, WebhookID core.UUID, params GetWebhookParams) (*WebhookSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetWebhookWithResponse(ctx, WebhookID, &genParams)
+	resp, err := c.gen.GetWebhook(ctx, WebhookID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[WebhookSchema](resp, 200)
 }
 
 // UpdateWebhook Update Webhook
@@ -170,11 +170,11 @@ func (c *Client) GetWebhook(ctx context.Context, WebhookID core.UUID, params Get
 // PUT /v2/container-registry/webhooks/{webhook_id}/
 func (c *Client) UpdateWebhook(ctx context.Context, WebhookID core.UUID, params UpdateWebhookParams, body WebhookUpdateSchema) (*WebhookBaseSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateWebhookWithResponse(ctx, WebhookID, &genParams, body)
+	resp, err := c.gen.UpdateWebhook(ctx, WebhookID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[WebhookBaseSchema](resp, 200)
 }
 
 // DeleteWebhook Delete Webhook
@@ -182,22 +182,22 @@ func (c *Client) UpdateWebhook(ctx context.Context, WebhookID core.UUID, params 
 // DELETE /v2/container-registry/webhooks/{webhook_id}/
 func (c *Client) DeleteWebhook(ctx context.Context, WebhookID core.UUID, params DeleteWebhookParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteWebhookWithResponse(ctx, WebhookID, &genParams)
+	resp, err := c.gen.DeleteWebhook(ctx, WebhookID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // GetCliSecret Get Cli Secret
 //
 // GET /v2/container-registry/cli-secret/
 func (c *Client) GetCliSecret(ctx context.Context) (*ContainerRegistryCliSecretSchema, error) {
-	resp, err := c.gen.GetCliSecretWithResponse(ctx)
+	resp, err := c.gen.GetCliSecret(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerRegistryCliSecretSchema](resp, 200)
 }
 
 // ListImages List Images
@@ -205,11 +205,11 @@ func (c *Client) GetCliSecret(ctx context.Context) (*ContainerRegistryCliSecretS
 // GET /v2/container-registry/images/
 func (c *Client) ListImages(ctx context.Context, params ListImagesParams) (*ContainerImageListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListImagesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListImages(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerImageListSchema](resp, 200)
 }
 
 // ListArtifacts List Artifacts
@@ -217,11 +217,11 @@ func (c *Client) ListImages(ctx context.Context, params ListImagesParams) (*Cont
 // GET /v2/container-registry/images/{image_name}/artifacts/
 func (c *Client) ListArtifacts(ctx context.Context, ImageName string, params ListArtifactsParams) (*ContainerRegistryArtifactListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListArtifactsWithResponse(ctx, ImageName, &genParams)
+	resp, err := c.gen.ListArtifacts(ctx, ImageName, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerRegistryArtifactListSchema](resp, 200)
 }
 
 // GetArtifact Get Artifact
@@ -229,11 +229,11 @@ func (c *Client) ListArtifacts(ctx context.Context, ImageName string, params Lis
 // GET /v2/container-registry/images/{image_name}/artifacts/{reference}/
 func (c *Client) GetArtifact(ctx context.Context, ImageName string, Reference string, params GetArtifactParams) (*ContainerRegistryArtifactSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetArtifactWithResponse(ctx, ImageName, Reference, &genParams)
+	resp, err := c.gen.GetArtifact(ctx, ImageName, Reference, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerRegistryArtifactSchema](resp, 200)
 }
 
 // ScanArtifact Scan Artifact
@@ -241,11 +241,11 @@ func (c *Client) GetArtifact(ctx context.Context, ImageName string, Reference st
 // POST /v2/container-registry/images/{image_name}/artifacts/{reference}/scan/
 func (c *Client) ScanArtifact(ctx context.Context, ImageName string, Reference string, params ScanArtifactParams) error {
 	genParams := params
-	resp, err := c.gen.ScanArtifactWithResponse(ctx, ImageName, Reference, &genParams)
+	resp, err := c.gen.ScanArtifact(ctx, ImageName, Reference, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListArtifactTags List Artifact Tags
@@ -253,11 +253,11 @@ func (c *Client) ScanArtifact(ctx context.Context, ImageName string, Reference s
 // GET /v2/container-registry/images/{image_name}/artifacts/{reference}/tags/
 func (c *Client) ListArtifactTags(ctx context.Context, ImageName string, Reference string, params ListArtifactTagsParams) (*ContainerRegistryArtifactTagListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListArtifactTagsWithResponse(ctx, ImageName, Reference, &genParams)
+	resp, err := c.gen.ListArtifactTags(ctx, ImageName, Reference, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerRegistryArtifactTagListSchema](resp, 200)
 }
 
 // ListArtifactVulnerabilities List Artifact Vulnerabilities
@@ -265,11 +265,11 @@ func (c *Client) ListArtifactTags(ctx context.Context, ImageName string, Referen
 // GET /v2/container-registry/images/{image_name}/artifacts/{reference}/vulnerabilities/
 func (c *Client) ListArtifactVulnerabilities(ctx context.Context, ImageName string, Reference string, params ListArtifactVulnerabilitiesParams) (*PagedContainerRegistryVulnerabilitySchema, error) {
 	genParams := params
-	resp, err := c.gen.ListArtifactVulnerabilitiesWithResponse(ctx, ImageName, Reference, &genParams)
+	resp, err := c.gen.ListArtifactVulnerabilities(ctx, ImageName, Reference, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedContainerRegistryVulnerabilitySchema](resp, 200)
 }
 
 // ListLogs List Logs
@@ -277,11 +277,11 @@ func (c *Client) ListArtifactVulnerabilities(ctx context.Context, ImageName stri
 // GET /v2/container-registry/logs/
 func (c *Client) ListLogs(ctx context.Context, params ListLogsParams) (*ContainerRegistryProjectLogListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListLogsWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListLogs(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ContainerRegistryProjectLogListSchema](resp, 200)
 }
 
 // GetProjectConfig Get Project Config
@@ -289,11 +289,11 @@ func (c *Client) ListLogs(ctx context.Context, params ListLogsParams) (*Containe
 // GET /v2/container-registry/project-config/
 func (c *Client) GetProjectConfig(ctx context.Context, params GetProjectConfigParams) (*ProjectConfigSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetProjectConfigWithResponse(ctx, &genParams)
+	resp, err := c.gen.GetProjectConfig(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ProjectConfigSchema](resp, 200)
 }
 
 // UpdateProjectConfig Update Project Config
@@ -301,11 +301,11 @@ func (c *Client) GetProjectConfig(ctx context.Context, params GetProjectConfigPa
 // PATCH /v2/container-registry/project-config/
 func (c *Client) UpdateProjectConfig(ctx context.Context, params UpdateProjectConfigParams, body ProjectConfigPartialUpdateSchema) (*ProjectConfigSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateProjectConfigWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.UpdateProjectConfig(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[ProjectConfigSchema](resp, 200)
 }
 
 // ListMembersIter returns an iterator over all MemberSchema pages.

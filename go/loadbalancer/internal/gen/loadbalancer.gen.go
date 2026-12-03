@@ -917,14 +917,14 @@ type LBServerGroupMemberCreateSchema struct {
 // ListenerAuthUserChangePasswordSchema defines model for ListenerAuthUserChangePasswordSchema.
 type ListenerAuthUserChangePasswordSchema struct {
 	// Password Password must contain at least one lowercase (a-z), one uppercase letter (A-Z), one digit (0-9), and one special character (!, @, #,...).
-	Password *string `json:"password,omitempty"`
+	Password string `json:"password"`
 }
 
 // ListenerAuthUserCreateSchema defines model for ListenerAuthUserCreateSchema.
 type ListenerAuthUserCreateSchema struct {
 	// Password Password must contain at least one lowercase (a-z), one uppercase letter (A-Z), one digit (0-9), and one special character (!, @, #,...).
-	Password *string `json:"password,omitempty"`
-	Username string  `json:"username"`
+	Password string `json:"password"`
+	Username string `json:"username"`
 }
 
 // ListenerAuthUserSchema defines model for ListenerAuthUserSchema.

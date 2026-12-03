@@ -14,11 +14,11 @@ import (
 // GET /v2/dns/private-zones/
 func (c *Client) ListPrivateDnsZones(ctx context.Context, params ListPrivateDnsZonesParams) (*PagedPrivateDNSZoneSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListPrivateDnsZonesWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListPrivateDnsZones(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedPrivateDNSZoneSchema](resp, 200)
 }
 
 // CreatePrivateDnsZone Create Private Dns Zone
@@ -26,11 +26,11 @@ func (c *Client) ListPrivateDnsZones(ctx context.Context, params ListPrivateDnsZ
 // POST /v2/dns/private-zones/
 func (c *Client) CreatePrivateDnsZone(ctx context.Context, params CreatePrivateDnsZoneParams, body PrivateDNSZoneCreateSchema) (*PrivateDNSZoneSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreatePrivateDnsZoneWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreatePrivateDnsZone(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[PrivateDNSZoneSchema](resp, 201)
 }
 
 // GetPrivateDnsZone Get Private Dns Zone
@@ -38,11 +38,11 @@ func (c *Client) CreatePrivateDnsZone(ctx context.Context, params CreatePrivateD
 // GET /v2/dns/private-zones/{zone_id}/
 func (c *Client) GetPrivateDnsZone(ctx context.Context, ZoneID core.UUID, params GetPrivateDnsZoneParams) (*PrivateDNSZoneSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetPrivateDnsZoneWithResponse(ctx, ZoneID, &genParams)
+	resp, err := c.gen.GetPrivateDnsZone(ctx, ZoneID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivateDNSZoneSchema](resp, 200)
 }
 
 // PartialUpdatePrivateDnsZone Partial Update Private Dns Zone
@@ -50,11 +50,11 @@ func (c *Client) GetPrivateDnsZone(ctx context.Context, ZoneID core.UUID, params
 // PATCH /v2/dns/private-zones/{zone_id}/
 func (c *Client) PartialUpdatePrivateDnsZone(ctx context.Context, ZoneID core.UUID, params PartialUpdatePrivateDnsZoneParams, body PrivateDNSZonePartialUpdateSchema) (*PrivateDNSZoneSchema, error) {
 	genParams := params
-	resp, err := c.gen.PartialUpdatePrivateDnsZoneWithResponse(ctx, ZoneID, &genParams, body)
+	resp, err := c.gen.PartialUpdatePrivateDnsZone(ctx, ZoneID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivateDNSZoneSchema](resp, 200)
 }
 
 // DeletePrivateDnsZone Delete Private Dns Zone
@@ -62,11 +62,11 @@ func (c *Client) PartialUpdatePrivateDnsZone(ctx context.Context, ZoneID core.UU
 // DELETE /v2/dns/private-zones/{zone_id}/
 func (c *Client) DeletePrivateDnsZone(ctx context.Context, ZoneID core.UUID, params DeletePrivateDnsZoneParams) error {
 	genParams := params
-	resp, err := c.gen.DeletePrivateDnsZoneWithResponse(ctx, ZoneID, &genParams)
+	resp, err := c.gen.DeletePrivateDnsZone(ctx, ZoneID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // RefreshPrivateDnsZone Refresh Private Dns Zone
@@ -74,11 +74,11 @@ func (c *Client) DeletePrivateDnsZone(ctx context.Context, ZoneID core.UUID, par
 // POST /v2/dns/private-zones/{zone_id}/refresh/
 func (c *Client) RefreshPrivateDnsZone(ctx context.Context, ZoneID core.UUID, params RefreshPrivateDnsZoneParams) (*PrivateDNSZoneSchema, error) {
 	genParams := params
-	resp, err := c.gen.RefreshPrivateDnsZoneWithResponse(ctx, ZoneID, &genParams)
+	resp, err := c.gen.RefreshPrivateDnsZone(ctx, ZoneID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivateDNSZoneSchema](resp, 200)
 }
 
 // ListPrivateDnsRrsets List Private Dns Rrsets
@@ -86,11 +86,11 @@ func (c *Client) RefreshPrivateDnsZone(ctx context.Context, ZoneID core.UUID, pa
 // GET /v2/dns/private-zones/{zone_id}/rrsets/
 func (c *Client) ListPrivateDnsRrsets(ctx context.Context, ZoneID core.UUID, params ListPrivateDnsRrsetsParams) (*PagedPrivateDNSRRSetSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListPrivateDnsRrsetsWithResponse(ctx, ZoneID, &genParams)
+	resp, err := c.gen.ListPrivateDnsRrsets(ctx, ZoneID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedPrivateDNSRRSetSchema](resp, 200)
 }
 
 // CreatePrivateDnsRrset Create Private Dns Rrset
@@ -98,11 +98,11 @@ func (c *Client) ListPrivateDnsRrsets(ctx context.Context, ZoneID core.UUID, par
 // POST /v2/dns/private-zones/{zone_id}/rrsets/
 func (c *Client) CreatePrivateDnsRrset(ctx context.Context, ZoneID core.UUID, params CreatePrivateDnsRrsetParams, body PrivateDNSRRSetCreateSchema) (*PrivateDNSRRSetSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreatePrivateDnsRrsetWithResponse(ctx, ZoneID, &genParams, body)
+	resp, err := c.gen.CreatePrivateDnsRrset(ctx, ZoneID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[PrivateDNSRRSetSchema](resp, 201)
 }
 
 // GetPrivateDnsRrset Get Private Dns Rrset
@@ -110,11 +110,11 @@ func (c *Client) CreatePrivateDnsRrset(ctx context.Context, ZoneID core.UUID, pa
 // GET /v2/dns/private-zones/{zone_id}/rrsets/{rrset_id}/
 func (c *Client) GetPrivateDnsRrset(ctx context.Context, ZoneID core.UUID, RrsetID core.UUID, params GetPrivateDnsRrsetParams) (*PrivateDNSRRSetSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetPrivateDnsRrsetWithResponse(ctx, ZoneID, RrsetID, &genParams)
+	resp, err := c.gen.GetPrivateDnsRrset(ctx, ZoneID, RrsetID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PrivateDNSRRSetSchema](resp, 200)
 }
 
 // DeletePrivateDnsRrset Delete Private Dns Rrset
@@ -122,11 +122,11 @@ func (c *Client) GetPrivateDnsRrset(ctx context.Context, ZoneID core.UUID, Rrset
 // DELETE /v2/dns/private-zones/{zone_id}/rrsets/{rrset_id}/
 func (c *Client) DeletePrivateDnsRrset(ctx context.Context, ZoneID core.UUID, RrsetID core.UUID, params DeletePrivateDnsRrsetParams) error {
 	genParams := params
-	resp, err := c.gen.DeletePrivateDnsRrsetWithResponse(ctx, ZoneID, RrsetID, &genParams)
+	resp, err := c.gen.DeletePrivateDnsRrset(ctx, ZoneID, RrsetID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListPrivateDnsZonesIter returns an iterator over all PrivateDNSZoneSchema pages.

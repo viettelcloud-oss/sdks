@@ -14,11 +14,11 @@ import (
 // GET /v2/kaas/clusters/
 func (c *Client) ListClusters(ctx context.Context, params ListClustersParams) (*PagedKaasClusterListSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListClustersWithResponse(ctx, &genParams)
+	resp, err := c.gen.ListClusters(ctx, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedKaasClusterListSchema](resp, 200)
 }
 
 // CreateCluster Create Cluster
@@ -26,11 +26,11 @@ func (c *Client) ListClusters(ctx context.Context, params ListClustersParams) (*
 // POST /v2/kaas/clusters/
 func (c *Client) CreateCluster(ctx context.Context, params CreateClusterParams, body KaasClusterCreateSchema) (*KaasClusterSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateClusterWithResponse(ctx, &genParams, body)
+	resp, err := c.gen.CreateCluster(ctx, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[KaasClusterSchema](resp, 201)
 }
 
 // GetCluster Get Cluster
@@ -38,11 +38,11 @@ func (c *Client) CreateCluster(ctx context.Context, params CreateClusterParams, 
 // GET /v2/kaas/clusters/{cluster_id}/
 func (c *Client) GetCluster(ctx context.Context, ClusterID core.UUID, params GetClusterParams) (*KaasClusterDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetClusterWithResponse(ctx, ClusterID, &genParams)
+	resp, err := c.gen.GetCluster(ctx, ClusterID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[KaasClusterDetailSchema](resp, 200)
 }
 
 // UpdateCluster Update Cluster
@@ -50,11 +50,11 @@ func (c *Client) GetCluster(ctx context.Context, ClusterID core.UUID, params Get
 // PATCH /v2/kaas/clusters/{cluster_id}/
 func (c *Client) UpdateCluster(ctx context.Context, ClusterID core.UUID, params UpdateClusterParams, body KaasClusterPartialUpdateSchema) (*KaasClusterSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateClusterWithResponse(ctx, ClusterID, &genParams, body)
+	resp, err := c.gen.UpdateCluster(ctx, ClusterID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, core.FirstNonNil(resp.JSON200, resp.JSON202), 200, 202)
+	return core.DecodeResponse[KaasClusterSchema](resp, 200, 202)
 }
 
 // DeleteCluster Delete Cluster
@@ -62,11 +62,11 @@ func (c *Client) UpdateCluster(ctx context.Context, ClusterID core.UUID, params 
 // DELETE /v2/kaas/clusters/{cluster_id}/
 func (c *Client) DeleteCluster(ctx context.Context, ClusterID core.UUID, params DeleteClusterParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteClusterWithResponse(ctx, ClusterID, &genParams)
+	resp, err := c.gen.DeleteCluster(ctx, ClusterID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 202)
+	return core.DecodeEmptyResponse(resp, 202)
 }
 
 // ListNodePools List Node Pools
@@ -74,11 +74,11 @@ func (c *Client) DeleteCluster(ctx context.Context, ClusterID core.UUID, params 
 // GET /v2/kaas/clusters/{cluster_id}/node-pools/
 func (c *Client) ListNodePools(ctx context.Context, ClusterID core.UUID, params ListNodePoolsParams) (*PagedKaasNodePoolDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.ListNodePoolsWithResponse(ctx, ClusterID, &genParams)
+	resp, err := c.gen.ListNodePools(ctx, ClusterID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[PagedKaasNodePoolDetailSchema](resp, 200)
 }
 
 // CreateNodePool Create Node Pool
@@ -86,11 +86,11 @@ func (c *Client) ListNodePools(ctx context.Context, ClusterID core.UUID, params 
 // POST /v2/kaas/clusters/{cluster_id}/node-pools/
 func (c *Client) CreateNodePool(ctx context.Context, ClusterID core.UUID, params CreateNodePoolParams, body KaasNodePoolCreateSchema) (*KaasNodePoolSchema, error) {
 	genParams := params
-	resp, err := c.gen.CreateNodePoolWithResponse(ctx, ClusterID, &genParams, body)
+	resp, err := c.gen.CreateNodePool(ctx, ClusterID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON201, 201)
+	return core.DecodeResponse[KaasNodePoolSchema](resp, 201)
 }
 
 // GetNodePool Get Node Pool
@@ -98,11 +98,11 @@ func (c *Client) CreateNodePool(ctx context.Context, ClusterID core.UUID, params
 // GET /v2/kaas/clusters/{cluster_id}/node-pools/{node_pool_id}/
 func (c *Client) GetNodePool(ctx context.Context, ClusterID core.UUID, NodePoolID core.UUID, params GetNodePoolParams) (*KaasNodePoolDetailSchema, error) {
 	genParams := params
-	resp, err := c.gen.GetNodePoolWithResponse(ctx, ClusterID, NodePoolID, &genParams)
+	resp, err := c.gen.GetNodePool(ctx, ClusterID, NodePoolID, &genParams)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[KaasNodePoolDetailSchema](resp, 200)
 }
 
 // UpdateNodePool Update Node Pool
@@ -110,11 +110,11 @@ func (c *Client) GetNodePool(ctx context.Context, ClusterID core.UUID, NodePoolI
 // PATCH /v2/kaas/clusters/{cluster_id}/node-pools/{node_pool_id}/
 func (c *Client) UpdateNodePool(ctx context.Context, NodePoolID core.UUID, ClusterID core.UUID, params UpdateNodePoolParams, body KaasNodePoolPartialUpdateSchema) (*KaasNodePoolSchema, error) {
 	genParams := params
-	resp, err := c.gen.UpdateNodePoolWithResponse(ctx, NodePoolID, ClusterID, &genParams, body)
+	resp, err := c.gen.UpdateNodePool(ctx, NodePoolID, ClusterID, &genParams, body)
 	if err != nil {
 		return nil, err
 	}
-	return core.ParseResponse(resp.HTTPResponse, resp.Body, resp.JSON200, 200)
+	return core.DecodeResponse[KaasNodePoolSchema](resp, 200)
 }
 
 // DeleteNodePool Delete Node Pool
@@ -122,11 +122,11 @@ func (c *Client) UpdateNodePool(ctx context.Context, NodePoolID core.UUID, Clust
 // DELETE /v2/kaas/clusters/{cluster_id}/node-pools/{node_pool_id}/
 func (c *Client) DeleteNodePool(ctx context.Context, ClusterID core.UUID, NodePoolID core.UUID, params DeleteNodePoolParams) error {
 	genParams := params
-	resp, err := c.gen.DeleteNodePoolWithResponse(ctx, ClusterID, NodePoolID, &genParams)
+	resp, err := c.gen.DeleteNodePool(ctx, ClusterID, NodePoolID, &genParams)
 	if err != nil {
 		return err
 	}
-	return core.ParseEmptyResponse(resp.HTTPResponse, resp.Body, 204)
+	return core.DecodeEmptyResponse(resp, 204)
 }
 
 // ListClustersIter returns an iterator over all KaasClusterListSchema pages.
