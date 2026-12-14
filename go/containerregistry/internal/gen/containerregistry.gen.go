@@ -294,15 +294,13 @@ type ContainerRegistryArtifactListSchema struct {
 
 // ContainerRegistryArtifactSchema defines model for ContainerRegistryArtifactSchema.
 type ContainerRegistryArtifactSchema struct {
-	Digest string `json:"digest"`
-
-	// ExtraAttrs Only the single-artifact endpoint fills this; a list omits it.
-	ExtraAttrs   nullable.Nullable[ContainerRegistryArtifactExtraAttrsSchema] `json:"extra_attrs,omitempty"`
-	PullTime     time.Time                                                    `json:"pull_time"`
-	PushTime     time.Time                                                    `json:"push_time"`
-	ScanOverview nullable.Nullable[ContainerRegistryScanOverviewSchema]       `json:"scan_overview,omitempty"`
-	Size         int                                                          `json:"size"`
-	Tags         []ContainerRegistryArtifactTagSchema                         `json:"tags"`
+	Digest       string                                                 `json:"digest"`
+	ExtraAttrs   ContainerRegistryArtifactExtraAttrsSchema              `json:"extra_attrs"`
+	PullTime     time.Time                                              `json:"pull_time"`
+	PushTime     time.Time                                              `json:"push_time"`
+	ScanOverview nullable.Nullable[ContainerRegistryScanOverviewSchema] `json:"scan_overview,omitempty"`
+	Size         int                                                    `json:"size"`
+	Tags         []ContainerRegistryArtifactTagSchema                   `json:"tags"`
 }
 
 // ContainerRegistryArtifactTagListSchema A page of the tags of an artifact.

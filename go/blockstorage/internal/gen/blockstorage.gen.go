@@ -1331,8 +1331,11 @@ type VolumeSchema struct {
 	Description  nullable.Nullable[string]                         `json:"description,omitempty"`
 
 	// DeviceId The disk serial ID inside VM
-	DeviceId       nullable.Nullable[string]                           `json:"device_id,omitempty"`
-	Encrypted      nullable.Nullable[bool]                             `json:"encrypted,omitempty"`
+	DeviceId  nullable.Nullable[string] `json:"device_id,omitempty"`
+	Encrypted nullable.Nullable[bool]   `json:"encrypted,omitempty"`
+
+	// HasSnapshot Whether the Volume has Snapshots, which block deleting it
+	HasSnapshot    bool                                                `json:"has_snapshot"`
 	Id             core.UUID                                           `json:"id"`
 	Iops           int                                                 `json:"iops"`
 	Name           string                                              `json:"name"`
@@ -1366,18 +1369,21 @@ type VolumeSnapshotPolicyUpdateSchema struct {
 
 // VolumeSnapshotSchema defines model for VolumeSnapshotSchema.
 type VolumeSnapshotSchema struct {
-	CreatedAt   time.Time                           `json:"created_at"`
-	Description *string                             `json:"description,omitempty"`
-	FromPolicy  bool                                `json:"from_policy"`
-	Id          core.UUID                           `json:"id"`
-	Name        string                              `json:"name"`
-	Owner       nullable.Nullable[NestedUserSchema] `json:"owner,omitempty"`
-	Project     NestedProjectSchema                 `json:"project"`
-	Size        nullable.Nullable[int]              `json:"size,omitempty"`
-	Status      nullable.Nullable[SnapshotStatus]   `json:"status,omitempty"`
-	UpdatedAt   time.Time                           `json:"updated_at"`
-	Volume      NestedVolumeSchema                  `json:"volume"`
-	Zone        NestedZoneSchema                    `json:"zone"`
+	CreatedAt   time.Time `json:"created_at"`
+	Description *string   `json:"description,omitempty"`
+	FromPolicy  bool      `json:"from_policy"`
+
+	// HasCreatedVolumes Whether any Volume was created from this Snapshot (not the source `volume`)
+	HasCreatedVolumes bool                                `json:"has_created_volumes"`
+	Id                core.UUID                           `json:"id"`
+	Name              string                              `json:"name"`
+	Owner             nullable.Nullable[NestedUserSchema] `json:"owner,omitempty"`
+	Project           NestedProjectSchema                 `json:"project"`
+	Size              nullable.Nullable[int]              `json:"size,omitempty"`
+	Status            nullable.Nullable[SnapshotStatus]   `json:"status,omitempty"`
+	UpdatedAt         time.Time                           `json:"updated_at"`
+	Volume            NestedVolumeSchema                  `json:"volume"`
+	Zone              NestedZoneSchema                    `json:"zone"`
 }
 
 // VolumeStatus defines model for VolumeStatus.

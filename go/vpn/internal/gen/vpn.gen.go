@@ -849,10 +849,22 @@ type VPNConnectionCreateSchema struct {
 	VpngatewayId         core.UUID                 `json:"vpngateway_id"`
 }
 
+// VPNConnectionPartialUpdateSchema defines model for VPNConnectionPartialUpdateSchema.
+type VPNConnectionPartialUpdateSchema struct {
+	Description       *string   `json:"description,omitempty"`
+	DpdInterval       *int      `json:"dpd_interval,omitempty"`
+	DpdTimeout        *int      `json:"dpd_timeout,omitempty"`
+	Mtu               *int      `json:"mtu,omitempty"`
+	Name              *string   `json:"name,omitempty"`
+	Psk               *string   `json:"psk,omitempty"`
+	RemotePublicIp    *string   `json:"remote_public_ip,omitempty"`
+	RemoteSubnetCidrs *[]string `json:"remote_subnet_cidrs,omitempty"`
+}
+
 // VPNConnectionSchema defines model for VPNConnectionSchema.
 type VPNConnectionSchema struct {
 	CreatedAt           time.Time                   `json:"created_at"`
-	Description         nullable.Nullable[string]   `json:"description,omitempty"`
+	Description         string                      `json:"description"`
 	DpdAction           VPNDPDAction                `json:"dpd_action"`
 	DpdInterval         int                         `json:"dpd_interval"`
 	DpdTimeout          int                         `json:"dpd_timeout"`
@@ -868,7 +880,7 @@ type VPNConnectionSchema struct {
 	Project             NestedProjectSchema         `json:"project"`
 	Psk                 string                      `json:"psk"`
 	Region              NestedRegionSchema          `json:"region"`
-	RemotePublicIp      string                      `json:"remote_public_ip"`
+	RemotePublicIp      nullable.Nullable[string]   `json:"remote_public_ip"`
 	RemoteSubnetCidrs   []string                    `json:"remote_subnet_cidrs"`
 	Status              VPNConnectionStatus         `json:"status"`
 	UpdatedAt           time.Time                   `json:"updated_at"`
@@ -893,6 +905,31 @@ type VPNConnectionUpdateSchema struct {
 	Psk               string                    `json:"psk"`
 	RemotePublicIp    string                    `json:"remote_public_ip"`
 	RemoteSubnetCidrs []string                  `json:"remote_subnet_cidrs"`
+}
+
+// VPNConnectionWithoutPSKSchema defines model for VPNConnectionWithoutPSKSchema.
+type VPNConnectionWithoutPSKSchema struct {
+	CreatedAt           time.Time                   `json:"created_at"`
+	Description         string                      `json:"description"`
+	DpdAction           VPNDPDAction                `json:"dpd_action"`
+	DpdInterval         int                         `json:"dpd_interval"`
+	DpdTimeout          int                         `json:"dpd_timeout"`
+	Id                  core.UUID                   `json:"id"`
+	Ikepolicy           NestedIKEPolicySchema       `json:"ikepolicy"`
+	Initiator           VPNInitiator                `json:"initiator"`
+	Ipsecpolicy         NestedIPSecPolicySchema     `json:"ipsecpolicy"`
+	LocalGateways       *[]NestedLocalGatewaySchema `json:"local_gateways,omitempty"`
+	LocalPrivateSubnets []NestedSubnetSchema        `json:"local_private_subnets"`
+	LocalPublicIpv4s    *[]string                   `json:"local_public_ipv4s,omitempty"`
+	Mtu                 int                         `json:"mtu"`
+	Name                string                      `json:"name"`
+	Project             NestedProjectSchema         `json:"project"`
+	Region              NestedRegionSchema          `json:"region"`
+	RemotePublicIp      nullable.Nullable[string]   `json:"remote_public_ip"`
+	RemoteSubnetCidrs   []string                    `json:"remote_subnet_cidrs"`
+	Status              VPNConnectionStatus         `json:"status"`
+	UpdatedAt           time.Time                   `json:"updated_at"`
+	Vpngateway          NestedVPNGatewaySchema      `json:"vpngateway"`
 }
 
 // VPNDPDAction defines model for VPNDPDAction.
@@ -1243,6 +1280,11 @@ type GetIpsecVpnConnectionParams struct {
 	ProjectID core.UUID `json:"Project-ID"`
 }
 
+// PartialUpdateIpsecVpnConnectionParams defines parameters for PartialUpdateIpsecVpnConnection.
+type PartialUpdateIpsecVpnConnectionParams struct {
+	ProjectID core.UUID `json:"Project-ID"`
+}
+
 // UpdateIpsecVpnConnectionParams defines parameters for UpdateIpsecVpnConnection.
 type UpdateIpsecVpnConnectionParams struct {
 	ProjectID core.UUID `json:"Project-ID"`
@@ -1458,6 +1500,9 @@ type UpdateIkePolicyJSONRequestBody = IKEPolicyUpdateSchema
 
 // CreateIpsecVpnConnectionJSONRequestBody defines body for CreateIpsecVpnConnection for application/json ContentType.
 type CreateIpsecVpnConnectionJSONRequestBody = VPNConnectionCreateSchema
+
+// PartialUpdateIpsecVpnConnectionJSONRequestBody defines body for PartialUpdateIpsecVpnConnection for application/json ContentType.
+type PartialUpdateIpsecVpnConnectionJSONRequestBody = VPNConnectionPartialUpdateSchema
 
 // UpdateIpsecVpnConnectionJSONRequestBody defines body for UpdateIpsecVpnConnection for application/json ContentType.
 type UpdateIpsecVpnConnectionJSONRequestBody = VPNConnectionUpdateSchema
@@ -1771,6 +1816,28 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v2/vpn/ipsec-connections/{connection_id}/ (the `GetIpsecVpnConnection` operationId).
 	GetIpsecVpnConnection(ctx context.Context, connectionId core.UUID, params *GetIpsecVpnConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PartialUpdateIpsecVpnConnectionWithBody Partial Update Ipsec Vpn Connection
+	//
+	// **Required permissions:**
+	//
+	// - `urn:action:vpn:vpn_connection:update`
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v2/vpn/ipsec-connections/{connection_id}/ (the `PartialUpdateIpsecVpnConnection` operationId).
+	PartialUpdateIpsecVpnConnectionWithBody(ctx context.Context, connectionId core.UUID, params *PartialUpdateIpsecVpnConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PartialUpdateIpsecVpnConnection Partial Update Ipsec Vpn Connection
+	//
+	// **Required permissions:**
+	//
+	// - `urn:action:vpn:vpn_connection:update`
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v2/vpn/ipsec-connections/{connection_id}/ (the `PartialUpdateIpsecVpnConnection` operationId).
+	PartialUpdateIpsecVpnConnection(ctx context.Context, connectionId core.UUID, params *PartialUpdateIpsecVpnConnectionParams, body PartialUpdateIpsecVpnConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateIpsecVpnConnectionWithBody Update Ipsec Vpn Connection
 	//
@@ -2613,6 +2680,48 @@ func (c *Client) DeleteIpsecVpnConnection(ctx context.Context, connectionId core
 // Corresponds with GET /v2/vpn/ipsec-connections/{connection_id}/ (the `GetIpsecVpnConnection` operationId).
 func (c *Client) GetIpsecVpnConnection(ctx context.Context, connectionId core.UUID, params *GetIpsecVpnConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetIpsecVpnConnectionRequest(c.Server, connectionId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PartialUpdateIpsecVpnConnectionWithBody Partial Update Ipsec Vpn Connection
+//
+// **Required permissions:**
+//
+// - `urn:action:vpn:vpn_connection:update`
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v2/vpn/ipsec-connections/{connection_id}/ (the `PartialUpdateIpsecVpnConnection` operationId).
+func (c *Client) PartialUpdateIpsecVpnConnectionWithBody(ctx context.Context, connectionId core.UUID, params *PartialUpdateIpsecVpnConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPartialUpdateIpsecVpnConnectionRequestWithBody(c.Server, connectionId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PartialUpdateIpsecVpnConnection Partial Update Ipsec Vpn Connection
+//
+// **Required permissions:**
+//
+// - `urn:action:vpn:vpn_connection:update`
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v2/vpn/ipsec-connections/{connection_id}/ (the `PartialUpdateIpsecVpnConnection` operationId).
+func (c *Client) PartialUpdateIpsecVpnConnection(ctx context.Context, connectionId core.UUID, params *PartialUpdateIpsecVpnConnectionParams, body PartialUpdateIpsecVpnConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPartialUpdateIpsecVpnConnectionRequest(c.Server, connectionId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -4551,6 +4660,66 @@ func NewGetIpsecVpnConnectionRequest(server string, connectionId core.UUID, para
 	if err != nil {
 		return nil, err
 	}
+
+	if params != nil {
+
+		var headerParam0 string
+
+		headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Project-ID", params.ProjectID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("Project-ID", headerParam0)
+
+	}
+
+	return req, nil
+}
+
+// NewPartialUpdateIpsecVpnConnectionRequest calls the generic PartialUpdateIpsecVpnConnection builder with application/json body
+func NewPartialUpdateIpsecVpnConnectionRequest(server string, connectionId core.UUID, params *PartialUpdateIpsecVpnConnectionParams, body PartialUpdateIpsecVpnConnectionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPartialUpdateIpsecVpnConnectionRequestWithBody(server, connectionId, params, "application/json", bodyReader)
+}
+
+// NewPartialUpdateIpsecVpnConnectionRequestWithBody constructs an http.Request for the PartialUpdateIpsecVpnConnection method, with any body, and a specified content type
+func NewPartialUpdateIpsecVpnConnectionRequestWithBody(server string, connectionId core.UUID, params *PartialUpdateIpsecVpnConnectionParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "connection_id", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/vpn/ipsec-connections/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -6852,6 +7021,28 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v2/vpn/ipsec-connections/{connection_id}/ (the `GetIpsecVpnConnection` operationId).
 	GetIpsecVpnConnectionWithResponse(ctx context.Context, connectionId core.UUID, params *GetIpsecVpnConnectionParams, reqEditors ...RequestEditorFn) (*GetIpsecVpnConnectionResponse, error)
 
+	// PartialUpdateIpsecVpnConnectionWithBodyWithResponse Partial Update Ipsec Vpn Connection
+	//
+	// **Required permissions:**
+	//
+	// - `urn:action:vpn:vpn_connection:update`
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v2/vpn/ipsec-connections/{connection_id}/ (the `PartialUpdateIpsecVpnConnection` operationId).
+	PartialUpdateIpsecVpnConnectionWithBodyWithResponse(ctx context.Context, connectionId core.UUID, params *PartialUpdateIpsecVpnConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PartialUpdateIpsecVpnConnectionResponse, error)
+
+	// PartialUpdateIpsecVpnConnectionWithResponse Partial Update Ipsec Vpn Connection
+	//
+	// **Required permissions:**
+	//
+	// - `urn:action:vpn:vpn_connection:update`
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v2/vpn/ipsec-connections/{connection_id}/ (the `PartialUpdateIpsecVpnConnection` operationId).
+	PartialUpdateIpsecVpnConnectionWithResponse(ctx context.Context, connectionId core.UUID, params *PartialUpdateIpsecVpnConnectionParams, body PartialUpdateIpsecVpnConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*PartialUpdateIpsecVpnConnectionResponse, error)
+
 	// UpdateIpsecVpnConnectionWithBodyWithResponse Update Ipsec Vpn Connection
 	//
 	// **Required permissions:**
@@ -7798,6 +7989,41 @@ func (r GetIpsecVpnConnectionResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetIpsecVpnConnectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type PartialUpdateIpsecVpnConnectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VPNConnectionWithoutPSKSchema
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *VPNConnectionWithoutPSKSchema
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ValidationError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *AuthenticationError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *PermissionDenied
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *ProviderError
+}
+
+// Status returns HTTPResponse.Status
+func (r PartialUpdateIpsecVpnConnectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PartialUpdateIpsecVpnConnectionResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -9064,6 +9290,40 @@ func (c *ClientWithResponses) GetIpsecVpnConnectionWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseGetIpsecVpnConnectionResponse(rsp)
+}
+
+// PartialUpdateIpsecVpnConnectionWithBodyWithResponse Partial Update Ipsec Vpn Connection
+//
+// **Required permissions:**
+//
+// - `urn:action:vpn:vpn_connection:update`
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/vpn/ipsec-connections/{connection_id}/ (the `PartialUpdateIpsecVpnConnection` operationId).
+func (c *ClientWithResponses) PartialUpdateIpsecVpnConnectionWithBodyWithResponse(ctx context.Context, connectionId core.UUID, params *PartialUpdateIpsecVpnConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PartialUpdateIpsecVpnConnectionResponse, error) {
+	rsp, err := c.PartialUpdateIpsecVpnConnectionWithBody(ctx, connectionId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePartialUpdateIpsecVpnConnectionResponse(rsp)
+}
+
+// PartialUpdateIpsecVpnConnectionWithResponse Partial Update Ipsec Vpn Connection
+//
+// **Required permissions:**
+//
+// - `urn:action:vpn:vpn_connection:update`
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v2/vpn/ipsec-connections/{connection_id}/ (the `PartialUpdateIpsecVpnConnection` operationId).
+func (c *ClientWithResponses) PartialUpdateIpsecVpnConnectionWithResponse(ctx context.Context, connectionId core.UUID, params *PartialUpdateIpsecVpnConnectionParams, body PartialUpdateIpsecVpnConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*PartialUpdateIpsecVpnConnectionResponse, error) {
+	rsp, err := c.PartialUpdateIpsecVpnConnection(ctx, connectionId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePartialUpdateIpsecVpnConnectionResponse(rsp)
 }
 
 // UpdateIpsecVpnConnectionWithBodyWithResponse Update Ipsec Vpn Connection
@@ -10632,6 +10892,74 @@ func ParseGetIpsecVpnConnectionResponse(rsp *http.Response) (*GetIpsecVpnConnect
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest AuthenticationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest PermissionDenied
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ProviderError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePartialUpdateIpsecVpnConnectionResponse parses an HTTP response from a PartialUpdateIpsecVpnConnectionWithResponse call
+func ParsePartialUpdateIpsecVpnConnectionResponse(rsp *http.Response) (*PartialUpdateIpsecVpnConnectionResponse, error) {
+	bodyBytes, err := core.ReadResponseBody(rsp)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PartialUpdateIpsecVpnConnectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VPNConnectionWithoutPSKSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest VPNConnectionWithoutPSKSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest ValidationError

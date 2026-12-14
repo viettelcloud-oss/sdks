@@ -363,8 +363,14 @@ type ListProjectsParams struct {
 
 	// IncludeSubtree With directory_id, also the projects in its subdirectories
 	IncludeSubtree *bool `form:"include_subtree,omitempty" json:"include_subtree,omitempty"`
-	PageSize       *int  `form:"page_size,omitempty" json:"page_size,omitempty"`
-	PageNumber     *int  `form:"page_number,omitempty" json:"page_number,omitempty"`
+
+	// InOrganization True: only projects in an organization. False: only projects in none, which can be added to one.
+	InOrganization *bool `form:"in_organization,omitempty" json:"in_organization,omitempty"`
+
+	// IsAdmin True: only projects the user administers directly. False: only projects the user does not.
+	IsAdmin    *bool `form:"is_admin,omitempty" json:"is_admin,omitempty"`
+	PageSize   *int  `form:"page_size,omitempty" json:"page_size,omitempty"`
+	PageNumber *int  `form:"page_number,omitempty" json:"page_number,omitempty"`
 }
 
 // ListAllowedActionsParams defines parameters for ListAllowedActions.
@@ -1038,6 +1044,30 @@ func NewListProjectsRequest(server string, params *ListProjectsParams) (*http.Re
 		if params.IncludeSubtree != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_subtree", *params.IncludeSubtree, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InOrganization != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "in_organization", *params.InOrganization, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsAdmin != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_admin", *params.IsAdmin, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {

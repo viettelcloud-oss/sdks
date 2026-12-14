@@ -27,7 +27,7 @@ type Client struct {
 
 // NewClient creates a new Client for the given server URL.
 //
-//	c, err := autoscaling.NewClient("<api-endpoint>",
+//	c, err := autoscaling.NewClient("https://api.viettelcloud.vn",
 //		autoscaling.WithPAT(token),
 //		autoscaling.WithHTTPClient(customHTTPClient),
 //		autoscaling.WithRetry(core.DefaultRetry()),

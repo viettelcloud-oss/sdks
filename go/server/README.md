@@ -26,7 +26,7 @@ import (
 
 func main() {
     client, err := server.NewClient(
-        "<api-endpoint>",
+        "https://api.viettelcloud.vn",
         server.WithPAT(os.Getenv("VIETTELCLOUD_PAT")),
         server.WithUserAgent("myapp/1.0.0"),
     )

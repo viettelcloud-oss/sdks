@@ -153,6 +153,29 @@ func (c *Client) RemoveSuperClusterBaremetal(ctx context.Context, SuperClusterID
 	return core.DecodeEmptyResponse(resp, 204)
 }
 
+// ListBaremetalFlavors List Baremetal Flavors
+//
+// GET /v2/baremetal/flavors/
+func (c *Client) ListBaremetalFlavors(ctx context.Context, params ListBaremetalFlavorsParams) (*PagedBaremetalFlavorSchema, error) {
+	genParams := params
+	resp, err := c.gen.ListBaremetalFlavors(ctx, &genParams)
+	if err != nil {
+		return nil, err
+	}
+	return core.DecodeResponse[PagedBaremetalFlavorSchema](resp, 200)
+}
+
+// GetBaremetalFlavor Get Baremetal Flavor
+//
+// GET /v2/baremetal/flavors/{flavor_id}/
+func (c *Client) GetBaremetalFlavor(ctx context.Context, FlavorID core.UUID) (*BaremetalFlavorSchema, error) {
+	resp, err := c.gen.GetBaremetalFlavor(ctx, FlavorID)
+	if err != nil {
+		return nil, err
+	}
+	return core.DecodeResponse[BaremetalFlavorSchema](resp, 200)
+}
+
 // ListBaremetalInstancesIter returns an iterator over all BaremetalInstanceSchema pages.
 // Automatically advances pages until all results are exhausted.
 func (c *Client) ListBaremetalInstancesIter(ctx context.Context, params ListBaremetalInstancesParams) iter.Seq2[*BaremetalInstanceSchema, error] {
@@ -180,5 +203,20 @@ func (c *Client) ListSuperClustersIter(ctx context.Context, params ListSuperClus
 			return core.Page[SuperClusterSchema]{}, err
 		}
 		return core.Page[SuperClusterSchema]{Count: pageResult.Count, Results: pageResult.Results}, nil
+	})
+}
+
+// ListBaremetalFlavorsIter returns an iterator over all BaremetalFlavorSchema pages.
+// Automatically advances pages until all results are exhausted.
+func (c *Client) ListBaremetalFlavorsIter(ctx context.Context, params ListBaremetalFlavorsParams) iter.Seq2[*BaremetalFlavorSchema, error] {
+	return core.Paginate(ctx, func(ctx context.Context, page, size int) (core.Page[BaremetalFlavorSchema], error) {
+		p := params
+		p.PageNumber = &page
+		p.PageSize = &size
+		pageResult, err := c.ListBaremetalFlavors(ctx, p)
+		if err != nil {
+			return core.Page[BaremetalFlavorSchema]{}, err
+		}
+		return core.Page[BaremetalFlavorSchema]{Count: pageResult.Count, Results: pageResult.Results}, nil
 	})
 }

@@ -50,6 +50,24 @@ func (e BaremetalFlavorGPUModel) Valid() bool {
 	}
 }
 
+// Defines values for BaremetalFlavorStatus.
+const (
+	BaremetalFlavorStatusDisabled BaremetalFlavorStatus = "disabled"
+	BaremetalFlavorStatusEnabled  BaremetalFlavorStatus = "enabled"
+)
+
+// Valid indicates whether the value is a known member of the BaremetalFlavorStatus enum.
+func (e BaremetalFlavorStatus) Valid() bool {
+	switch e {
+	case BaremetalFlavorStatusDisabled:
+		return true
+	case BaremetalFlavorStatusEnabled:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BaremetalPowerState.
 const (
 	BaremetalPowerStatePaused    BaremetalPowerState = "paused"
@@ -195,6 +213,28 @@ type BaremetalFlavorFamily string
 
 // BaremetalFlavorGPUModel defines model for BaremetalFlavorGPUModel.
 type BaremetalFlavorGPUModel string
+
+// BaremetalFlavorSchema defines model for BaremetalFlavorSchema.
+type BaremetalFlavorSchema struct {
+	CreatedAt   time.Time                                  `json:"created_at"`
+	Description string                                     `json:"description"`
+	DiskSize    int                                        `json:"disk_size"`
+	Display     bool                                       `json:"display"`
+	Family      BaremetalFlavorFamily                      `json:"family"`
+	GpuModel    nullable.Nullable[BaremetalFlavorGPUModel] `json:"gpu_model,omitempty"`
+	GpuRam      int                                        `json:"gpu_ram"`
+	Gpus        int                                        `json:"gpus"`
+	Id          core.UUID                                  `json:"id"`
+	Name        string                                     `json:"name"`
+	Ram         int                                        `json:"ram"`
+	Status      BaremetalFlavorStatus                      `json:"status"`
+	UpdatedAt   time.Time                                  `json:"updated_at"`
+	Vcpus       int                                        `json:"vcpus"`
+	Zone        NestedBaremetalZoneSchema                  `json:"zone"`
+}
+
+// BaremetalFlavorStatus defines model for BaremetalFlavorStatus.
+type BaremetalFlavorStatus string
 
 // BaremetalInstanceCreateSchema defines model for BaremetalInstanceCreateSchema.
 type BaremetalInstanceCreateSchema struct {
@@ -367,6 +407,14 @@ type NewPrivateIPSchema struct {
 // NewPrivateIPSchemaKind defines model for NewPrivateIPSchema.Kind.
 type NewPrivateIPSchemaKind string
 
+// PagedBaremetalFlavorSchema defines model for PagedBaremetalFlavorSchema.
+type PagedBaremetalFlavorSchema struct {
+	Count    int                       `json:"count"`
+	Next     nullable.Nullable[string] `json:"next,omitempty"`
+	Previous nullable.Nullable[string] `json:"previous,omitempty"`
+	Results  []BaremetalFlavorSchema   `json:"results"`
+}
+
 // PagedBaremetalInstanceSchema defines model for PagedBaremetalInstanceSchema.
 type PagedBaremetalInstanceSchema struct {
 	Count    int                       `json:"count"`
@@ -486,6 +534,20 @@ type GetBaremetalInstanceParams struct {
 // UpdateBaremetalInstanceParams defines parameters for UpdateBaremetalInstance.
 type UpdateBaremetalInstanceParams struct {
 	ProjectID core.UUID `json:"Project-ID"`
+}
+
+// ListBaremetalFlavorsParams defines parameters for ListBaremetalFlavors.
+type ListBaremetalFlavorsParams struct {
+	Name       *string                  `form:"name,omitempty" json:"name,omitempty"`
+	ZoneId     *core.UUID               `form:"zone_id,omitempty" json:"zone_id,omitempty"`
+	RegionId   *core.UUID               `form:"region_id,omitempty" json:"region_id,omitempty"`
+	Family     *BaremetalFlavorFamily   `form:"family,omitempty" json:"family,omitempty"`
+	GpuModel   *BaremetalFlavorGPUModel `form:"gpu_model,omitempty" json:"gpu_model,omitempty"`
+	Status     *BaremetalFlavorStatus   `form:"status,omitempty" json:"status,omitempty"`
+	Display    *bool                    `form:"display,omitempty" json:"display,omitempty"`
+	Ordering   *string                  `form:"ordering,omitempty" json:"ordering,omitempty"`
+	PageSize   *int                     `form:"page_size,omitempty" json:"page_size,omitempty"`
+	PageNumber *int                     `form:"page_number,omitempty" json:"page_number,omitempty"`
 }
 
 // ListSuperClustersParams defines parameters for ListSuperClusters.
@@ -892,6 +954,16 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v2/baremetal/baremetals/{instance_id}/ (the `UpdateBaremetalInstance` operationId).
 	UpdateBaremetalInstance(ctx context.Context, instanceId core.UUID, params *UpdateBaremetalInstanceParams, body UpdateBaremetalInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListBaremetalFlavors List Baremetal Flavors
+	//
+	// Corresponds with GET /v2/baremetal/flavors/ (the `ListBaremetalFlavors` operationId).
+	ListBaremetalFlavors(ctx context.Context, params *ListBaremetalFlavorsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetBaremetalFlavor Get Baremetal Flavor
+	//
+	// Corresponds with GET /v2/baremetal/flavors/{flavor_id}/ (the `GetBaremetalFlavor` operationId).
+	GetBaremetalFlavor(ctx context.Context, flavorId core.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListSuperClusters List Super Clusters
 	//
 	// **Required permissions:**
@@ -1126,6 +1198,36 @@ func (c *Client) UpdateBaremetalInstanceWithBody(ctx context.Context, instanceId
 // Corresponds with PATCH /v2/baremetal/baremetals/{instance_id}/ (the `UpdateBaremetalInstance` operationId).
 func (c *Client) UpdateBaremetalInstance(ctx context.Context, instanceId core.UUID, params *UpdateBaremetalInstanceParams, body UpdateBaremetalInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateBaremetalInstanceRequest(c.Server, instanceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListBaremetalFlavors List Baremetal Flavors
+//
+// Corresponds with GET /v2/baremetal/flavors/ (the `ListBaremetalFlavors` operationId).
+func (c *Client) ListBaremetalFlavors(ctx context.Context, params *ListBaremetalFlavorsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBaremetalFlavorsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetBaremetalFlavor Get Baremetal Flavor
+//
+// Corresponds with GET /v2/baremetal/flavors/{flavor_id}/ (the `GetBaremetalFlavor` operationId).
+func (c *Client) GetBaremetalFlavor(ctx context.Context, flavorId core.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBaremetalFlavorRequest(c.Server, flavorId)
 	if err != nil {
 		return nil, err
 	}
@@ -1768,6 +1870,202 @@ func NewUpdateBaremetalInstanceRequestWithBody(server string, instanceId core.UU
 	return req, nil
 }
 
+// NewListBaremetalFlavorsRequest constructs an http.Request for the ListBaremetalFlavors method
+func NewListBaremetalFlavorsRequest(server string, params *ListBaremetalFlavorsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/baremetal/flavors/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ZoneId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "zone_id", *params.ZoneId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.RegionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "region_id", *params.RegionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Family != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "family", *params.Family, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.GpuModel != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "gpu_model", *params.GpuModel, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Display != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "display", *params.Display, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Ordering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ordering", *params.Ordering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_number", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetBaremetalFlavorRequest constructs an http.Request for the GetBaremetalFlavor method
+func NewGetBaremetalFlavorRequest(server string, flavorId core.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "flavor_id", flavorId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/baremetal/flavors/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListSuperClustersRequest constructs an http.Request for the ListSuperClusters method
 func NewListSuperClustersRequest(server string, params *ListSuperClustersParams) (*http.Request, error) {
 	var err error
@@ -2349,6 +2647,20 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v2/baremetal/baremetals/{instance_id}/ (the `UpdateBaremetalInstance` operationId).
 	UpdateBaremetalInstanceWithResponse(ctx context.Context, instanceId core.UUID, params *UpdateBaremetalInstanceParams, body UpdateBaremetalInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateBaremetalInstanceResponse, error)
 
+	// ListBaremetalFlavorsWithResponse List Baremetal Flavors
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/baremetal/flavors/ (the `ListBaremetalFlavors` operationId).
+	ListBaremetalFlavorsWithResponse(ctx context.Context, params *ListBaremetalFlavorsParams, reqEditors ...RequestEditorFn) (*ListBaremetalFlavorsResponse, error)
+
+	// GetBaremetalFlavorWithResponse Get Baremetal Flavor
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/baremetal/flavors/{flavor_id}/ (the `GetBaremetalFlavor` operationId).
+	GetBaremetalFlavorWithResponse(ctx context.Context, flavorId core.UUID, reqEditors ...RequestEditorFn) (*GetBaremetalFlavorResponse, error)
+
 	// ListSuperClustersWithResponse List Super Clusters
 	//
 	// **Required permissions:**
@@ -2617,6 +2929,72 @@ func (r UpdateBaremetalInstanceResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r UpdateBaremetalInstanceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListBaremetalFlavorsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PagedBaremetalFlavorSchema
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ValidationError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *AuthenticationError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *PermissionDenied
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *ProviderError
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBaremetalFlavorsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBaremetalFlavorsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetBaremetalFlavorResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BaremetalFlavorSchema
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ValidationError
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *AuthenticationError
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *PermissionDenied
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *InternalError
+	// JSON502 the response for an HTTP 502 `application/json` response
+	JSON502 *ProviderError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetBaremetalFlavorResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBaremetalFlavorResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -2967,6 +3345,32 @@ func (c *ClientWithResponses) UpdateBaremetalInstanceWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseUpdateBaremetalInstanceResponse(rsp)
+}
+
+// ListBaremetalFlavorsWithResponse List Baremetal Flavors
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/baremetal/flavors/ (the `ListBaremetalFlavors` operationId).
+func (c *ClientWithResponses) ListBaremetalFlavorsWithResponse(ctx context.Context, params *ListBaremetalFlavorsParams, reqEditors ...RequestEditorFn) (*ListBaremetalFlavorsResponse, error) {
+	rsp, err := c.ListBaremetalFlavors(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBaremetalFlavorsResponse(rsp)
+}
+
+// GetBaremetalFlavorWithResponse Get Baremetal Flavor
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/baremetal/flavors/{flavor_id}/ (the `GetBaremetalFlavor` operationId).
+func (c *ClientWithResponses) GetBaremetalFlavorWithResponse(ctx context.Context, flavorId core.UUID, reqEditors ...RequestEditorFn) (*GetBaremetalFlavorResponse, error) {
+	rsp, err := c.GetBaremetalFlavor(ctx, flavorId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBaremetalFlavorResponse(rsp)
 }
 
 // ListSuperClustersWithResponse List Super Clusters
@@ -3395,6 +3799,128 @@ func ParseUpdateBaremetalInstanceResponse(rsp *http.Response) (*UpdateBaremetalI
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest BaremetalInstanceSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest AuthenticationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest PermissionDenied
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ProviderError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBaremetalFlavorsResponse parses an HTTP response from a ListBaremetalFlavorsWithResponse call
+func ParseListBaremetalFlavorsResponse(rsp *http.Response) (*ListBaremetalFlavorsResponse, error) {
+	bodyBytes, err := core.ReadResponseBody(rsp)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBaremetalFlavorsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PagedBaremetalFlavorSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest AuthenticationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest PermissionDenied
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest ProviderError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetBaremetalFlavorResponse parses an HTTP response from a GetBaremetalFlavorWithResponse call
+func ParseGetBaremetalFlavorResponse(rsp *http.Response) (*GetBaremetalFlavorResponse, error) {
+	bodyBytes, err := core.ReadResponseBody(rsp)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBaremetalFlavorResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BaremetalFlavorSchema
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

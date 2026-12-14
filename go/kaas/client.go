@@ -27,7 +27,7 @@ type Client struct {
 
 // NewClient creates a new Client for the given server URL.
 //
-//	c, err := kaas.NewClient("<api-endpoint>",
+//	c, err := kaas.NewClient("https://api.viettelcloud.vn",
 //		kaas.WithPAT(token),
 //		kaas.WithHTTPClient(customHTTPClient),
 //		kaas.WithRetry(core.DefaultRetry()),

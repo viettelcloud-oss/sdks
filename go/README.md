@@ -68,7 +68,7 @@ func main() {
     projectID := core.MustParseUUID("<project-id>")
     volID := core.MustParseUUID("<volume-id>")
 
-    c, err := blockstorage.NewClient("<api-endpoint>",
+    c, err := blockstorage.NewClient("https://api.viettelcloud.vn",
         blockstorage.WithPAT("<your-token>"),
         blockstorage.WithRetry(core.DefaultRetry()),
         blockstorage.WithUserAgent("myapp/1.0.0"),
@@ -100,7 +100,8 @@ for release tags and local development with `go work`.
 
 ### Client Setup
 
-Create a client with `NewClient`. Pass the server URL and functional options:
+Create a client with `NewClient`. Pass the public API URL `https://api.viettelcloud.vn` and
+your Personal Access Token (PAT). The other options are optional:
 
 ```go
 import (
@@ -108,7 +109,7 @@ import (
     "github.com/viettelcloud-oss/sdks/go/core"
 )
 
-c, err := server.NewClient("<api-endpoint>",
+c, err := server.NewClient("https://api.viettelcloud.vn",
     server.WithPAT(token),                              // Authorization: Token <token>
     server.WithRetry(core.DefaultRetry()),           // exponential backoff on 429/5xx
     server.WithUserAgent("myapp/1.0.0"),                // User-Agent header

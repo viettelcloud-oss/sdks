@@ -27,7 +27,7 @@ type Client struct {
 
 // NewClient creates a new Client for the given server URL.
 //
-//	c, err := kms.NewClient("<api-endpoint>",
+//	c, err := kms.NewClient("https://api.viettelcloud.vn",
 //		kms.WithPAT(token),
 //		kms.WithHTTPClient(customHTTPClient),
 //		kms.WithRetry(core.DefaultRetry()),

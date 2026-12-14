@@ -27,7 +27,7 @@ type Client struct {
 
 // NewClient creates a new Client for the given server URL.
 //
-//	c, err := observability.NewClient("<api-endpoint>",
+//	c, err := observability.NewClient("https://api.viettelcloud.vn",
 //		observability.WithPAT(token),
 //		observability.WithHTTPClient(customHTTPClient),
 //		observability.WithRetry(core.DefaultRetry()),

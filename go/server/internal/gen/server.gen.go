@@ -663,12 +663,13 @@ type CustomImageImportSchema struct {
 	ContainerFormat *ImageCustomContainerFormat `json:"container_format,omitempty"`
 	Description     *string                     `json:"description,omitempty"`
 	DiskFormat      *ImageCustomFormat          `json:"disk_format,omitempty"`
-	ImageSizeBytes  int                         `json:"image_size_bytes"`
-	Name            string                      `json:"name"`
-	ObjectKey       string                      `json:"object_key"`
-	Os              *string                     `json:"os,omitempty"`
-	RegionId        core.UUID                   `json:"region_id"`
-	Version         *string                     `json:"version,omitempty"`
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	ImageSizeBytes nullable.Nullable[int] `json:"image_size_bytes,omitempty"`
+	Name           string                 `json:"name"`
+	ObjectKey      string                 `json:"object_key"`
+	Os             *string                `json:"os,omitempty"`
+	RegionId       core.UUID              `json:"region_id"`
+	Version        *string                `json:"version,omitempty"`
 }
 
 // CustomImagePartialUpdateSchema defines model for CustomImagePartialUpdateSchema.

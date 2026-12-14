@@ -25,7 +25,7 @@ import (
 
 func main() {
     client, err := blockstorage.NewClient(
-        "<api-endpoint>",
+        "https://api.viettelcloud.vn",
         blockstorage.WithPAT(os.Getenv("VIETTELCLOUD_PAT")),
         blockstorage.WithUserAgent("myapp/1.0.0"),
     )
