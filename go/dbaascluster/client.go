@@ -27,7 +27,7 @@ type Client struct {
 
 // NewClient creates a new Client for the given server URL.
 //
-//	c, err := dbaascluster.NewClient("<api-endpoint>",
+//	c, err := dbaascluster.NewClient("https://api.viettelcloud.vn",
 //		dbaascluster.WithPAT(token),
 //		dbaascluster.WithHTTPClient(customHTTPClient),
 //		dbaascluster.WithRetry(core.DefaultRetry()),

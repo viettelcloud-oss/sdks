@@ -27,7 +27,7 @@ type Client struct {
 
 // NewClient creates a new Client for the given server URL.
 //
-//	c, err := containerregistry.NewClient("<api-endpoint>",
+//	c, err := containerregistry.NewClient("https://api.viettelcloud.vn",
 //		containerregistry.WithPAT(token),
 //		containerregistry.WithHTTPClient(customHTTPClient),
 //		containerregistry.WithRetry(core.DefaultRetry()),

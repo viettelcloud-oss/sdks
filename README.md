@@ -79,7 +79,7 @@ import (
 
 func main() {
     client, err := blockstorage.NewClient(
-        "<api-endpoint>",
+        "https://api.viettelcloud.vn",
         blockstorage.WithPAT("your-personal-access-token"),
         blockstorage.WithRetry(core.DefaultRetry()),
         blockstorage.WithUserAgent("myapp/1.0.0"),
@@ -92,7 +92,8 @@ func main() {
 }
 ```
 
-Authentication in v1 uses Personal Access Tokens only. The SDK sends:
+The public API is at `https://api.viettelcloud.vn`. You only set your Personal
+Access Token (PAT). Authentication in v1 uses PATs only. The SDK sends:
 
 ```text
 Authorization: Token <token>

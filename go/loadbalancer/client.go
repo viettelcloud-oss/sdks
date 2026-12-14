@@ -27,7 +27,7 @@ type Client struct {
 
 // NewClient creates a new Client for the given server URL.
 //
-//	c, err := loadbalancer.NewClient("<api-endpoint>",
+//	c, err := loadbalancer.NewClient("https://api.viettelcloud.vn",
 //		loadbalancer.WithPAT(token),
 //		loadbalancer.WithHTTPClient(customHTTPClient),
 //		loadbalancer.WithRetry(core.DefaultRetry()),

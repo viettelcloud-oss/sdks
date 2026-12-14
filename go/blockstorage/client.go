@@ -27,7 +27,7 @@ type Client struct {
 
 // NewClient creates a new Client for the given server URL.
 //
-//	c, err := blockstorage.NewClient("<api-endpoint>",
+//	c, err := blockstorage.NewClient("https://api.viettelcloud.vn",
 //		blockstorage.WithPAT(token),
 //		blockstorage.WithHTTPClient(customHTTPClient),
 //		blockstorage.WithRetry(core.DefaultRetry()),

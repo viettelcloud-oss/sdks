@@ -369,6 +369,18 @@ func (c *Client) UpdateIpsecVpnConnection(ctx context.Context, ConnectionID core
 	return core.DecodeResponse[VPNConnectionSchema](resp, 200)
 }
 
+// PartialUpdateIpsecVpnConnection Partial Update Ipsec Vpn Connection
+//
+// PATCH /v2/vpn/ipsec-connections/{connection_id}/
+func (c *Client) PartialUpdateIpsecVpnConnection(ctx context.Context, ConnectionID core.UUID, params PartialUpdateIpsecVpnConnectionParams, body VPNConnectionPartialUpdateSchema) (*VPNConnectionWithoutPSKSchema, error) {
+	genParams := params
+	resp, err := c.gen.PartialUpdateIpsecVpnConnection(ctx, ConnectionID, &genParams, body)
+	if err != nil {
+		return nil, err
+	}
+	return core.DecodeResponse[VPNConnectionWithoutPSKSchema](resp, 200, 202)
+}
+
 // DeleteIpsecVpnConnection Delete Ipsec Vpn Connection
 //
 // DELETE /v2/vpn/ipsec-connections/{connection_id}/

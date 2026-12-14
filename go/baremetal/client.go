@@ -27,7 +27,7 @@ type Client struct {
 
 // NewClient creates a new Client for the given server URL.
 //
-//	c, err := baremetal.NewClient("<api-endpoint>",
+//	c, err := baremetal.NewClient("https://api.viettelcloud.vn",
 //		baremetal.WithPAT(token),
 //		baremetal.WithHTTPClient(customHTTPClient),
 //		baremetal.WithRetry(core.DefaultRetry()),

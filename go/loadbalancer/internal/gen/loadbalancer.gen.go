@@ -713,10 +713,10 @@ type L7PolicyAction string
 
 // L7PolicyCreateSchema defines model for L7PolicyCreateSchema.
 type L7PolicyCreateSchema struct {
-	Description *string                `json:"description,omitempty"`
-	ListenerId  core.UUID              `json:"listener_id"`
-	Name        *string                `json:"name,omitempty"`
-	Position    nullable.Nullable[int] `json:"position,omitempty"`
+	Description *string   `json:"description,omitempty"`
+	ListenerId  core.UUID `json:"listener_id"`
+	Name        *string   `json:"name,omitempty"`
+	Position    *int      `json:"position,omitempty"`
 
 	// Redirect L7PolicyRedirect is exactly one of: L7PolicyRedirectReject, L7PolicyRedirectServerGroup, L7PolicyRedirectPrefix, L7PolicyRedirectURL. Use the As*/From* helpers to read or set the active variant, or ValueByDiscriminator to dispatch on the wire value.
 	Redirect L7PolicyRedirect `json:"redirect"`
@@ -815,9 +815,9 @@ type L7PolicySchema struct {
 
 // L7PolicyUpdateSchema defines model for L7PolicyUpdateSchema.
 type L7PolicyUpdateSchema struct {
-	Description string                 `json:"description"`
-	Name        string                 `json:"name"`
-	Position    nullable.Nullable[int] `json:"position"`
+	Description string `json:"description"`
+	Name        string `json:"name"`
+	Position    int    `json:"position"`
 
 	// Redirect L7PolicyRedirect is exactly one of: L7PolicyRedirectReject, L7PolicyRedirectServerGroup, L7PolicyRedirectPrefix, L7PolicyRedirectURL. Use the As*/From* helpers to read or set the active variant, or ValueByDiscriminator to dispatch on the wire value.
 	Redirect L7PolicyRedirect `json:"redirect"`
@@ -873,7 +873,7 @@ type L7RuleUpdateSchema struct {
 
 // LBListenerCreateSchema defines model for LBListenerCreateSchema.
 type LBListenerCreateSchema struct {
-	AllowedCidrs            nullable.Nullable[[]string]                  `json:"allowed_cidrs,omitempty"`
+	AllowedCidrs            *[]string                                    `json:"allowed_cidrs,omitempty"`
 	DefaultTlsCertId        nullable.Nullable[core.UUID]                 `json:"default_tls_cert_id,omitempty"`
 	Description             *string                                      `json:"description,omitempty"`
 	EnableH2                nullable.Nullable[bool]                      `json:"enable_h2,omitempty"`
@@ -887,7 +887,7 @@ type LBListenerCreateSchema struct {
 	SetXForwardedFor        nullable.Nullable[bool]                      `json:"set_x_forwarded_for,omitempty"`
 	SetXForwardedPort       nullable.Nullable[bool]                      `json:"set_x_forwarded_port,omitempty"`
 	SetXForwardedProto      nullable.Nullable[bool]                      `json:"set_x_forwarded_proto,omitempty"`
-	SniTlsCertIds           nullable.Nullable[[]core.UUID]               `json:"sni_tls_cert_ids,omitempty"`
+	SniTlsCertIds           *[]core.UUID                                 `json:"sni_tls_cert_ids,omitempty"`
 }
 
 // LBServerGroupCreateSchema defines model for LBServerGroupCreateSchema.
